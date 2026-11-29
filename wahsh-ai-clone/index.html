@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F5">
+<title>وحش AI — مساعد ذكاء اصطناعي عربي</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAF9F5; --surface: #FFFFFF; --text: #1F1E1D; --muted: #6B6560;
+    --accent: #D97757; --accent-dark: #B85C3E; --border: #E8E4DE;
+    --user-bg: #F0EEE9; --shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  html, body { height: 100%; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
+  .app { display: flex; flex-direction: column; height: 100dvh; max-width: 780px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 5; }
+  .logo { width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; flex-shrink: 0; }
+  .title { flex: 1; min-width: 0; }
+  .title h1 { font-size: 19px; line-height: 1.3; }
+  .title p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .hbtn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 10px; padding: 7px 12px; font-size: 14px; cursor: pointer; }
+  .hbtn:active { background: var(--user-bg); }
+  #chat { flex: 1; overflow-y: auto; padding: 18px 16px 8px; }
+  .empty { text-align: center; padding: 34px 10px 10px; }
+  .empty .big { font-size: 52px; line-height: 1; }
+  .empty h2 { font-size: 22px; margin: 12px 0 4px; }
+  .empty p { color: var(--muted); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+  .chip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 14px; cursor: pointer; box-shadow: var(--shadow); }
+  .chip:active { background: var(--user-bg); }
+  .msg { display: flex; margin-bottom: 16px; }
+  .msg.user { justify-content: flex-start; }
+  .msg.ai { justify-content: flex-start; }
+  .bubble { max-width: 88%; padding: 11px 14px; border-radius: 16px; font-size: 16px; word-wrap: break-word; overflow-wrap: anywhere; }
+  .msg.user .bubble { background: var(--user-bg); border-bottom-right-radius: 4px; }
+  .msg.ai .bubble { background: var(--surface); border: 1px solid var(--border); border-bottom-right-radius: 4px; box-shadow: var(--shadow); }
+  .bubble p { margin: 0 0 8px; } .bubble p:last-child { margin-bottom: 0; }
+  .bubble ul { padding-right: 20px; margin: 0 0 8px; }
+  .bubble code { background: #F3F1EC; padding: 1px 6px; border-radius: 6px; font-size: 14px; direction: ltr; unicode-bidi: embed; }
+  .bubble pre { background: #2B2B2B; color: #F5F5F5; padding: 12px; border-radius: 10px; overflow-x: auto; margin: 0 0 8px; direction: ltr; text-align: left; }
+  .bubble pre code { background: none; padding: 0; color: inherit; }
+  .bubble a { color: var(--accent-dark); }
+  .typing { display: inline-flex; gap: 5px; align-items: center; padding: 6px 2px; }
+  .typing span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: blink 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .err { background: #FDF0EC; border: 1px solid #F5C6B8; color: #8C3A22; }
+  .composer { padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--bg); }
+  .box { display: flex; gap: 8px; align-items: flex-end; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 8px 10px; box-shadow: var(--shadow); }
+  textarea { flex: 1; border: none; outline: none; resize: none; font-family: inherit; font-size: 16px; line-height: 1.6; max-height: 140px; background: transparent; color: var(--text); }
+  #send { width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--accent); color: #fff; font-size: 19px; cursor: pointer; flex-shrink: 0; }
+  #send:disabled { opacity: .45; }
+  .foot { text-align: center; font-size: 11px; color: var(--muted); padding-top: 7px; }
+  .panel { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; z-index: 20; }
+  .panel.open { display: block; }
+  .sheet { position: absolute; top: 0; bottom: 0; right: 0; width: min(320px, 88vw); background: var(--bg); padding: 18px 16px; overflow-y: auto; box-shadow: -2px 0 12px rgba(0,0,0,.12); }
+  .sheet h3 { font-size: 18px; margin-bottom: 4px; }
+  .sheet .sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .sheet label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 4px; }
+  .sheet input, .sheet select { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; background: var(--surface); color: var(--text); }
+  .sheet .note { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.7; }
+  .chat-item { display: flex; gap: 8px; align-items: center; padding: 10px; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; margin-bottom: 8px; cursor: pointer; font-size: 14px; }
+  .chat-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chat-item button { border: none; background: none; color: var(--muted); font-size: 16px; cursor: pointer; }
+  .close-x { float: left; border: none; background: none; font-size: 20px; cursor: pointer; color: var(--muted); }
+  .save-btn { width: 100%; margin-top: 16px; padding: 12px; border: none; border-radius: 12px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">و</div>
+    <div class="title"><h1>وحش AI</h1><p>مساعد ذكاء اصطناعي عربي — يرد عليك فوراً</p></div>
+    <button class="hbtn" id="histBtn" title="المحادثات">☰</button>
+    <button class="hbtn" id="newBtn" title="محادثة جديدة">✎ جديد</button>
+    <button class="hbtn" id="setBtn" title="الإعدادات">⚙️</button>
+  </header>
+
+  <div id="chat"></div>
+
+  <div class="composer">
+    <div class="box">
+      <textarea id="input" rows="1" placeholder="اكتب سؤالك هون..."></textarea>
+      <button id="send" title="إرسال">➤</button>
+    </div>
+    <div class="foot">الردود من ذكاء اصطناعي مجاني — ممكن يغلط أحياناً، تأكد من المعلومات المهمة.</div>
+  </div>
+</div>
+
+<div class="panel" id="histPanel">
+  <div class="sheet">
+    <button class="close-x" data-close="histPanel">✕</button>
+    <h3>محادثاتك</h3>
+    <p class="sub">محفوظة على جهازك فقط</p>
+    <div id="histList"></div>
+  </div>
+</div>
+
+<div class="panel" id="setPanel">
+  <div class="sheet">
+    <button class="close-x" data-close="setPanel">✕</button>
+    <h3>الإعدادات</h3>
+    <p class="sub">الدردشة شغالة بدون أي مفتاح. الحقول تحت اختيارية — إذا عندك مفتاح مجاني، الصقه هون والردود بتصير أقوى.</p>
+    <label>محرك الذكاء الاصطناعي</label>
+    <select id="engine">
+      <option value="pollinations">مجاني — بدون مفتاح (افتراضي)</option>
+      <option value="deepseek">DeepSeek (يحتاج مفتاح + رصيد)</option>
+      <option value="gemini">Gemini (يحتاج مفتاح مجاني)</option>
+      <option value="apertus">Apertus السويسري (يحتاج رمز Hugging Face مجاني)</option>
+    </select>
+    <label>مفتاح DeepSeek (اختياري)</label>
+    <input id="keyDeepseek" type="password" placeholder="sk-..." autocomplete="off">
+    <label>مفتاح Gemini (اختياري)</label>
+    <input id="keyGemini" type="password" placeholder="AIza..." autocomplete="off">
+    <p class="note">من Google AI Studio — مجاني: aistudio.google.com/apikey</p>
+    <label>رمز Hugging Face — لـ Apertus (اختياري)</label>
+    <input id="keyHf" type="password" placeholder="hf_..." autocomplete="off">
+    <p class="note">حساب مجاني من huggingface.co — الرمز يُحفظ على جهازك فقط ولا يُرسل لأي جهة إلا واجهة النموذج نفسها.</p>
+    <button class="save-btn" id="saveSet">حفظ الإعدادات</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var LS_CHATS = "wahsh-chats-v1", LS_CUR = "wahsh-cur-v1", LS_SET = "wahsh-settings-v1";
+  var chatEl = document.getElementById("chat");
+  var inputEl = document.getElementById("input");
+  var sendBtn = document.getElementById("send");
+  var chats = [], curId = null, busy = false;
+
+  function loadJSON(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v; } catch(e){ return d; } }
+  function saveJSON(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function settings(){ return loadJSON(LS_SET, {engine:"pollinations", deepseek:"", gemini:"", hf:""}); }
+  function uid(){ return "c" + Date.now().toString(36) + Math.floor(Math.random()*1e4).toString(36); }
+  function cur(){ return chats.find(function(c){ return c.id === curId; }) || null; }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function md(src){
+    var out = esc(src);
+    out = out.replace(/```([\s\S]*?)```/g, function(m, code){ return "<pre><code>" + code.replace(/^\n+|\n+$/g,"") + "</code></pre>"; });
+    out = out.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    out = out.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    var lines = out.split("\n"), html = "", inList = false;
+    lines.forEach(function(ln){
+      var m = ln.match(/^\s*[-•]\s+(.*)$/);
+      if (m){ if(!inList){ html += "<ul>"; inList = true; } html += "<li>" + m[1] + "</li>"; }
+      else { if(inList){ html += "</ul>"; inList = false; } html += ln.trim() ? "<p>" + ln + "</p>" : ""; }
+    });
+    if (inList) html += "</ul>";
+    return html || "<p></p>";
+  }
+  function scrollBottom(){ chatEl.scrollTop = chatEl.scrollHeight; }
+  function render(){
+    var c = cur();
+    chatEl.innerHTML = "";
+    if (!c || c.msgs.length === 0){
+      chatEl.innerHTML = '<div class="empty"><div class="big">👋</div><h2>أهلاً، أنا وحش AI</h2><p>اسألني أي شي — أساعدك بالدراسة، الكتابة، البرمجة، الأفكار، أو أي سؤال يخطر ببالك.</p><div class="chips">' +
+        '<button class="chip" data-q="اشرحلي درس الكسور بطريقة بسيطة">📚 اشرحلي درس</button>' +
+        '<button class="chip" data-q="اكتبلي فكرة مشروع صغير أقدر أبدأ فيه من الجوال">💡 فكرة مشروع</button>' +
+        '<button class="chip" data-q="اكتبلي قصة قصيرة مضحكة عن قطة ذكية">😄 قصة قصيرة</button>' +
+        '<button class="chip" data-q="شو الفرق بين الذكاء الاصطناعي وتعلم الآلة؟">🤖 سؤال عن الذكاء الاصطناعي</button>' +
+        '</div></div>';
+      chatEl.querySelectorAll(".chip").forEach(function(b){
+        b.addEventListener("click", function(){ inputEl.value = b.getAttribute("data-q"); send(); });
+      });
+      return;
+    }
+    c.msgs.forEach(function(m){
+      var div = document.createElement("div");
+      div.className = "msg " + (m.role === "user" ? "user" : "ai");
+      var inner = '<div class="bubble' + (m.err ? " err" : "") + '">' + md(m.text) + "</div>";
+      if (m.role === "ai" && m.meta) inner += '<div class="meta">' + esc(m.meta) + "</div>";
+      div.innerHTML = inner;
+      chatEl.appendChild(div);
+    });
+    scrollBottom();
+  }
+  function newChat(){
+    var c = { id: uid(), title: "محادثة جديدة", msgs: [], ts: Date.now() };
+    chats.unshift(c); curId = c.id; saveJSON(LS_CHATS, chats); saveJSON(LS_CUR, curId);
+    render(); renderHist(); inputEl.focus();
+  }
+  function renderHist(){
+    var list = document.getElementById("histList"); list.innerHTML = "";
+    if (!chats.length){ list.innerHTML = '<p class="sub">لا يوجد محادثات بعد.</p>'; return; }
+    chats.forEach(function(c){
+      var d = document.createElement("div"); d.className = "chat-item";
+      var s = document.createElement("span"); s.textContent = c.title || "محادثة"; s.onclick = function(){ curId = c.id; saveJSON(LS_CUR, curId); render(); closePanel("histPanel"); };
+      var x = document.createElement("button"); x.textContent = "🗑"; x.title = "حذف";
+      x.onclick = function(e){ e.stopPropagation(); chats = chats.filter(function(o){ return o.id !== c.id; }); if (curId === c.id){ curId = chats.length ? chats[0].id : null; } saveJSON(LS_CHATS, chats); saveJSON(LS_CUR, curId); if (!curId) newChat(); render(); renderHist(); };
+      d.appendChild(s); d.appendChild(x); list.appendChild(d);
+    });
+  }
+  function openPanel(id){ document.getElementById(id).classList.add("open"); }
+  function closePanel(id){ document.getElementById(id).classList.remove("open"); }
+  document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", function(){ closePanel(b.getAttribute("data-close")); }); });
+  document.querySelectorAll(".panel").forEach(function(p){ p.addEventListener("click", function(e){ if (e.target === p) p.classList.remove("open"); }); });
+  document.getElementById("histBtn").addEventListener("click", function(){ renderHist(); openPanel("histPanel"); });
+  document.getElementById("newBtn").addEventListener("click", newChat);
+  document.getElementById("setBtn").addEventListener("click", function(){
+    var s = settings();
+    document.getElementById("engine").value = s.engine;
+    document.getElementById("keyDeepseek").value = s.deepseek || "";
+    document.getElementById("keyGemini").value = s.gemini || "";
+    document.getElementById("keyHf").value = s.hf || "";
+    openPanel("setPanel");
+  });
+  document.getElementById("saveSet").addEventListener("click", function(){
+    saveJSON(LS_SET, {
+      engine: document.getElementById("engine").value,
+      deepseek: document.getElementById("keyDeepseek").value.trim(),
+      gemini: document.getElementById("keyGemini").value.trim(),
+      hf: document.getElementById("keyHf").value.trim()
+    });
+    closePanel("setPanel");
+  });
+
+  var SYS = "أنت «وحش AI»، مساعد ذكاء اصطناعي عربي ودود وذكي. رد بالعربية (لهجة شامية مبسطة وواضحة) إلا إذا طلب المستخدم لغة أخرى. كن مختصراً ومفيداً، واستخدم قوائم ونقاط عند الحاجة. إذا لم تعرف الإجابة قل «لا أعرف» بصراحة ولا تخترع معلومات.";
+  function historyText(c){
+    return c.msgs.slice(-8).map(function(m){ return (m.role === "user" ? "المستخدم: " : "وحش: ") + m.text; }).join("\n");
+  }
+  function fetchTimeout(url, opts, ms){
+    var ctl = new AbortController(); opts = opts || {}; opts.signal = ctl.signal;
+    var t = setTimeout(function(){ ctl.abort(); }, ms || 120000);
+    return fetch(url, opts).finally(function(){ clearTimeout(t); });
+  }
+  function pollinationsReply(prompt){
+    var url = "https://text.pollinations.ai/" + encodeURIComponent(prompt);
+    return fetchTimeout(url, { headers: { "Accept": "text/plain" } }, 120000).then(function(r){
+      if (r.status === 402) throw new Error("LIMIT");
+      if (!r.ok) throw new Error("HTTP" + r.status);
+      return r.text();
+    }).then(function(t){
+      t = (t || "").trim();
+      if (!t) throw new Error("EMPTY");
+      return { text: t, meta: "محرك مجاني — Pollinations" };
+    });
+  }
+  function deepseekReply(c, key){
+    var msgs = [{ role: "system", content: SYS }];
+    c.msgs.slice(-8).forEach(function(m){ msgs.push({ role: m.role === "user" ? "user" : "assistant", content: m.text }); });
+    return fetchTimeout("https://api.deepseek.com/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+      body: JSON.stringify({ model: "deepseek-chat", messages: msgs, temperature: 0.7 })
+    }, 120000).then(function(r){
+      if (!r.ok) throw new Error("HTTP" + r.status);
+      return r.json();
+    }).then(function(j){
+      var t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+      if (!t) throw new Error("EMPTY");
+      return { text: t.trim(), meta: "DeepSeek" };
+    });
+  }
+  function geminiReply(c, key){
+    var parts = [{ text: SYS + "\n\n" + historyText(c) }];
+    var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(key);
+    return fetchTimeout(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: parts }] })
+    }, 120000).then(function(r){
+      if (!r.ok) throw new Error("HTTP" + r.status);
+      return r.json();
+    }).then(function(j){
+      var t = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts[0] && j.candidates[0].content.parts[0].text;
+      if (!t) throw new Error("EMPTY");
+      return { text: t.trim(), meta: "Gemini" };
+    });
+  }
+  function apertusReply(c, token){
+    var prompt = SYS + "\n\n" + historyText(c) + "\nوحش:";
+    return fetchTimeout("https://router.huggingface.co/hf-inference/models/swiss-ai/Apertus-8B-Instruct-2509", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: JSON.stringify({ inputs: prompt, parameters: { max_new_tokens: 600, temperature: 0.7, return_full_text: false } })
+    }, 120000).then(function(r){
+      if (!r.ok) throw new Error("HTTP" + r.status);
+      return r.json();
+    }).then(function(j){
+      var t = Array.isArray(j) ? (j[0] && j[0].generated_text) : (j && j.generated_text);
+      if (!t) throw new Error("EMPTY");
+      return { text: String(t).trim(), meta: "Apertus السويسري" };
+    });
+  }
+  function askAI(c){
+    var s = settings();
+    var lastUser = c.msgs[c.msgs.length - 1].text;
+    if (s.engine === "deepseek" && s.deepseek) return deepseekReply(c, s.deepseek);
+    if (s.engine === "gemini" && s.gemini) return geminiReply(c, s.gemini);
+    if (s.engine === "apertus" && s.hf) return apertusReply(c, s.hf);
+    if (s.engine !== "pollinations"){
+      return Promise.reject(new Error("NOKEY"));
+    }
+    var prompt = SYS + "\n\n" + historyText(c);
+    return pollinationsReply(prompt);
+  }
+  function errText(e){
+    var m = String(e && e.message || e);
+    if (m === "LIMIT" || m.indexOf("402") >= 0) return "وصلنا للحد اليومي المجاني (100 رد باليوم) — جرّب بعد منتصف الليل بتوقيت غرينتش، أو ضع مفتاحاً مجانياً من الإعدادات ⚙️.";
+    if (m === "NOKEY") return "اخترت محركاً يحتاج مفتاحاً ولم تدخل المفتاح بعد — افتح الإعدادات ⚙️ وأدخل المفتاح، أو بدّل المحرك إلى «مجاني — بدون مفتاح».";
+    if (m.indexOf("HTTP401") >= 0 || m.indexOf("HTTP403") >= 0) return "المفتاح غير صحيح أو مرفوض — تأكد منه في الإعدادات ⚙️.";
+    if (m.indexOf("HTTP429") >= 0) return "الضغط كبير حالياً على المحرك — انتظر دقيقة وجرّب مرة تانية.";
+    if (e && e.name === "AbortError") return "الرد تأخر كثيراً (النت ضعيف) — جرّب مرة تانية.";
+    if (m.indexOf("Failed to fetch") >= 0 || m.indexOf("NetworkError") >= 0 || m.indexOf("Load failed") >= 0) return "ما قدرت أوصل للإنترنت — تأكد من الاتصال وجرّب مرة تانية.";
+    return "صار خطأ أثناء جلب الرد (" + m + ") — جرّب مرة تانية.";
+  }
+  function send(){
+    if (busy) return;
+    var text = inputEl.value.trim();
+    if (!text) return;
+    var c = cur(); if (!c) { newChat(); c = cur(); }
+    c.msgs.push({ role: "user", text: text });
+    if (c.msgs.length === 1) c.title = text.slice(0, 40);
+    inputEl.value = ""; inputEl.style.height = "auto"; sendBtn.disabled = true; busy = true;
+    saveJSON(LS_CHATS, chats); render();
+    var tdiv = document.createElement("div"); tdiv.className = "msg ai";
+    tdiv.innerHTML = '<div class="bubble"><span class="typing"><span></span><span></span><span></span></span></div>';
+    chatEl.appendChild(tdiv); scrollBottom();
+    askAI(c).then(function(res){
+      tdiv.remove();
+      c.msgs.push({ role: "ai", text: res.text, meta: res.meta });
+      saveJSON(LS_CHATS, chats); render();
+    }).catch(function(e){
+      tdiv.remove();
+      c.msgs.push({ role: "ai", text: errText(e), err: true });
+      saveJSON(LS_CHATS, chats); render();
+    }).finally(function(){ busy = false; sendBtn.disabled = false; inputEl.focus(); });
+  }
+  sendBtn.addEventListener("click", send);
+  inputEl.addEventListener("keydown", function(e){
+    if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); send(); }
+  });
+  inputEl.addEventListener("input", function(){
+    inputEl.style.height = "auto"; inputEl.style.height = Math.min(inputEl.scrollHeight, 140) + "px";
+  });
+
+  chats = loadJSON(LS_CHATS, []);
+  curId = loadJSON(LS_CUR, null);
+  if (!chats.length || !cur()) newChat(); else render();
+  renderHist();
+})();
+</script>
+</body>
+</html>
