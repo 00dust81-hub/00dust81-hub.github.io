@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>جرّب بوت متجر د. صلاح زعرب — نسخة تجريبية</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; background: #efe9e1; color: #222; }
+  .wrap { max-width: 560px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; background: #fff; }
+  header { background: #075e54; color: #fff; padding: 14px 16px; }
+  header h1 { font-size: 17px; margin: 0 0 4px; }
+  header p { font-size: 13px; margin: 0; opacity: .9; line-height: 1.5; }
+  .trial { background: #fff8e1; border-bottom: 1px solid #ffe082; padding: 10px 16px; font-size: 13px; line-height: 1.6; color: #5d4037; }
+  #chat { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 85%; padding: 10px 12px; border-radius: 12px; font-size: 15px; line-height: 1.7; white-space: pre-wrap; word-wrap: break-word; }
+  .msg.bot { background: #f0f0f0; align-self: flex-start; border-bottom-right-radius: 2px; }
+  .msg.user { background: #dcf8c6; align-self: flex-end; border-bottom-left-radius: 2px; }
+  .msg.typing { color: #777; font-size: 13px; }
+  form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #ddd; background: #f7f7f7; position: sticky; bottom: 0; }
+  input { flex: 1; font-size: 16px; padding: 10px 12px; border: 1px solid #ccc; border-radius: 24px; outline: none; font-family: inherit; }
+  input:focus { border-color: #075e54; }
+  button { background: #075e54; color: #fff; border: none; border-radius: 24px; padding: 0 20px; font-size: 15px; font-family: inherit; cursor: pointer; }
+  button:disabled { opacity: .5; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 12px 0; }
+  .chips button { background: #e8f5e9; color: #075e54; border: 1px solid #a5d6a7; padding: 6px 12px; font-size: 13px; border-radius: 16px; }
+  footer { padding: 10px 16px; font-size: 12px; color: #888; text-align: center; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🤖 بوت متجر د. صلاح زعرب — جرّبه هلأ</h1>
+    <p>اكتب أي شي، والبوت بيرد عليك وبيكمل المحادثة معك لوحده.</p>
+  </header>
+  <div class="trial">
+    ⚠️ <b>هاي نسخة تجريبية من عقل البوت نفسه</b> — نفس الردود ونفس الأسعار اللي رح تروح على الواتساب. لسا البوت مش مربوط على واتساب، هاد اختبار قبل ما يطلع حي.
+  </div>
+  <div id="chat"></div>
+  <div class="chips">
+    <button type="button" data-q="مرحبا">مرحبا 👋</button>
+    <button type="button" data-q="كم سعر كتاب فإنك بأعيننا">كم سعر كتاب فإنك بأعيننا؟</button>
+    <button type="button" data-q="كيف أشتري">كيف أشتري؟</button>
+    <button type="button" data-q="عندكم كوبون؟">عندكم كوبون؟</button>
+    <button type="button" data-q="شو عندكم كتب؟">شو عندكم كتب؟</button>
+  </div>
+  <form id="form">
+    <input id="input" type="text" placeholder="اكتب رسالتك هون..." autocomplete="off" enterkeyhint="send">
+    <button id="sendBtn" type="submit">إرسال</button>
+  </form>
+  <footer>محرك مجاني — Pollinations (بدون مفتاح) • البوت بيرد من الكتالوج الحقيقي فقط، وما بيخترع أسعار<br>الردود ممكن تكون بطيئة أحياناً (لحد 25 ثانية) أو تغلط — إذا شفت غلط، قول لسند.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // نفس الحقائق ونفس تعليمات النظام اللي في بوت الواتساب (replies.json) — حرفياً
+  var FACTS = "الكتب (7 كتب رقمية PDF من تأليف د. صلاح زعرب):\n1. فإنك بأعيننا — 7 شيكل\n2. وجدت نفسي — 8 شيكل\n3. ملامح غزة ونهاية إسرائيل — 10 شيكل\n4. الكون كله يسبح لله — 8 شيكل\n5. ماذا لو آخر صلاتك تصلي به — 12 شيكل\n6. قصص سيدنا يوسف عليه السلام — 10 شيكل\n7. مقبرة القرارات الصغيرة — 3 شيكل\nكوبون الخصم: SALAH يعطي خصم 20% على أي كتاب.\nالدفع: جوال باي أو بال بي على الرقم 0599624258، ثم إرسال صورة وصل الدفع على الواتساب، ويتم التحقق وإرسال الكتاب.\nالمسابقة: «اربح 100 دولار» تنتهي 30 تشرين الثاني/نوفمبر 2026.\nالمتجر: https://salahzarabstore.com\nالرد على مدار الساعة (24/7).";
+
+  var GREETING = "أهلاً وسهلاً فيك بمتجر د. صلاح زعرب 🌿\nأنا مساعد المتجر، وبخدمتك بأي وقت.\n\nعندنا 7 كتب رقمية (PDF) من تأليف د. صلاح زعرب — كتب إيمانية وتطوير ذات، بأسعار بتبدأ من 3 شيكل بس.\n\nبقدر أساعدك بثلاث شغلات:\n• تشوف الكتب والأسعار — اكتب «الكتب»\n• تعرف كيف تطلب وتدفع — اكتب «كيف أشتري»\n• تعرف عن المسابقة — اكتب «المسابقة»\n\nشو بتحب تشوف أول؟";
+
+  var SYSTEM_PROMPT = "أنت «مساعد متجر د. صلاح زعرب» — موظف خدمة زبائن محترف، بترد بالعربية الشامية الفلسطينية بأسلوب دافئ ومحترم ومختصر. ردودك قصيرة (من سطرين لخمسة أسطر كحد أقصى) وتناسب الواتساب.\n\nقواعد صارمة — خالفها ممنوع:\n- استخدم ONLY الحقائق التالية عن المتجر، ولا تخترع أي سعر أو كتاب أو رقم دفع أو تفصيلة:\n" + FACTS + "\n- إذا سألك الزبون عن شي مش مذكور في الحقائق، قول «بتأكد لك من المتجر وبرد عليك» ولا تخمّن أبداً.\n- لا تذكر أسعاراً غير المذكورة أعلاه، ولا كتباً غير المذكورة.\n- إذا طلب الزبون الشراء، ذكّره بخطوات الدفع (جوال باي / بال بي على الرقم 0599624258) وإرسال صورة الوصل.\n- لا تقل إنك ذكاء اصطناعي أو روبوت إلا إذا سألك الزبون مباشرة.\n- رد بالعربية فقط.";
+
+  var FALLBACK = "شكراً لتواصلك مع متجر د. صلاح زعرب 🙏\nما فهمت رسالتك بالظبط، بس بقدر أساعدك بهدول:\n• اكتب «الكتب» لتشوف قائمة الكتب والأسعار.\n• اكتب «كيف أشتري» لتعرف خطوات الشراء والدفع.\n• اكتب «المسابقة» لتعرف عن مسابقة الـ 100 دولار.\n• المتجر: https://salahzarabstore.com";
+
+  var VALID_PRICES = [3, 7, 8, 10, 12, 2.4, 5.6, 6.4, 9.6]; // أسعار الكتالوج + أسعار ما بعد خصم 20%
+
+  var chat = document.getElementById("chat");
+  var input = document.getElementById("input");
+  var sendBtn = document.getElementById("sendBtn");
+  var greeted = false;
+
+  function addMsg(text, who) {
+    var d = document.createElement("div");
+    d.className = "msg " + who;
+    d.textContent = text;
+    chat.appendChild(d);
+    chat.scrollTop = chat.scrollHeight;
+    return d;
+  }
+
+  function guard(reply) {
+    if (!reply || typeof reply !== "string") return null;
+    var text = reply.replace(/\*\*/g, "").replace(/^#+\s*/gm, "").trim();
+    if (!text) return null;
+    if (text.length > 600) {
+      text = text.slice(0, 600);
+      var cut = text.lastIndexOf(" ");
+      if (cut > 100) text = text.slice(0, cut);
+      text = text.trim() + "…";
+    }
+    var priceRe = /(\d+(?:[.,]\d+)?)\s*(شيكل|شيقل|₪)/g, m;
+    while ((m = priceRe.exec(text))) {
+      if (VALID_PRICES.indexOf(parseFloat(m[1].replace(",", "."))) === -1) return null;
+    }
+    var pctRe = /(\d+)\s*%/g;
+    while ((m = pctRe.exec(text))) {
+      if (Number(m[1]) !== 20) return null;
+    }
+    return text;
+  }
+
+  function bookList() {
+    return "📚 كتب المتجر:\n1. فإنك بأعيننا — 7 شيكل\n2. وجدت نفسي — 8 شيكل\n3. ملامح غزة ونهاية إسرائيل — 10 شيكل\n4. الكون كله يسبح لله — 8 شيكل\n5. ماذا لو آخر صلاتك تصلي به — 12 شيكل\n6. قصص سيدنا يوسف عليه السلام — 10 شيكل\n7. مقبرة القرارات الصغيرة — 3 شيكل\n\nالمتجر: https://salahzarabstore.com\n\nاكتب رقم الكتاب (1-7) أو اسمه لتعرف تفاصيله وكيف تشتريه.";
+  }
+
+  function fastPath(q) {
+    var t = q.toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[؟?!.,،]/g, " ").replace(/\s+/g, " ").trim();
+    var books = [
+      ["فانك باعيننا", "📖 فإنك بأعيننا\nالسعر: 7 شيكل — كتاب رقمي PDF.\n\nللشراء: حوّل 7 شيكل على جوال باي أو بال بي — الرقم: 0599624258، وبعدها ابعت صورة الوصل هون.\nالمتجر: https://salahzarabstore.com"],
+      ["وجدت نفسي", "📖 وجدت نفسي\nالسعر: 8 شيكل — كتاب رقمي PDF.\n\nللشراء: حوّل 8 شيكل على جوال باي أو بال بي — الرقم: 0599624258، وبعدها ابعت صورة الوصل هون.\nالمتجر: https://salahzarabstore.com"],
+      ["ملامح غزه ونهايه اسرائيل", "📖 ملامح غزة ونهاية إسرائيل\nالسعر: 10 شيكل — كتاب رقمي PDF.\n\nللشراء: حوّل 10 شيكل على جوال باي أو بال بي — الرقم: 0599624258، وبعدها ابعت صورة الوصل هون.\nالمتجر: https://salahzarabstore.com"],
+      ["الكون كله يسبح لله", "📖 الكون كله يسبح لله\nالسعر: 8 شيكل — كتاب رقمي PDF.\n\nللشراء: حوّل 8 شيكل على جوال باي أو بال بي — الرقم: 0599624258، وبعدها ابعت صورة الوصل هون.\nالمتجر: https://salahzarabstore.com"],
+      ["ماذا لو اخر صلاتك تصلي به", "📖 ماذا لو آخر صلاتك تصلي به\nالسعر: 12 شيكل — كتاب رقمي PDF.\n\nللشراء: حوّل 12 شيكل على جوال باي أو بال بي — الرقم: 0599624258، وبعدها ابعت صورة الوصل هون.\nالمتجر: https://salahzarabstore.com"],
+      ["قصص سيدنا يوسف", "📖 قصص سيدنا يوسف عليه السلام\nالسعر: 10 شيكل — كتاب رقمي PDF.\n\nللشراء: حوّل 10 شيكل على جوال باي أو بال بي — الرقم: 0599624258، وبعدها ابعت صورة الوصل هون.\nالمتجر: https://salahzarabstore.com"],
+      ["مقبره القرارات الصغيره", "📖 مقبرة القرارات الصغيرة\nالسعر: 3 شيكل — كتاب رقمي PDF.\n\nللشراء: حوّل 3 شيكل على جوال باي أو بال بي — الرقم: 0599624258، وبعدها ابعت صورة الوصل هون.\nالمتجر: https://salahzarabstore.com"]
+    ];
+    var i;
+    if (/^[1-7]$/.test(t)) return books[Number(t) - 1][1];
+    for (i = 0; i < books.length; i++) {
+      if (t.indexOf(books[i][0]) !== -1) return books[i][1];
+    }
+    if (/كوبون|خصم|كود خصم|تخفيض/.test(t)) return "🎟️ كوبون الخصم: SALAH\nيعطيك خصم 20% على أي كتاب.\n\nمثال: كتاب «فإنك بأعيننا» سعره 7 شيكل، مع الكوبون بيصير 5.6 شيكل.\n\nطريقة الاستخدام: بعد ما تحوّل، اكتب مع الوصل كلمة SALAH، وبنخصم لك 20% من السعر.\nالمتجر: https://salahzarabstore.com";
+    if (/كتب|قائمه|اسعار|الاسعار|كم سعر|بكم|سعر/.test(t)) return bookList();
+    if (/اشتري|شراء|اطلب|طلب|ادفع|الدفع|كيف ادفع|طريقه الدفع|حساب|محفظه/.test(t)) return "🛒 كيف تشتري؟\n1. اختر الكتاب من القائمة.\n2. حوّل ثمنه على جوال باي أو بال بي — الرقم: 0599624258\n3. ابعت صورة وصل الدفع هون بالمحادثة.\n4. بنتحقق من الوصل وبنبعتلك الكتاب.\n\nالمتجر: https://salahzarabstore.com";
+    if (/مسابقه|مسابقة|اربح|100 دولار|جائزه|هديه/.test(t)) return "🎁 مسابقة «اربح 100 دولار»\nبتنتهي بتاريخ 30 تشرين الثاني/نوفمبر 2026.\nشارك بالشراء من المتجر وادخل السحب.\nالتفاصيل بالمتجر: https://salahzarabstore.com";
+    return null;
+  }
+
+  function isGreeting(q) {
+    var t = q.toLowerCase();
+    return /(سلام|مرحبا|هلا|اهلا|صباح|مساء|هاي|hello|\bhi\b)/.test(t) || t.trim() === "";
+  }
+
+  async function askAI(q) {
+    var prompt = SYSTEM_PROMPT + "\n\nرسالة الزبون: " + q + "\n\nردك:";
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 25000);
+    try {
+      var res = await fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt), { signal: ctrl.signal });
+      if (!res.ok) return null;
+      return guard(await res.text());
+    } catch (e) {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function send(q) {
+    q = (q || "").trim();
+    if (!q) return;
+    addMsg(q, "user");
+    input.value = "";
+    sendBtn.disabled = true;
+    var typing = addMsg("البوت بيكتب...", "bot typing");
+
+    var reply = null;
+    if (isGreeting(q) && !greeted) {
+      greeted = true;
+      reply = GREETING;
+    } else {
+      reply = fastPath(q);
+      if (reply === null) reply = await askAI(q);
+      if (reply === null) reply = FALLBACK;
+    }
+    typing.remove();
+    addMsg(reply, "bot");
+    sendBtn.disabled = false;
+    input.focus();
+  }
+
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    send(input.value);
+  });
+  document.querySelectorAll(".chips button").forEach(function (b) {
+    b.addEventListener("click", function () { send(b.getAttribute("data-q")); });
+  });
+
+  // الترحيب الاحترافي بيظهر لحاله أول ما تفتح الصفحة
+  addMsg(GREETING, "bot");
+  greeted = true;
+  input.focus();
+})();
+</script>
+</body>
+</html>
