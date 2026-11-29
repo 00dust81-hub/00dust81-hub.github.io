@@ -98,23 +98,20 @@
 
   <!-- ======= المخرجات ======= -->
   <div class="card out" id="outCard">
-    <h2 style="font-size:19px">✅ جاهز — هاي القيم اللي بتلصقها في صفحة التشغيل</h2>
+    <h2 style="font-size:19px">✅ جاهز — ابعت هالقيم لسند وبيبعتلك ملف الـ APK دغري</h2>
     <div id="outRows"></div>
     <ol class="steps">
-      <li><b>الخطوة 1:</b> اضغط زر «افتح صفحة التشغيل» تحت — لازم تكون مسجّل دخول في غيت هب بحساب <b>00dust81-hub</b>.</li>
-      <li><b>الخطوة 2:</b> اضغط <b>Run workflow</b> (الزر الأخضر) والصق القيم من فوق في الخانات المطابقة، ثم اضغط <b>Run workflow</b> للتأكيد.</li>
-      <li><b>الخطوة 3:</b> انتظر أقل من دقيقة، ثم افتح «صفحة التنزيلات» ونزّل ملف الـ <b>APK</b> وثبّته على تلفونك. (الـ AAB لمتجر Play فقط — ما بيتثبّت على التلفون.)</li>
+      <li><b>الخطوة 1:</b> اضغط زر «انسخ طلب البناء» تحت — بينسخ كل القيم برسالة جاهزة.</li>
+      <li><b>الخطوة 2:</b> الصق الرسالة لسند في الشات — هو بيبني ملف الـ <b>APK</b> الحقيقي وبيرجعلك <b>رابط تحميل مباشر للملف</b> خلال دقيقة. ما بتحتاج غيت هب ولا تعبئة نماذج ولا انتظار في صفحات.</li>
     </ol>
-    <a class="btn teal big" id="runLink" href="https://github.com/00dust81-hub/00dust81-hub.github.io/actions/workflows/build-app.yml" target="_blank" rel="noopener">▶ افتح صفحة التشغيل (Run workflow)</a>
-    <div class="or">— أو —</div>
-    <a class="btn ghost big" href="https://github.com/00dust81-hub/00dust81-hub.github.io/releases" target="_blank" rel="noopener">⬇ صفحة التنزيلات (Releases) — بعد انتهاء البناء</a>
-    <p class="hint" style="margin-top:12px">رابط صفحة التشغيل (انسخه إذا ما فتح الزر):<br><span style="direction:ltr;display:inline-block">github.com/00dust81-hub/00dust81-hub.github.io/actions/workflows/build-app.yml</span></p>
+    <button class="btn teal big" id="copyRequest" type="button">📋 انسخ طلب البناء وابعته لسند</button>
+    <p class="hint" style="margin-top:12px">ملف الـ APK بيوصلك برابط تحميل مباشر — اضغط عليه وبيتنزّل الملف على تلفونك دغري، وبعدها ثبّته. (الـ AAB لمتجر Play فقط — ما بيتثبّت على التلفون.)</p>
   </div>
 
   <div class="card">
     <h2 style="font-size:19px">⚠️ لازم تعرف هاد قبل ما تبني</h2>
     <ul class="note">
-      <li><b>مجاني تماماً:</b> البناء يتم على GitHub Actions (مجاني للمستودعات العامة) — ما بتدفع ولا شي، وما في بطاقة ولا اشتراك.</li>
+      <li><b>مجاني تماماً:</b> سند بيبني لك ملف الـ APK — ما بتدفع ولا شي، وما في بطاقة ولا اشتراك.</li>
       <li><b>التطبيق غلاف WebView:</b> بيفتح موقعك الحي وبيحتاج إنترنت. زر الرجوع بيتنقّل داخل الموقع، وشاشة «لا يوجد اتصال» بتظهر بس إذا النت مقطوع فعلاً.</li>
       <li><b>احتفظ بملف الـ keystore وكلمة مروره (android):</b> بينزل مع الـ APK في صفحة التنزيلات — أي تحديث للتطبيق لازم يتوقّع بنفس المفتاح، وإلا التلفون بيرفض التحديث.</li>
       <li><b>متجر Google Play قد يرفض تطبيقات WebView الخالصة</b> إذا ما أضافت شي فوق الموقع — أضف ميزة أصلية واحدة قبل النشر إذا لزم.</li>
@@ -130,6 +127,7 @@
   var RUN_URL = "https://github.com/00dust81-hub/00dust81-hub.github.io/actions/workflows/build-app.yml";
   var REL_URL = "https://github.com/00dust81-hub/00dust81-hub.github.io/releases";
   var iconB64 = "";
+  var lastVals = null;
 
   function $(id){ return document.getElementById(id); }
   function showErr(id, msg){ var e = $(id); e.textContent = msg; e.classList.add("show"); }
@@ -205,7 +203,7 @@
         prev.src = dataUrl; prev.style.display = "block";
         var kb = Math.round((iconB64.length * 3 / 4) / 1024);
         $("iconHint").textContent = kb > 100
-          ? "الأيقونة جاهزة لكن حجمها " + kb + "KB — أكبر من 100KB، وصفحة التشغيل ممكن ترفضها. جرّب صورة أصغر أو أبسط."
+          ? "الأيقونة جاهزة لكن حجمها " + kb + "KB — أكبر من 100KB، والبناء ممكن يرفضها. جرّب صورة أصغر أو أبسط."
           : "الأيقونة جاهزة (" + kb + "KB) — بتروح مع البناء.";
       };
       img.onerror = function(){ showErr("siteErr", "ما قدرت أقرأ هاي الصورة — جرّب صورة PNG أو JPG تانية."); };
@@ -269,7 +267,28 @@
     ];
     if (iconB64) vals.push({ label: "icon_base64", value: iconB64, display: "(أيقونتك — " + Math.round(iconB64.length * 3 / 4 / 1024) + "KB، اضغط نسخ)" });
     else vals.push({ label: "icon_base64", value: "", display: "(فارغ — تُستخدم الأيقونة الافتراضية)" });
+    lastVals = vals;
     showOutput(vals);
+  });
+
+  // ---- copy the build request to send to Sanad ----
+  $("copyRequest").addEventListener("click", function(){
+    if (!lastVals) return;
+    var m = {};
+    lastVals.forEach(function(v){ m[v.label] = v.value; });
+    var msg = "حوّل هاد الموقع إلى APK:\nالرابط: " + (m.site_url || "") +
+      "\nاسم التطبيق: " + (m.app_name || "") +
+      "\nالحزمة: " + (m.package_name || "") +
+      "\nرقم النسخة: " + (m.version_code || "1") +
+      "\nالأيقونة: الافتراضية";
+    function done(){
+      var b = $("copyRequest");
+      b.textContent = "تم النسخ ✓ — الصقه لسند في الشات";
+      setTimeout(function(){ b.textContent = "📋 انسخ طلب البناء وابعته لسند"; }, 2500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(done, function(){ fallbackCopy(msg); done(); });
+    } else { fallbackCopy(msg); done(); }
   });
 
   // ---- app tab: analyze ----
