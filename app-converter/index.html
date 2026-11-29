@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F5">
+<title>حوّل موقعك أو تطبيقك إلى تطبيق أندرويد — مجاني وحقيقي</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg:#FAF9F5; --surface:#fff; --text:#1F1E1D; --muted:#6B6560; --accent:#D97757; --accent-dark:#B85C3E; --teal:#0F766E; --border:#E8E4DE; --ok-bg:#EAF7F0; --ok-tx:#0F766E; --warn-bg:#FDF0EC; --warn-tx:#8C3A22; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); font-size: 15px; margin: 6px 0 18px; }
+  .badge { display: inline-block; background: var(--ok-bg); color: var(--ok-tx); border-radius: 999px; padding: 2px 12px; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tab { flex: 1; padding: 12px 8px; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; color: var(--text); }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 16px; margin-bottom: 16px; }
+  label { display: block; font-weight: 700; font-size: 15px; margin: 14px 0 4px; }
+  label:first-child { margin-top: 0; }
+  input[type=text], input[type=url], input[type=number] { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; background: #fff; color: var(--text); direction: ltr; text-align: right; }
+  input[type=url] { text-align: left; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.7; }
+  .btn { display: block; width: 100%; padding: 13px; border: none; border-radius: 12px; background: var(--accent); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 18px; }
+  .btn.teal { background: var(--teal); }
+  .btn.ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn:active { opacity: .85; }
+  .err { display: none; background: var(--warn-bg); color: var(--warn-tx); border: 1px solid #F5C6B8; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-top: 12px; }
+  .err.show { display: block; }
+  .out { display: none; }
+  .out.show { display: block; }
+  .row { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
+  .row .k { flex: 0 0 118px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .row .v { flex: 1; min-width: 0; background: #F7F5F1; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; direction: ltr; text-align: left; overflow-x: auto; white-space: nowrap; }
+  .copy { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+  .copy.done { background: var(--ok-bg); color: var(--ok-tx); border-color: var(--ok-bg); }
+  .steps { margin: 14px 0; }
+  .steps li { margin: 8px 18px 8px 0; font-size: 15px; }
+  .steps b { color: var(--accent-dark); }
+  .honest { background: var(--warn-bg); border: 1px solid #F5C6B8; border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-top: 12px; line-height: 1.9; }
+  .honest b { color: var(--warn-tx); }
+  .okbox { background: var(--ok-bg); border: 1px solid #BFE6D2; border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-top: 12px; line-height: 1.9; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.9; }
+  .note li { margin: 4px 18px 4px 0; }
+  #iconPrev { width: 64px; height: 64px; border-radius: 14px; border: 1px solid var(--border); object-fit: cover; margin-top: 8px; display: none; }
+  .or { text-align: center; color: var(--muted); margin: 14px 0 4px; font-size: 14px; }
+  a.big { display: block; text-align: center; text-decoration: none; }
+  .foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px; line-height: 1.9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">مجاني 100% — بدون بطاقة وبدون اشتراك</span>
+  <h1>📱 حوّل موقعك أو تطبيقك إلى تطبيق أندرويد</h1>
+  <p class="sub">الصق رابط موقع أو رابط تطبيق، واحصل على ملف APK حقيقي يتثبّت على تلفونك + ملف AAB لمتجر Google Play. البناء يتم مجاناً على GitHub — لا يُبنى شي على تلفونك، لأن التلفون ما فيه أدوات أندرويد.</p>
+
+  <div class="tabs">
+    <button class="tab active" id="tabSite" type="button">🌐 رابط موقع</button>
+    <button class="tab" id="tabApp" type="button">📱 رابط تطبيق</button>
+  </div>
+
+  <!-- ======= تبويب الموقع ======= -->
+  <div class="card" id="sitePane">
+    <label for="siteUrl">رابط الموقع</label>
+    <input type="url" id="siteUrl" placeholder="https://example.com/" autocomplete="off">
+    <div class="hint">أي موقع: متجرك، مدونتك، صفحتك — يُبنى تطبيق يفتح الموقع نفسه.</div>
+
+    <label for="appName">اسم التطبيق</label>
+    <input type="text" id="appName" placeholder="مثال: متجر د. صلاح زعرب" autocomplete="off">
+
+    <label for="pkgName">اسم الحزمة (Package name)</label>
+    <input type="text" id="pkgName" placeholder="com.example.myapp" autocomplete="off">
+    <div class="hint">يُقترح تلقائياً من رابط الموقع — عدّله إذا بدك. لازم يكون أحرف إنجليزية صغيرة ونقاط، مثل com.example.myapp.</div>
+
+    <label for="verCode">رقم النسخة</label>
+    <input type="number" id="verCode" value="1" min="1" step="1">
+    <div class="hint">زوّده (2، 3...) مع كل تحديث جديد للتطبيق.</div>
+
+    <label for="iconFile">أيقونة التطبيق (اختياري)</label>
+    <input type="file" id="iconFile" accept="image/*">
+    <img id="iconPrev" alt="معاينة الأيقونة">
+    <div class="hint" id="iconHint">صورة مربعة صغيرة هي الأفضل (512×512 أو أقل، أقل من 100KB). بدون أيقونة تُستخدم أيقونة افتراضية (مربع تركوازي وحرف W ذهبي).</div>
+
+    <div class="err" id="siteErr"></div>
+    <button class="btn" id="prepareSite" type="button">جهّز لي ملفات البناء ✓</button>
+  </div>
+
+  <!-- ======= تبويب التطبيق ======= -->
+  <div class="card" id="appPane" style="display:none">
+    <label for="appUrl">رابط التطبيق</label>
+    <input type="url" id="appUrl" placeholder="رابط من Google Play أو App Store أو رابط APK مباشر" autocomplete="off">
+    <div class="hint">الصق رابط التطبيق من المتجر، أو رابط ملف APK مباشر.</div>
+    <div class="err" id="appErr"></div>
+    <button class="btn" id="analyzeApp" type="button">حلّل الرابط 🔍</button>
+    <div id="appResult"></div>
+  </div>
+
+  <!-- ======= المخرجات ======= -->
+  <div class="card out" id="outCard">
+    <h2 style="font-size:19px">✅ جاهز — هاي القيم اللي بتلصقها في صفحة التشغيل</h2>
+    <div id="outRows"></div>
+    <ol class="steps">
+      <li><b>الخطوة 1:</b> اضغط زر «افتح صفحة التشغيل» تحت — لازم تكون مسجّل دخول في غيت هب بحساب <b>00dust81-hub</b>.</li>
+      <li><b>الخطوة 2:</b> اضغط <b>Run workflow</b> (الزر الأخضر) والصق القيم من فوق في الخانات المطابقة، ثم اضغط <b>Run workflow</b> للتأكيد.</li>
+      <li><b>الخطوة 3:</b> انتظر أقل من دقيقة، ثم افتح «صفحة التنزيلات» ونزّل ملف الـ <b>APK</b> وثبّته على تلفونك. (الـ AAB لمتجر Play فقط — ما بيتثبّت على التلفون.)</li>
+    </ol>
+    <a class="btn teal big" id="runLink" href="https://github.com/00dust81-hub/00dust81-hub.github.io/actions/workflows/build-app.yml" target="_blank" rel="noopener">▶ افتح صفحة التشغيل (Run workflow)</a>
+    <div class="or">— أو —</div>
+    <a class="btn ghost big" href="https://github.com/00dust81-hub/00dust81-hub.github.io/releases" target="_blank" rel="noopener">⬇ صفحة التنزيلات (Releases) — بعد انتهاء البناء</a>
+    <p class="hint" style="margin-top:12px">رابط صفحة التشغيل (انسخه إذا ما فتح الزر):<br><span style="direction:ltr;display:inline-block">github.com/00dust81-hub/00dust81-hub.github.io/actions/workflows/build-app.yml</span></p>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:19px">⚠️ لازم تعرف هاد قبل ما تبني</h2>
+    <ul class="note">
+      <li><b>مجاني تماماً:</b> البناء يتم على GitHub Actions (مجاني للمستودعات العامة) — ما بتدفع ولا شي، وما في بطاقة ولا اشتراك.</li>
+      <li><b>التطبيق غلاف WebView:</b> بيفتح موقعك الحي وبيحتاج إنترنت. زر الرجوع بيتنقّل داخل الموقع، وشاشة «لا يوجد اتصال» بتظهر بس إذا النت مقطوع فعلاً.</li>
+      <li><b>احتفظ بملف الـ keystore وكلمة مروره (android):</b> بينزل مع الـ APK في صفحة التنزيلات — أي تحديث للتطبيق لازم يتوقّع بنفس المفتاح، وإلا التلفون بيرفض التحديث.</li>
+      <li><b>متجر Google Play قد يرفض تطبيقات WebView الخالصة</b> إذا ما أضافت شي فوق الموقع — أضف ميزة أصلية واحدة قبل النشر إذا لزم.</li>
+    </ul>
+  </div>
+
+  <p class="foot">صُنع بواسطة سند — البناء حقيقي 100%: كل زر هون بيعمل اللي مكتوب عليه، وما في أي زر وهمي.<br>إذا شي ما اشتغل، ارجع للشات وقول شو صار بالضبط.</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var RUN_URL = "https://github.com/00dust81-hub/00dust81-hub.github.io/actions/workflows/build-app.yml";
+  var REL_URL = "https://github.com/00dust81-hub/00dust81-hub.github.io/releases";
+  var iconB64 = "";
+
+  function $(id){ return document.getElementById(id); }
+  function showErr(id, msg){ var e = $(id); e.textContent = msg; e.classList.add("show"); }
+  function hideErr(id){ $(id).classList.remove("show"); }
+
+  function sanitizeSeg(s){
+    s = (s || "").toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/_+/g, "_").replace(/^_+|_+$/g, "");
+    if (!s) return "app";
+    if (/^[0-9]/.test(s)) s = "a" + s;
+    return s;
+  }
+  function suggestPackage(url){
+    try {
+      var h = new URL(url).hostname.replace(/^www\./, "");
+      var parts = h.split(".").filter(Boolean);
+      if (parts.length < 2) return "com.ahmad.app";
+      var segs = parts.reverse().map(sanitizeSeg);
+      segs.push("app");
+      var pkg = segs.join(".");
+      if (!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(pkg)) return "com.ahmad.app";
+      return pkg;
+    } catch(e){ return "com.ahmad.app"; }
+  }
+  function fileStem(pkg){
+    var last = (pkg || "app").split(".").pop();
+    return sanitizeSeg(last);
+  }
+  function normalizeUrl(u){
+    u = (u || "").trim();
+    if (!u) return "";
+    if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+    return u;
+  }
+  function validUrl(u){
+    try { var x = new URL(u); return x.protocol === "http:" || x.protocol === "https:"; } catch(e){ return false; }
+  }
+
+  // ---- tabs ----
+  $("tabSite").addEventListener("click", function(){
+    $("tabSite").classList.add("active"); $("tabApp").classList.remove("active");
+    $("sitePane").style.display = ""; $("appPane").style.display = "none";
+  });
+  $("tabApp").addEventListener("click", function(){
+    $("tabApp").classList.add("active"); $("tabSite").classList.remove("active");
+    $("appPane").style.display = ""; $("sitePane").style.display = "none";
+  });
+
+  // ---- auto package from site URL ----
+  $("siteUrl").addEventListener("change", function(){
+    var u = normalizeUrl($("siteUrl").value);
+    if (u && validUrl(u)){
+      $("siteUrl").value = u;
+      if (!$("pkgName").value.trim()) $("pkgName").value = suggestPackage(u);
+    }
+  });
+
+  // ---- icon: resize to 512 and base64 ----
+  $("iconFile").addEventListener("change", function(){
+    var f = $("iconFile").files && $("iconFile").files[0];
+    iconB64 = "";
+    var prev = $("iconPrev"); prev.style.display = "none";
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var c = document.createElement("canvas"); c.width = 512; c.height = 512;
+        var ctx = c.getContext("2d");
+        var s = Math.min(img.width, img.height), sx = (img.width - s) / 2, sy = (img.height - s) / 2;
+        ctx.drawImage(img, sx, sy, s, s, 0, 0, 512, 512);
+        var dataUrl = c.toDataURL("image/png");
+        iconB64 = dataUrl.split(",")[1] || "";
+        prev.src = dataUrl; prev.style.display = "block";
+        var kb = Math.round((iconB64.length * 3 / 4) / 1024);
+        $("iconHint").textContent = kb > 100
+          ? "الأيقونة جاهزة لكن حجمها " + kb + "KB — أكبر من 100KB، وصفحة التشغيل ممكن ترفضها. جرّب صورة أصغر أو أبسط."
+          : "الأيقونة جاهزة (" + kb + "KB) — بتروح مع البناء.";
+      };
+      img.onerror = function(){ showErr("siteErr", "ما قدرت أقرأ هاي الصورة — جرّب صورة PNG أو JPG تانية."); };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+
+  // ---- output card ----
+  function copyBtn(text){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "copy"; b.textContent = "نسخ";
+    b.addEventListener("click", function(){
+      function done(){ b.textContent = "تم ✓"; b.classList.add("done"); setTimeout(function(){ b.textContent = "نسخ"; b.classList.remove("done"); }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+    return b;
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+  }
+  function showOutput(vals){
+    var rows = $("outRows"); rows.innerHTML = "";
+    vals.forEach(function(v){
+      var r = document.createElement("div"); r.className = "row";
+      var k = document.createElement("div"); k.className = "k"; k.textContent = v.label;
+      var val = document.createElement("div"); val.className = "v"; val.textContent = v.display || v.value;
+      r.appendChild(k); r.appendChild(val); r.appendChild(copyBtn(v.value));
+      rows.appendChild(r);
+    });
+    $("outCard").classList.add("show");
+    $("outCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---- site tab: prepare ----
+  $("prepareSite").addEventListener("click", function(){
+    hideErr("siteErr");
+    var url = normalizeUrl($("siteUrl").value);
+    var name = $("appName").value.trim();
+    var pkg = $("pkgName").value.trim().toLowerCase();
+    var ver = parseInt($("verCode").value, 10);
+    if (!url || !validUrl(url)) return showErr("siteErr", "حط رابط موقع صحيح — لازم يبدأ بـ https:// مثلاً.");
+    $("siteUrl").value = url;
+    if (!name) return showErr("siteErr", "اكتب اسم التطبيق — هو الاسم اللي بيظهر على شاشة تلفونك.");
+    if (!pkg) pkg = suggestPackage(url);
+    if (!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(pkg)) return showErr("siteErr", "اسم الحزمة لازم يكون أحرف إنجليزية صغيرة ونقاط، مثل com.example.myapp — وكل جزء لازم يبدأ بحرف مش برقم.");
+    if (!ver || ver < 1) ver = 1;
+    $("pkgName").value = pkg;
+    var vals = [
+      { label: "site_url", value: url },
+      { label: "app_name", value: name },
+      { label: "package_name", value: pkg },
+      { label: "version_code", value: String(ver) },
+      { label: "file_stem", value: fileStem(pkg) }
+    ];
+    if (iconB64) vals.push({ label: "icon_base64", value: iconB64, display: "(أيقونتك — " + Math.round(iconB64.length * 3 / 4 / 1024) + "KB، اضغط نسخ)" });
+    else vals.push({ label: "icon_base64", value: "", display: "(فارغ — تُستخدم الأيقونة الافتراضية)" });
+    showOutput(vals);
+  });
+
+  // ---- app tab: analyze ----
+  function fillSiteAndPrepare(url, name, pkg){
+    $("siteUrl").value = url;
+    $("appName").value = name;
+    $("pkgName").value = pkg;
+    $("tabSite").click();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    $("prepareSite").click();
+  }
+  $("analyzeApp").addEventListener("click", function(){
+    hideErr("appErr");
+    var res = $("appResult"); res.innerHTML = "";
+    var raw = $("appUrl").value.trim();
+    var url = normalizeUrl(raw);
+    if (!raw || !validUrl(url)) return showErr("appErr", "حط رابط صحيح — رابط متجر أو رابط APK مباشر.");
+    $("appUrl").value = url;
+
+    // direct APK file
+    if (/\.apk(\?|#|$)/i.test(url)){
+      res.innerHTML = '<div class="okbox"><b>✅ هاد ملف APK جاهز — ما بيحتاج بناء.</b><br>نزّله مباشرة من الرابط وثبّته على تلفونك (ممكن تلفونك يطلب «السماح بالتثبيت من مصادر غير معروفة» — هاد طبيعي لملفات APK).</div>' +
+        '<a class="btn teal big" href="' + url.replace(/"/g, "") + '" target="_blank" rel="noopener">⬇ تنزيل ملف الـ APK مباشرة</a>';
+      return;
+    }
+    // Google Play
+    var pm = url.match(/play\.google\.com\/store\/apps\/details\?[^#]*[?&]id=([a-zA-Z0-9_.]+)/) || url.match(/play\.google\.com\/store\/apps\/details\?id=([a-zA-Z0-9_.]+)/);
+    if (pm){
+      var pid = pm[1];
+      var seg = sanitizeSeg(pid.split(".").pop());
+      var wrapPkg = "com.ahmad.wrap." + seg;
+      var dispName = pid.split(".").pop().replace(/[_-]+/g, " ");
+      dispName = dispName.charAt(0).toUpperCase() + dispName.slice(1) + " — المتجر";
+      res.innerHTML =
+        '<div class="honest"><b>⚠️ صراحة مهمة:</b> هاد رابط متجر Google Play — <b>ما بقدر أستخرج الـ APK الأصلي من المتجر</b>. هاد مستحيل تقنياً، والـ APK ملك صاحب التطبيق ومش متاح للتنزيل من المتجر.<br><br>' +
+        '<b>البديل الحقيقي اللي بقدر أعمله هون:</b> أبني لك تطبيق غلاف (WebView) يفتح صفحة التطبيق في المتجر — تثبّته، وبتفتح صفحة التطبيق، وزر «تثبيت» جوّا الصفحة بيفتح تطبيق المتجر نفسه وبتنزّل التطبيق الأصلي من هناك. اسم الحزمة مختلف عمداً (' + wrapPkg + ') عشان ما يتعارض مع التطبيق الأصلي إذا كان مثبّت عندك.</div>' +
+        '<button class="btn teal" id="buildWrap" type="button">✅ ابنِ تطبيق الغلاف لصفحة المتجر</button>' +
+        '<div class="honest"><b>وإذا التطبيق إلك أو مفتوح المصدر:</b> الـ APK الحقيقي بينبنى من المصدر مش من رابط المتجر — ابعت رابط المصدر (غيت هب) لسند في الشات وهو بيبنيه لك من الكود نفسه.</div>';
+      $("buildWrap").addEventListener("click", function(){ fillSiteAndPrepare(url, dispName, wrapPkg); });
+      return;
+    }
+    // App Store (Apple)
+    var am = url.match(/apps\.apple\.com\/[^\/]+\/app\/([^\/]+)\/id(\d+)/) || url.match(/apps\.apple\.com\/app\/([^\/]+)\/id(\d+)/);
+    if (am){
+      var slug = sanitizeSeg(am[1]);
+      var wrapPkg2 = "com.ahmad.wrap." + slug;
+      var dispName2 = am[1].replace(/-/g, " ") + " — المتجر";
+      res.innerHTML =
+        '<div class="honest"><b>⚠️ صراحة مهمة:</b> هاد رابط متجر آبل (App Store) — تطبيقات الآيفون <b>ما بتشتغل على الأندرويد أبداً</b>، والـ APK خاص بالأندرويد فقط، فما في APK أصلي لهاد التطبيق على تلفونك.<br><br>' +
+        '<b>البديل الحقيقي:</b> أبني لك تطبيق غلاف <b>للمعاينة فقط</b> — يفتح صفحة التطبيق في متجر آبل عشان تشوف الصور والوصف والتقييمات، لكن زر التنزيل جوّا الصفحة ما رح يثبّت شي على الأندرويد.</div>' +
+        '<button class="btn teal" id="buildWrap2" type="button">✅ ابنِ غلاف معاينة لصفحة المتجر</button>';
+      $("buildWrap2").addEventListener("click", function(){ fillSiteAndPrepare(url, dispName2, wrapPkg2); });
+      return;
+    }
+    // any other link = treat as a website
+    res.innerHTML = '<div class="okbox"><b>هاد رابط عادي مش رابط متجر</b> — بتعامل معه مثل أي موقع: حوّلته لخانة الموقع، اكتب اسم التطبيق واضغط «جهّز لي ملفات البناء».</div>';
+    $("siteUrl").value = url;
+    $("pkgName").value = suggestPackage(url);
+    $("tabSite").click();
+  });
+})();
+</script>
+</body>
+</html>

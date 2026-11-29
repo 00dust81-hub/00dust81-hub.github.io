@@ -67,6 +67,13 @@
   .chat-item button { border: none; background: none; color: var(--muted); font-size: 16px; cursor: pointer; }
   .close-x { float: left; border: none; background: none; font-size: 20px; cursor: pointer; color: var(--muted); }
   .save-btn { width: 100%; margin-top: 16px; padding: 12px; border: none; border-radius: 12px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .panel.conv .sheet { width: min(680px, 96vw); padding: 0; display: flex; flex-direction: column; }
+  .conv-head { padding: 14px 16px 8px; border-bottom: 1px solid var(--border); }
+  .conv-head h3 { font-size: 18px; }
+  .conv-head .sub { font-size: 13px; color: var(--muted); }
+  .conv-frame { flex: 1; border: none; width: 100%; min-height: 0; background: var(--bg); }
+  .conv-foot { padding: 10px 16px 14px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); text-align: center; }
+  .conv-foot a { color: var(--accent-dark); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -75,6 +82,7 @@
     <div class="logo">و</div>
     <div class="title"><h1>وحش AI</h1><p>مساعد ذكاء اصطناعي عربي — يرد عليك فوراً</p></div>
     <button class="hbtn" id="histBtn" title="المحادثات">☰</button>
+    <button class="hbtn" id="convBtn" title="تحويل أي موقع إلكتروني">🔄 تحويل</button>
     <button class="hbtn" id="newBtn" title="محادثة جديدة">✎ جديد</button>
     <button class="hbtn" id="setBtn" title="الإعدادات">⚙️</button>
   </header>
@@ -123,6 +131,18 @@
   </div>
 </div>
 
+<div class="panel conv" id="convPanel">
+  <div class="sheet">
+    <div class="conv-head">
+      <button class="close-x" data-close="convPanel">✕</button>
+      <h3>🔄 تحويل أي موقع إلكتروني</h3>
+      <p class="sub">حوّل أي موقع أو تطبيق إلى APK حقيقي — مجاني، نفس المحوّل الكامل</p>
+    </div>
+    <iframe class="conv-frame" id="convFrame" title="محوّل المواقع إلى تطبيقات" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe>
+    <div class="conv-foot">إذا ما فتحت الصفحة هون، <a href="/app-converter/" target="_blank" rel="noopener">افتح المحوّل كاملاً في تبويب جديد</a></div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -162,10 +182,13 @@
         '<button class="chip" data-q="اكتبلي فكرة مشروع صغير أقدر أبدأ فيه من الجوال">💡 فكرة مشروع</button>' +
         '<button class="chip" data-q="اكتبلي قصة قصيرة مضحكة عن قطة ذكية">😄 قصة قصيرة</button>' +
         '<button class="chip" data-q="شو الفرق بين الذكاء الاصطناعي وتعلم الآلة؟">🤖 سؤال عن الذكاء الاصطناعي</button>' +
+        '<button class="chip" id="convChip">📱 حوّل موقع إلى تطبيق</button>' +
         '</div></div>';
-      chatEl.querySelectorAll(".chip").forEach(function(b){
+      chatEl.querySelectorAll(".chip[data-q]").forEach(function(b){
         b.addEventListener("click", function(){ inputEl.value = b.getAttribute("data-q"); send(); });
       });
+      var cc = document.getElementById("convChip");
+      if (cc) cc.addEventListener("click", openConv);
       return;
     }
     c.msgs.forEach(function(m){
@@ -199,6 +222,15 @@
   document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", function(){ closePanel(b.getAttribute("data-close")); }); });
   document.querySelectorAll(".panel").forEach(function(p){ p.addEventListener("click", function(e){ if (e.target === p) p.classList.remove("open"); }); });
   document.getElementById("histBtn").addEventListener("click", function(){ renderHist(); openPanel("histPanel"); });
+  var convLoaded = false;
+  function openConv(){
+    if (!convLoaded){
+      document.getElementById("convFrame").src = "/app-converter/";
+      convLoaded = true;
+    }
+    openPanel("convPanel");
+  }
+  document.getElementById("convBtn").addEventListener("click", openConv);
   document.getElementById("newBtn").addEventListener("click", newChat);
   document.getElementById("setBtn").addEventListener("click", function(){
     var s = settings();
