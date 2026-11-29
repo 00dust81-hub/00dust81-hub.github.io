@@ -175,6 +175,7 @@ if [ ! -f "$SRC/main/res/mipmap-mdpi/ic_launcher.png" ]; then
   echo "== icon: template icons missing — writing embedded default icon =="
   printf '%s' "$DEFAULT_ICON_B64" | base64 -d > "$WORK/default-icon.png"
   for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+    mkdir -p "$SRC/main/res/$d"
     cp "$WORK/default-icon.png" "$SRC/main/res/$d/ic_launcher.png"
     cp "$WORK/default-icon.png" "$SRC/main/res/$d/ic_launcher_round.png"
   done
@@ -198,6 +199,7 @@ img = Image.open(src).convert("RGBA")
 sizes = {"mipmap-mdpi": 48, "mipmap-hdpi": 72, "mipmap-xhdpi": 96,
          "mipmap-xxhdpi": 144, "mipmap-xxxhdpi": 192}
 for folder, px in sizes.items():
+    os.makedirs(os.path.join(res, folder), exist_ok=True)
     small = img.resize((px, px), Image.LANCZOS)
     small.save(os.path.join(res, folder, "ic_launcher.png"))
     circ = Image.new("RGBA", (px, px), (0, 0, 0, 0))
@@ -211,6 +213,7 @@ PY
   else
     echo "icon: PIL unavailable — using the PNG as-is for all densities"
     for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+      mkdir -p "$SRC/main/res/$d"
       cp "$WORK/icon.png" "$SRC/main/res/$d/ic_launcher.png"
       cp "$WORK/icon.png" "$SRC/main/res/$d/ic_launcher_round.png"
     done
