@@ -1,0 +1,86 @@
+# Website-to-App Builder — fast build (goal: under 1 minute, click to download links)
+# No Gradle, no SDK install:
+#  - GitHub-hosted runners already have the Android SDK preinstalled
+#  - bundletool.jar is downloaded from Google's official release at build time
+#  - the build uses only aapt2 + javac + d8 + zipalign + apksigner (+ bundletool)
+name: Build Android App
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: "Website URL (e.g. https://example.com/)"
+        required: true
+        type: string
+      app_name:
+        description: "App display name (e.g. My App)"
+        required: true
+        type: string
+      package_name:
+        description: "Android package name (e.g. com.example.myapp)"
+        required: true
+        type: string
+      icon_base64:
+        description: "App icon PNG as base64 (optional; small PNG, ideally <= 512x512 and < 100 KB)"
+        required: false
+        type: string
+        default: ""
+      version_code:
+        description: "Version code (number, increase it for each update)"
+        required: false
+        type: string
+        default: "1"
+      file_stem:
+        description: "Output file name without extension, ASCII only (optional; default: from the package name)"
+        required: false
+        type: string
+        default: ""
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Download bundletool (for the AAB)
+        run: |
+          mkdir -p app-builder/tools
+          curl -sL -o app-builder/tools/bundletool.jar "https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar"
+          if [ ! -s app-builder/tools/bundletool.jar ] || ! python3 -c "import zipfile,sys; sys.exit(0 if zipfile.ZipFile('app-builder/tools/bundletool.jar').testzip() is None else 1)" 2>/dev/null; then
+            echo "::warning::bundletool download failed or corrupt — the APK will still be built, the AAB will be skipped"
+            rm -f app-builder/tools/bundletool.jar
+          fi
+
+      - name: Build APK and AAB
+        env:
+          SITE_URL: ${{ inputs.site_url }}
+          APP_NAME: ${{ inputs.app_name }}
+          PACKAGE_NAME: ${{ inputs.package_name }}
+          ICON_BASE64: ${{ inputs.icon_base64 }}
+          VERSION_CODE: ${{ inputs.version_code }}
+          FILE_STEM: ${{ inputs.file_stem }}
+          OUT_DIR: ${{ github.workspace }}/out
+        run: bash app-builder/build.sh
+
+      - name: Create release with APK + AAB + keystore
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="app-$(date -u +%Y%m%d-%H%M%S)"
+          FILES="out/*.apk out/app-release.keystore"
+          if ls out/*.aab >/dev/null 2>&1; then FILES="$FILES out/*.aab"; fi
+          gh release create "$TAG" $FILES \
+            --title "$TAG — ${{ inputs.app_name }}" \
+            --notes "Website: ${{ inputs.site_url }}
+          Package: ${{ inputs.package_name }} (version code ${{ inputs.version_code }})
+          APK installs on a phone. AAB is for Google Play upload only — it cannot be installed on a phone.
+          KEEP app-release.keystore: every update must be signed with the same key (password: android)."
