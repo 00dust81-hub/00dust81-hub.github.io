@@ -32,6 +32,9 @@
       html, body { overscroll-behavior: none; margin: 0; }
       body { min-height: 100dvh; overflow: hidden; background: rgb(var(--color-bg, 255 255 255)); -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-touch-callout: none; }
       input, textarea, [contenteditable] { -webkit-user-select: text; -moz-user-select: text; user-select: text; }
+      /* Safety net: if the main stylesheet fails to load (weak connection),
+         no image can ever blow up past the screen width. */
+      img { max-width: 100%; height: auto; }
       /* Platform shell lives on #app-shell so AI-authored `#root { ... }` rules
          can't override platform positioning. #app-shell > #root is (0,2,0) which
          beats AI's (0,1,0) #root selectors via specificity. */
@@ -49,7 +52,7 @@
          sm:/md:/lg: breakpoints) does the work. Safe-area vars stay (they
          resolve to 0 on desktop, harmless). Nothing else changes. */
     </style>
-    <script type="module" crossorigin src="/assets/index-CLaYliEo.js"></script>
+    <script type="module" crossorigin src="/assets/index-BLIOg5lj.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CvE44hyp.css">
   </head>
   <body>
