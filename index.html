@@ -51,11 +51,44 @@
          viewport at every width and the app's own responsive layout (its
          sm:/md:/lg: breakpoints) does the work. Safe-area vars stay (they
          resolve to 0 on desktop, harmless). Nothing else changes. */
+      /* ── Cold-boot splash (v1.5.9) ──
+         Paints before any JS or image loads: a cream full-screen cover with
+         the gold-framed logo. Real HTML text (Tajawal, the store's own font)
+         so the Arabic stays crisp and correct — no text baked into an image.
+         The hero photo fades in on load; if it fails, the frame + text stay.
+         The fade class (.hide) is added by src/lib/splash.js on first render
+         and by the inline failsafe below after 4s at the latest. */
+      #app-splash { position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center; background: #FAF6EE; padding: 20px; box-sizing: border-box; transition: opacity .45s ease; }
+      #app-splash.hide { opacity: 0; pointer-events: none; }
+      .splash-logo { width: min(78vw, 320px); background: #FFFDF7; border: 2px solid #C29C4A; outline: 1px solid #C29C4A; outline-offset: 6px; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(12, 27, 51, 0.35); text-align: center; }
+      .splash-hero { display: block; width: 100%; height: 300px; -o-object-fit: cover; object-fit: cover; -o-object-position: top center; object-position: top center; opacity: 0; transition: opacity .6s ease; background: #EFE7D3; }
+      .splash-hero.loaded { opacity: 1; }
+      .splash-feather { display: block; width: 64px; height: 64px; margin: -32px auto 0; position: relative; border-radius: 50%; border: 2px solid #C29C4A; background: #0C1B33; -o-object-fit: cover; object-fit: cover; }
+      .splash-banner { background: #0C1B33; color: #C29C4A; font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.5; padding: 12px 10px; margin-top: 12px; }
+      .splash-tagline { color: #0C1B33; font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.6; padding: 12px 10px 16px; }
+      @media (prefers-reduced-motion: reduce) {
+        #app-splash, .splash-hero { transition: none; }
+        .splash-hero { opacity: 1; }
+      }
     </style>
-    <script type="module" crossorigin src="/assets/index-DaCUaiIo.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-0H89_sVl.css">
+    <script type="module" crossorigin src="/assets/index-BFsZ8rmk.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B_0uGOJL.css">
   </head>
   <body>
+    <!-- Cold-boot splash (v1.5.9): paints instantly from this inline markup
+         + CSS — before any JS or image loads. Cream cover, gold double-framed
+         logo, real HTML text. The hero photo fades in on load; on error it
+         is dropped and the frame + text stand on their own. Removed by
+         src/lib/splash.js at first render, or by the inline failsafe below
+         after 4s at the latest (never waits for images). -->
+    <div id="app-splash" role="status" aria-label="متجر كتب د. صلاح زعرب — جارٍ التحميل">
+      <div class="splash-logo">
+        <img class="splash-hero" src="/files/covers/splash-hero.jpg" alt="د. صلاح زعرب" width="512" height="910" onload="this.classList.add('loaded')" onerror="this.remove()" />
+        <img class="splash-feather" src="/files/app-images/4cfd7e62-f1a6-47a8-89a5-14ac8f97d40a/images/store_logo.png" alt="" width="64" height="64" onerror="this.remove()" />
+        <div class="splash-banner">متجر كتب د. صلاح زعرب</div>
+        <div class="splash-tagline">معرفة • إلهام • مستقبل أفضل</div>
+      </div>
+    </div>
     <div id="app-shell"><div id="root"></div></div>
     <script>
     // ── Error capture ──
@@ -204,6 +237,29 @@
         window.__wkOAuth = { code: code, to: ok ? to : null }
         history.replaceState(null, '', ok ? to : location.pathname + location.search)
       } catch (e) { /* main.jsx falls back to reading the fragment itself */ }
+    })()
+    </script>
+    <script>
+    // ── Splash failsafe (v1.5.9) ──
+    // Last resort: remove #app-splash after 4s even if the JS bundle never
+    // loads or the app never mounts (weak connection, gate probe hung).
+    // Never waits for images. Reduced motion → remove at once, no fade.
+    // Harmless when main.jsx already hid the splash (getElementById is null).
+    // Mirrors SPLASH_MAX_WAIT_MS / SPLASH_FADE_MS in src/lib/splash.js.
+    ;(function() {
+      var MAX_WAIT_MS = 4000
+      var FADE_MS = 450
+      setTimeout(function() {
+        try {
+          var el = document.getElementById('app-splash')
+          if (!el) return
+          var reduced = false
+          try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) } catch (e) {}
+          if (reduced) { el.remove(); return }
+          el.classList.add('hide')
+          setTimeout(function() { try { el.remove() } catch (e) {} }, FADE_MS)
+        } catch (e) {}
+      }, MAX_WAIT_MS)
     })()
     </script>
   <!-- prerender-noscript --><noscript><h1>متجر د. صلاح زعرب</h1><p>كتب إلكترونية — تأليف د. صلاح زعرب.</p><ul>
