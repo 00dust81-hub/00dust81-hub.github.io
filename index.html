@@ -57,7 +57,11 @@
          so the Arabic stays crisp and correct — no text baked into an image.
          The hero photo fades in on load; if it fails, the frame + text stay.
          The fade class (.hide) is added by src/lib/splash.js on first render
-         and by the inline failsafe below after 4s at the latest. */
+         only (v1.5.12: no more 4s hard removal — a slow bundle + the gate
+         probe can outlast 4s, and removing the splash then left a white
+         screen). If the app never boots, the inline detector below swaps
+         the splash content for an error UI with a reload button instead.
+         Never waits for images. */
       #app-splash { position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center; background: #FAF6EE; padding: 20px; box-sizing: border-box; transition: opacity .45s ease; }
       #app-splash.hide { opacity: 0; pointer-events: none; }
       .splash-logo { width: min(78vw, 320px); background: #FFFDF7; border: 2px solid #C29C4A; outline: 1px solid #C29C4A; outline-offset: 6px; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(12, 27, 51, 0.35); text-align: center; }
@@ -66,21 +70,30 @@
       .splash-feather { display: block; width: 64px; height: 64px; margin: -32px auto 0; position: relative; border-radius: 50%; border: 2px solid #C29C4A; background: #0C1B33; -o-object-fit: cover; object-fit: cover; }
       .splash-banner { background: #0C1B33; color: #C29C4A; font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.5; padding: 12px 10px; margin-top: 12px; }
       .splash-tagline { color: #0C1B33; font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.6; padding: 12px 10px 16px; }
+      /* ── Boot-error UI (v1.5.12) ── shown inside #app-splash when the
+         app never boots: same navy/gold identity as the splash banner. */
+      .splash-error { max-width: 320px; text-align: center; font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; color: #0C1B33; padding: 8px 18px; box-sizing: border-box; }
+      .splash-error h1 { font-size: 20px; font-weight: 800; line-height: 1.5; margin: 0 0 8px; }
+      .splash-error p { font-size: 14px; font-weight: 700; line-height: 1.7; margin: 0 0 18px; color: #3D4B63; }
+      .splash-error button { min-height: 48px; padding: 12px 28px; font-family: inherit; font-size: 16px; font-weight: 800; color: #C29C4A; background: #0C1B33; border: none; border-radius: 12px; cursor: pointer; }
       @media (prefers-reduced-motion: reduce) {
         #app-splash, .splash-hero { transition: none; }
         .splash-hero { opacity: 1; }
       }
     </style>
-    <script type="module" crossorigin src="/assets/index-D8ZfUynm.js"></script>
+    <script type="module" crossorigin src="/assets/index-D-57JHLM.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CVgkY45j.css">
   </head>
   <body>
-    <!-- Cold-boot splash (v1.5.9): paints instantly from this inline markup
-         + CSS — before any JS or image loads. Cream cover, gold double-framed
-         logo, real HTML text. The hero photo fades in on load; on error it
-         is dropped and the frame + text stand on their own. Removed by
-         src/lib/splash.js at first render, or by the inline failsafe below
-         after 4s at the latest (never waits for images). -->
+    <!-- Cold-boot splash (v1.5.9, reworked v1.5.12): paints instantly from
+         this inline markup + CSS — before any JS or image loads. Cream cover,
+         gold double-framed logo, real HTML text. The hero photo fades in on
+         load; on error it is dropped and the frame + text stand on their own.
+         Removed by src/lib/splash.js at first render ONLY (no time limit —
+         a slow bundle + the gate probe can outlast 4s). If the app never
+         boots, the inline detector below swaps this content for an error UI
+         with a reload button instead of a white screen. Never waits for
+         images. -->
     <div id="app-splash" role="status" aria-label="متجر كتب د. صلاح زعرب — جارٍ التحميل">
       <div class="splash-logo">
         <img class="splash-hero" src="/files/covers/splash-hero.jpg" alt="د. صلاح زعرب" width="512" height="910" onload="this.classList.add('loaded')" onerror="this.remove()" />
@@ -240,26 +253,73 @@
     })()
     </script>
     <script>
-    // ── Splash failsafe (v1.5.9) ──
-    // Last resort: remove #app-splash after 4s even if the JS bundle never
-    // loads or the app never mounts (weak connection, gate probe hung).
-    // Never waits for images. Reduced motion → remove at once, no fade.
-    // Harmless when main.jsx already hid the splash (getElementById is null).
-    // Mirrors SPLASH_MAX_WAIT_MS / SPLASH_FADE_MS in src/lib/splash.js.
+    // ── Boot failure detector (v1.5.12) ──
+    // Replaces the old 4s splash failsafe, which CAUSED the white screen:
+    // it removed #app-splash while the 1.63MB bundle was still downloading
+    // (or while bootGated's gate/status probe, up to 8s, was still in
+    // flight), leaving an empty #root. Now the splash stays until the app
+    // mounts — main.jsx sets window.__zrbMounted in dismissSplash() at
+    // first render — and this detector only ever ADDS an error UI:
+    //   1. immediately, when an app <script> / chunk fails to load
+    //      (capture-phase resource error, or a rejected dynamic import), or
+    //   2. as a safety net, BOOT_ERROR_TIMEOUT_MS (30s) after paint with
+    //      nothing mounted (stalled download / hung probe).
+    // The error UI lives INSIDE #app-splash (same copy + classes as
+    // showBootError() in src/lib/splash.js — keep the two in sync), so a
+    // late successful mount still clears it via hideSplashOnReady. A failed
+    // splash IMAGE never triggers this (images are decorative; onerror
+    // removes them and the frame + text stand). Reduced motion needs no
+    // special case here: nothing fades, the content is simply swapped.
     ;(function() {
-      var MAX_WAIT_MS = 4000
-      var FADE_MS = 450
-      setTimeout(function() {
-        try {
-          var el = document.getElementById('app-splash')
-          if (!el) return
-          var reduced = false
-          try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) } catch (e) {}
-          if (reduced) { el.remove(); return }
-          el.classList.add('hide')
-          setTimeout(function() { try { el.remove() } catch (e) {} }, FADE_MS)
-        } catch (e) {}
-      }, MAX_WAIT_MS)
+      var ERROR_TIMEOUT_MS = 30000
+      var shown = false
+      function mounted() {
+        try { return window.__zrbMounted === true } catch (e) { return false }
+      }
+      function showError() {
+        if (shown || mounted()) return
+        var el = document.getElementById('app-splash')
+        if (!el) return
+        shown = true
+        var box = document.createElement('div')
+        box.className = 'splash-error'
+        box.setAttribute('role', 'alert')
+        var title = document.createElement('h1')
+        title.textContent = 'تعذّر تحميل المتجر'
+        var msg = document.createElement('p')
+        msg.textContent = 'الاتصال بطيء أو تعذّر تحميل التطبيق. تحقّق من الإنترنت ثم أعد المحاولة.'
+        var btn = document.createElement('button')
+        btn.type = 'button'
+        btn.textContent = 'إعادة التحميل'
+        btn.addEventListener('click', function() { try { window.location.reload() } catch (e) {} })
+        box.appendChild(title)
+        box.appendChild(msg)
+        box.appendChild(btn)
+        if (typeof el.replaceChildren === 'function') el.replaceChildren(box)
+        else {
+          try { el.innerHTML = '' } catch (e) {}
+          el.appendChild(box)
+        }
+      }
+      // Failed app script / chunk: a resource error on a <script> element.
+      // Capture phase: resource errors don't bubble, but window sees them
+      // on the way down. Runtime errors have window as target — ignored.
+      window.addEventListener('error', function(e) {
+        if (mounted()) return
+        var t = e && e.target
+        if (t && t !== window && t.tagName === 'SCRIPT') showError()
+      }, true)
+      // Failed dynamic import() (a chunk that never arrived): the rejection
+      // message names the module/chunk. Other rejections are app business
+      // and must not fake a boot failure.
+      window.addEventListener('unhandledrejection', function(e) {
+        if (mounted()) return
+        var r = e && e.reason
+        var m = (r && r.message) || String(r || '')
+        if (/Failed to fetch dynamically imported module|Loading chunk [\w-]+ failed|Importing a module script failed/i.test(m)) showError()
+      })
+      // Safety net: still nothing mounted after the timeout.
+      setTimeout(function() { if (!mounted()) showError() }, ERROR_TIMEOUT_MS)
     })()
     </script>
   <!-- prerender-noscript --><noscript><h1>متجر د. صلاح زعرب</h1><p>كتب إلكترونية — تأليف د. صلاح زعرب.</p><ul>
