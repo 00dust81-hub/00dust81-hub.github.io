@@ -86,8 +86,8 @@
         .splash-hero { opacity: 1; }
       }
     </style>
-    <script type="module" crossorigin src="/assets/index-DGZ-T3JA.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BHoPSTvR.css">
+    <script type="module" crossorigin src="/assets/index-BxnyaD1G.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BToNu4Qy.css">
   </head>
   <body>
     <!-- Cold-boot splash (v1.5.9, reworked v1.5.12): paints instantly from
@@ -267,7 +267,7 @@
     // first render — and this detector only ever ADDS an error UI:
     //   1. immediately, when an app <script> / chunk fails to load
     //      (capture-phase resource error, or a rejected dynamic import), or
-    //   2. as a safety net, BOOT_ERROR_TIMEOUT_MS (30s) after paint with
+    //   2. as a safety net, BOOT_ERROR_TIMEOUT_MS (60s) after paint with
     //      nothing mounted (stalled download / hung probe).
     // The error UI lives INSIDE #app-splash (same copy + classes as
     // showBootError() in src/lib/splash.js — keep the two in sync), so a
@@ -276,7 +276,7 @@
     // removes them and the frame + text stand). Reduced motion needs no
     // special case here: nothing fades, the content is simply swapped.
     ;(function() {
-      var ERROR_TIMEOUT_MS = 30000
+      var ERROR_TIMEOUT_MS = 60000
       var shown = false
       function mounted() {
         try { return window.__zrbMounted === true } catch (e) { return false }
