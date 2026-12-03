@@ -1,0 +1,1 @@
+function i(r,t="970"){let e=String(r||"").replace(/[^\d]/g,"");return e?(e.startsWith("00")&&(e=e.slice(2)),e.startsWith(t)&&e.length>t.length+5?e:e.startsWith("0")?t+e.slice(1):e.length<=9?t+e:e):""}function n(r){const t=i(r);return t?t.startsWith("970")&&t.length===12?`0${t.slice(3,6)} ${t.slice(6,9)} ${t.slice(9)}`:t:""}export{i,n as p};
