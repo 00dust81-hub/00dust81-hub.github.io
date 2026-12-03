@@ -16,6 +16,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- v1.5.15 — خطوط Google بلا حجب لأول رسم: preload يبدأ الجلب فوراً
+         وonload يحوّله لورقة أنماط (display=swap أصلاً، فالنص يظهر بخط
+         النظام أولاً ثم يتبدّل). لو تعطّل الجافاسكربت، noscript يغطيها. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" /></noscript>
     <style>
       :root {
         --sat: env(safe-area-inset-top, 0px);
@@ -81,8 +86,8 @@
         .splash-hero { opacity: 1; }
       }
     </style>
-    <script type="module" crossorigin src="/assets/index-BWgauS7q.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-rKSUeGuj.css">
+    <script type="module" crossorigin src="/assets/index-DDRJNhds.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B0JNY5Bx.css">
   </head>
   <body>
     <!-- Cold-boot splash (v1.5.9, reworked v1.5.12): paints instantly from
