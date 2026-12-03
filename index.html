@@ -1,58 +1,340 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>متجر د. صلاح زعرب — نعود قريباً</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    background: #F6EAC8;
-    color: #0C1B33;
-    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-    padding: 24px;
-  }
-  .card {
-    max-width: 560px; width: 100%;
-    background: #fffdf6;
-    border: 2px solid #C29C4A;
-    border-radius: 20px;
-    padding: 40px 28px 36px;
-    text-align: center;
-    box-shadow: 0 10px 40px rgba(12, 27, 51, .12);
-  }
-  .mark {
-    width: 64px; height: 64px; margin: 0 auto 20px;
-    border-radius: 50%;
-    border: 4px solid #C29C4A;
-    border-top-color: #0C1B33;
-    animation: spin 1.2s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  h1 { font-size: 26px; line-height: 1.5; margin-bottom: 6px; }
-  .store { color: #C29C4A; font-size: 17px; font-weight: 700; margin-bottom: 18px; }
-  p { font-size: 18px; line-height: 1.9; }
-  .sorry { margin-top: 14px; font-size: 16px; color: #444; }
-  .thanks { margin-top: 18px; font-size: 18px; font-weight: 700; color: #0C1B33; }
-  .soon {
-    margin-top: 22px; display: inline-block;
-    background: #0C1B33; color: #F6EAC8;
-    font-weight: 700; font-size: 16px;
-    padding: 10px 26px; border-radius: 999px;
-  }
-</style>
-</head>
-<body>
-  <div class="card">
-    <div class="mark" aria-hidden="true"></div>
-    <h1>في خلل فني، يرجى الانتظار</h1>
-    <div class="store">متجر د. صلاح زعرب</div>
-    <p>المتجر متوقف مؤقتاً بسبب خلل فني، ونعمل على إصلاحه الآن.</p>
-    <p class="sorry">نعتذر منكم، هذا الأمر خارج عن إرادتنا.</p>
-    <p class="thanks">جزاكم الله خيراً على صبركم وتفهمكم</p>
-    <div class="soon">سنعود إليكم قريباً إن شاء الله</div>
-  </div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <!-- Block Google Translate: it rewrites React-owned DOM text nodes, which
+         crashes reconciliation (removeChild on replaced nodes) → white screen.
+         Apps are generated in the builder's own language; a crash is strictly
+         worse than no in-place translation. -->
+    <meta name="google" content="notranslate" />
+    <title>متجر د. صلاح زعرب</title>
+    <meta name="description" content="متجر د. صلاح زعرب — كتب إلكترونية في تطوير الذات والمعرفة والثقافة. ادفع عبر جوال باي أو بال باي واستلم كتابك على واتساب." />
+    <meta name="theme-color" content="#0C1B33" />
+    <meta name="wk-publish" content="zrb-v2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- v1.5.15 — خطوط Google بلا حجب لأول رسم: preload يبدأ الجلب فوراً
+         وonload يحوّله لورقة أنماط (display=swap أصلاً، فالنص يظهر بخط
+         النظام أولاً ثم يتبدّل). لو تعطّل الجافاسكربت، noscript يغطيها. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" /></noscript>
+    <style>
+      :root {
+        --sat: env(safe-area-inset-top, 0px);
+        --sab: env(safe-area-inset-bottom, 0px);
+        --sal: env(safe-area-inset-left, 0px);
+        --sar: env(safe-area-inset-right, 0px);
+      }
+      html {
+        min-height: calc(100% + var(--sat));
+        -webkit-tap-highlight-color: transparent;
+        -webkit-overflow-scrolling: touch;
+        touch-action: manipulation;
+      }
+      html, body { overscroll-behavior: none; margin: 0; }
+      body { min-height: 100dvh; overflow: hidden; background: rgb(var(--color-bg, 255 255 255)); -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      input, textarea, [contenteditable] { -webkit-user-select: text; -moz-user-select: text; user-select: text; }
+      /* Safety net: if the main stylesheet fails to load (weak connection),
+         no image can ever blow up past the screen width. */
+      img { max-width: 100%; height: auto; }
+      /* Platform shell lives on #app-shell so AI-authored `#root { ... }` rules
+         can't override platform positioning. #app-shell > #root is (0,2,0) which
+         beats AI's (0,1,0) #root selectors via specificity. */
+      #app-shell { display: contents; }
+      #app-shell > #root { position: fixed; top: 0; left: 0; right: 0; bottom: 0; }
+      /* DELETED 2026-07-26 — do not re-add. Same rule, same reason as the
+         phone shell (see preview-template/index.html for the full note); it hit
+         responsive-era apps ~10x harder (9.6% vs 1.0%) because this era's
+         aside+content+nav sibling layout leaves the fixed bar's position among
+         the children arbitrary. docs/_deadtap-shell38-audit-2026-07-26.md */
+      /* RESPONSIVE-ERA SHELL (experiment / ship reference).
+         The phone-era shell clamped #app-shell to a centered 390px bezel at
+         >=480px. This variant removes that clamp entirely: #root fills the
+         viewport at every width and the app's own responsive layout (its
+         sm:/md:/lg: breakpoints) does the work. Safe-area vars stay (they
+         resolve to 0 on desktop, harmless). Nothing else changes. */
+      /* ── Cold-boot splash (v1.5.9) ──
+         Paints before any JS or image loads: a cream full-screen cover with
+         the gold-framed logo. Real HTML text (Tajawal, the store's own font)
+         so the Arabic stays crisp and correct — no text baked into an image.
+         The hero photo fades in on load; if it fails, the frame + text stay.
+         The fade class (.hide) is added by src/lib/splash.js on first render
+         only (v1.5.12: no more 4s hard removal — a slow bundle + the gate
+         probe can outlast 4s, and removing the splash then left a white
+         screen). If the app never boots, the inline detector below swaps
+         the splash content for an error UI with a reload button instead.
+         Never waits for images. */
+      #app-splash { position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center; background: #FAF6EE; padding: 20px; box-sizing: border-box; transition: opacity .45s ease; }
+      #app-splash.hide { opacity: 0; pointer-events: none; }
+      .splash-logo { width: min(78vw, 320px); background: #FFFDF7; border: 2px solid #C29C4A; outline: 1px solid #C29C4A; outline-offset: 6px; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(12, 27, 51, 0.35); text-align: center; }
+      .splash-hero { display: block; width: 100%; height: 300px; -o-object-fit: cover; object-fit: cover; -o-object-position: top center; object-position: top center; opacity: 0; transition: opacity .6s ease; background: #EFE7D3; }
+      .splash-hero.loaded { opacity: 1; }
+      .splash-feather { display: block; width: 64px; height: 64px; margin: -32px auto 0; position: relative; border-radius: 50%; border: 2px solid #C29C4A; background: #0C1B33; -o-object-fit: cover; object-fit: cover; }
+      .splash-banner { background: #0C1B33; color: #C29C4A; font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.5; padding: 12px 10px; margin-top: 12px; }
+      .splash-tagline { color: #0C1B33; font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.6; padding: 12px 10px 16px; }
+      /* ── Boot-error UI (v1.5.12) ── shown inside #app-splash when the
+         app never boots: same navy/gold identity as the splash banner. */
+      .splash-error { max-width: 320px; text-align: center; font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; color: #0C1B33; padding: 8px 18px; box-sizing: border-box; }
+      .splash-error h1 { font-size: 20px; font-weight: 800; line-height: 1.5; margin: 0 0 8px; }
+      .splash-error p { font-size: 14px; font-weight: 700; line-height: 1.7; margin: 0 0 18px; color: #3D4B63; }
+      .splash-error button { min-height: 48px; padding: 12px 28px; font-family: inherit; font-size: 16px; font-weight: 800; color: #C29C4A; background: #0C1B33; border: none; border-radius: 12px; cursor: pointer; }
+      @media (prefers-reduced-motion: reduce) {
+        #app-splash, .splash-hero { transition: none; }
+        .splash-hero { opacity: 1; }
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-BJJ7f1vf.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CdXLAkro.css">
+  </head>
+  <body>
+    <!-- Cold-boot splash (v1.5.9, reworked v1.5.12): paints instantly from
+         this inline markup + CSS — before any JS or image loads. Cream cover,
+         gold double-framed logo, real HTML text. The hero photo fades in on
+         load; on error it is dropped and the frame + text stand on their own.
+         Removed by src/lib/splash.js at first render ONLY (no time limit —
+         a slow bundle + the gate probe can outlast 4s). If the app never
+         boots, the inline detector below swaps this content for an error UI
+         with a reload button instead of a white screen. Never waits for
+         images. -->
+    <div id="app-splash" role="status" aria-label="متجر كتب د. صلاح زعرب — جارٍ التحميل">
+      <div class="splash-logo">
+        <img class="splash-hero" src="/files/covers/splash-hero.jpg" alt="د. صلاح زعرب" width="512" height="910" onload="this.classList.add('loaded')" onerror="this.remove()" />
+        <img class="splash-feather" src="/files/app-images/4cfd7e62-f1a6-47a8-89a5-14ac8f97d40a/images/store_logo.png" alt="" width="64" height="64" onerror="this.remove()" />
+        <div class="splash-banner">متجر كتب د. صلاح زعرب</div>
+        <div class="splash-tagline">معرفة • إلهام • مستقبل أفضل</div>
+      </div>
+    </div>
+    <div id="app-shell"><div id="root"></div></div>
+    <script>
+    // ── Error capture ──
+    // Runs BEFORE module scripts so it catches ESM linking errors
+    // (e.g. "does not provide an export named 'X'") that would otherwise
+    // kill the module graph before any in-module listeners are registered.
+    ;(function() {
+      var seen = new Set()
+      window.__zrbErrors = window.__zrbErrors || []
+      // Vite HMR transport noise (C8): the preview proxy never forwards the HMR
+      // websocket, so the injected vite client fails to connect on EVERY load
+      // and console.errors about it. Pure environment noise — never an app
+      // error. Mirror of PREVIEW_NOISE_RE in src/lib/preview/noise-filter.ts
+      // (the chat route filters server-side with the same list); keep the two
+      // literals identical — scripts/_test-preview-noise-filter.ts pins them.
+      // Anchored to the "[vite] " prefix so an app's own websocket errors are
+      // never swallowed.
+      var NOISE_RE = /^\[vite\] (?:failed to connect to websocket|server connection lost|direct websocket connection fallback)/i
+      function report(msg, source) {
+        if (!msg) return
+        // Drop non-actionable noise before it costs a round-trip or a seen-slot:
+        // the opaque cross-origin "Script error." (browser redacts all detail)
+        // and library INFO:/DEBUG:/LOG: console lines (e.g. TFLite XNNPACK, routed
+        // to console.error by Emscripten). Mirrors the server-side guard in
+        // app-health.ts so old + new apps stay consistent.
+        var _m = String(msg).trim()
+        if (/^script error\.?$/i.test(_m) || /^(INFO|DEBUG|LOG):/i.test(_m)) return
+        if (NOISE_RE.test(_m)) return
+        if (seen.has(msg)) return
+        seen.add(msg)
+        if (seen.size > 50) seen.clear()
+        try {
+          window.parent.postMessage({ type: 'preview-error', error: { message: msg, source: source } }, '*')
+        } catch(e) {}
+        // Buffer for the published-app server reporter (_client-report.js), which
+        // loads as a module afterwards and drains this; also forward live if it's
+        // already installed. Caught here even if it happened before module load.
+        try {
+          window.__zrbErrors.push({ message: msg, source: source })
+          if (window.__zrbErrors.length > 50) window.__zrbErrors.shift()
+        } catch(e) {}
+        try { if (window.__zrbReportToServer) window.__zrbReportToServer(msg, source) } catch(e) {}
+      }
+      window.__previewReport = report
+
+      window.addEventListener('error', function(e) {
+        report(e.message, e.filename ? e.filename + ':' + e.lineno + ':' + e.colno : undefined)
+      })
+
+      window.addEventListener('unhandledrejection', function(e) {
+        var reason = e.reason
+        report(reason && reason.message ? reason.message : String(reason), 'unhandledrejection')
+      })
+
+      window.addEventListener('vite:error', function(e) {
+        var err = e.detail && e.detail.err
+        if (err) {
+          var msg = err.message || String(err)
+          var frame = (err.frame || err.loc) ? ((err.id || '') + ':' + ((err.loc && err.loc.line) || '')) : err.id
+          report(msg, frame || 'vite:error')
+        }
+      })
+
+      // Vite 5+ shows transform errors via a <vite-error-overlay> custom element
+      // in Shadow DOM — no console.error, no vite:error CustomEvent. Watch for
+      // it being mounted and pluck the message out.
+      function _reportOverlay(el) {
+        try {
+          var sr = el.shadowRoot
+          if (!sr) return
+          var msgEl = sr.querySelector('.message-body') || sr.querySelector('pre.message') || sr.querySelector('pre') || sr
+          var fileEl = sr.querySelector('.file-link') || sr.querySelector('.file')
+          var msg = (msgEl && msgEl.textContent || '').trim()
+          var file = fileEl && fileEl.textContent && fileEl.textContent.trim()
+          if (msg) report(msg.slice(0, 2000), file || 'vite:overlay')
+        } catch(e) {}
+      }
+      function _watchOverlay(el) {
+        // shadowRoot may not be attached yet; poll briefly.
+        var tries = 0
+        var tick = function() {
+          if (el.shadowRoot && el.shadowRoot.textContent && el.shadowRoot.textContent.length) _reportOverlay(el)
+          else if (tries++ < 20) setTimeout(tick, 50)
+        }
+        tick()
+      }
+      try {
+        new MutationObserver(function(muts) {
+          for (var i = 0; i < muts.length; i++) {
+            var added = muts[i].addedNodes
+            for (var j = 0; j < added.length; j++) {
+              var n = added[j]
+              if (n && n.nodeType === 1 && String(n.tagName).toLowerCase() === 'vite-error-overlay') _watchOverlay(n)
+            }
+          }
+        }).observe(document.documentElement, { childList: true, subtree: true })
+      } catch(e) {}
+
+      var _origError = console.error
+      console.error = function() {
+        var msg = ''
+        try {
+          var parts = []
+          for (var i = 0; i < arguments.length; i++) parts.push(String(arguments[i]))
+          msg = parts.join(' ')
+        } catch (e) { /* unstringifiable arg (null-proto object, revoked proxy) — pass through below */ }
+        // HMR transport noise: keep it out of the error console too (a red
+        // "failed" line is what users screenshot), but stay findable at the
+        // verbose level for anyone actually debugging the preview plumbing.
+        if (NOISE_RE.test(msg.trim())) {
+          try { console.debug.apply(console, arguments) } catch (e) {}
+          return
+        }
+        _origError.apply(console, arguments)
+        if (msg.indexOf('Warning:') === 0) return
+        // [vite]-prefixed lines: keep actual errors (Pre-transform, Internal
+        // server error, Failed to resolve import, …), drop info/HMR spam.
+        var isVite = /^\[vite\]/i.test(msg)
+        if (isVite && !/error|failed|invalid|cannot/i.test(msg)) return
+        if (!isVite && /^\[\w+\]/.test(msg)) return
+        report(msg, 'console.error')
+      }
+    })()
+    </script>
+    <script>
+    // ── Google sign-in return — consumed BEFORE any module evaluates ──
+    // /auth/app-callback lands here with #wk_code=<one-time>&wk_to=<page>
+    // (or ?wk_auth_error=1#wk_to=<page> when the sign-in failed). The app's
+    // own modules evaluate before main.jsx's handler, and some normalise the
+    // address at module scope (a hand-rolled route restore, a stray-hash
+    // sanitiser) — that used to erase the one-time code (visitor comes back
+    // signed OUT → asked to sign in again → loop) or the page. So the shell
+    // consumes the fragment first, where nothing can run before it: stash the
+    // pair on window.__wkOAuth and put the page back in the address bar.
+    // main.jsx exchanges the code from the stash. Shape rule = safeReturnPath
+    // in src/lib/_oauth-return.js (root-anchored "/?…" / "/#…", ≤512, no C0).
+    ;(function() {
+      try {
+        var h = location.hash || ''
+        if (!/(^#|&)wk_(code|to)=/.test(h)) return
+        var p = new URLSearchParams(h.slice(1))
+        var code = p.get('wk_code') || null
+        var to = p.get('wk_to')
+        var ok = typeof to === 'string' && to.length <= 512 && to.charAt(0) === '/'
+          && (to.charAt(1) === '?' || to.charAt(1) === '#') && !/[\u0000-\u001f\u007f]/.test(to)
+        window.__wkOAuth = { code: code, to: ok ? to : null }
+        history.replaceState(null, '', ok ? to : location.pathname + location.search)
+      } catch (e) { /* main.jsx falls back to reading the fragment itself */ }
+    })()
+    </script>
+    <script>
+    // ── Boot failure detector (v1.5.12) ──
+    // Replaces the old 4s splash failsafe, which CAUSED the white screen:
+    // it removed #app-splash while the 1.63MB bundle was still downloading
+    // (or while bootGated's gate/status probe, up to 8s, was still in
+    // flight), leaving an empty #root. Now the splash stays until the app
+    // mounts — main.jsx sets window.__zrbMounted in dismissSplash() at
+    // first render — and this detector only ever ADDS an error UI:
+    //   1. immediately, when an app <script> / chunk fails to load
+    //      (capture-phase resource error, or a rejected dynamic import), or
+    //   2. as a safety net, BOOT_ERROR_TIMEOUT_MS (60s) after paint with
+    //      nothing mounted (stalled download / hung probe).
+    // The error UI lives INSIDE #app-splash (same copy + classes as
+    // showBootError() in src/lib/splash.js — keep the two in sync), so a
+    // late successful mount still clears it via hideSplashOnReady. A failed
+    // splash IMAGE never triggers this (images are decorative; onerror
+    // removes them and the frame + text stand). Reduced motion needs no
+    // special case here: nothing fades, the content is simply swapped.
+    ;(function() {
+      var ERROR_TIMEOUT_MS = 60000
+      var shown = false
+      function mounted() {
+        try { return window.__zrbMounted === true } catch (e) { return false }
+      }
+      function showError() {
+        if (shown || mounted()) return
+        var el = document.getElementById('app-splash')
+        if (!el) return
+        shown = true
+        var box = document.createElement('div')
+        box.className = 'splash-error'
+        box.setAttribute('role', 'alert')
+        var title = document.createElement('h1')
+        title.textContent = 'تعذّر تحميل المتجر'
+        var msg = document.createElement('p')
+        msg.textContent = 'الاتصال بطيء أو تعذّر تحميل التطبيق. تحقّق من الإنترنت ثم أعد المحاولة.'
+        var btn = document.createElement('button')
+        btn.type = 'button'
+        btn.textContent = 'إعادة التحميل'
+        btn.addEventListener('click', function() { try { window.location.reload() } catch (e) {} })
+        box.appendChild(title)
+        box.appendChild(msg)
+        box.appendChild(btn)
+        if (typeof el.replaceChildren === 'function') el.replaceChildren(box)
+        else {
+          try { el.innerHTML = '' } catch (e) {}
+          el.appendChild(box)
+        }
+      }
+      // Failed app script / chunk: a resource error on a <script> element.
+      // Capture phase: resource errors don't bubble, but window sees them
+      // on the way down. Runtime errors have window as target — ignored.
+      window.addEventListener('error', function(e) {
+        if (mounted()) return
+        var t = e && e.target
+        if (t && t !== window && t.tagName === 'SCRIPT') showError()
+      }, true)
+      // Failed dynamic import() (a chunk that never arrived): the rejection
+      // message names the module/chunk. Other rejections are app business
+      // and must not fake a boot failure.
+      window.addEventListener('unhandledrejection', function(e) {
+        if (mounted()) return
+        var r = e && e.reason
+        var m = (r && r.message) || String(r || '')
+        if (/Failed to fetch dynamically imported module|Loading chunk [\w-]+ failed|Importing a module script failed/i.test(m)) showError()
+      })
+      // Safety net: still nothing mounted after the timeout.
+      setTimeout(function() { if (!mounted()) showError() }, ERROR_TIMEOUT_MS)
+    })()
+    </script>
+  <!-- prerender-noscript --><noscript><h1>متجر د. صلاح زعرب</h1><p>كتب إلكترونية — تأليف د. صلاح زعرب.</p><ul>
+<li><a href="/books/%D9%86%D8%B9%D9%85/">مقبرة القرارات الصغيرة</a> — 3 $ · تطوير الذات</li>
+<li><a href="/books/%D8%A7%D9%84%D9%82%D8%B5%D8%B5-%D8%B3%D9%8A%D8%AF%D9%86%D8%A7-%D9%8A%D9%88%D8%B3%D9%81-%D8%B9%D9%84%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85/">القصص سيدنا يوسف عليه السلام</a> — 10 ₪ · معرفة وثقافة</li>
+<li><a href="/books/%D8%A7%D9%84%D9%83%D9%88%D9%86-%D9%83%D9%84%D9%87-%D9%8A%D8%B3%D8%A8%D8%AD-%D9%84%D9%84%D9%87/">الكون كله يسبح لله</a> — 8 ₪ · معرفة وثقافة</li>
+<li><a href="/books/%D9%85%D8%A7%D8%B0%D8%A7-%D9%84%D9%88-%D8%A2%D8%AE%D8%B1-%D8%B5%D9%84%D8%A7%D8%AA%D9%83-%D8%AA%D8%B5%D9%84%D9%8A-%D8%A8%D9%87/">ماذا لو آخر صلاتك تصلي به</a> — 12 ₪ · تطوير الذات</li>
+<li><a href="/books/%D9%85%D9%84%D8%A7%D9%85%D8%AD-%D8%BA%D8%B2%D8%A9-%D9%88%D9%86%D9%87%D8%A7%D9%8A%D8%A9-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84/">ملامح غزة ونهاية إسرائيل</a> — 10 ₪ · تعليم وأسرة</li>
+<li><a href="/books/%D9%88%D8%AC%D8%AF%D8%AA-%D9%86%D9%81%D8%B3%D9%8A/">وجدت نفسي</a> — 8 ₪ · تطوير الذات</li>
+<li><a href="/books/%D9%81%D8%A3%D9%86%D9%83-%D8%A8%D8%A3%D8%B9%D9%8A%D9%86%D9%86%D8%A7/">فأنك بأعيننا</a> — 7 ₪ · تطوير الذات</li>
+</ul><p>مسابقة اربح 100 دولار — تنتهي 30 نوفمبر 2026. <a href="/win100/">شارك في المسابقة</a></p><p>اطلب عبر واتساب: <a href="https://wa.me/970599624258">+970599624258</a></p></noscript>
 </body>
 </html>
