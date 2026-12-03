@@ -1,0 +1,1 @@
+const e="drsz-auto-downloaded-v1";function n(){try{const t=localStorage.getItem(e),r=t?JSON.parse(t):[];return Array.isArray(r)?r.filter(o=>typeof o=="string"):[]}catch{return[]}}function a(t){return t?n().includes(t):!0}function c(t){if(t)try{const r=n();if(r.includes(t))return;localStorage.setItem(e,JSON.stringify([...r,t].slice(-200)))}catch{}}export{a as h,c as m};
