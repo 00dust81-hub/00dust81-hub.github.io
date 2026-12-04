@@ -1,0 +1,10 @@
+# wrangler.toml — وكيل ملفات الكتب الخارجية (v1.5.30)
+# النشر الحي خطوة متصفح لاحقة (انظر DEPLOY.md) — لا شيء هنا يُنشئ
+# مورداً حياً بنفسه. نطاق workers.dev فقط: same-origin مستحيل
+# لأن DNS لنطاق salahzarab.com عند WordPress.com/GitHub Pages،
+# ونقل DNS إلى Cloudflare خارج النطاق — لذلك CORS مقيّد بالأصول.
+
+name = "zrb-file-proxy"
+main = "src/index.js"
+compatibility_date = "2026-12-04"
+workers_dev = true
