@@ -16,12 +16,15 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- v1.5.15 — خطوط Google بلا حجب لأول رسم: preload يبدأ الجلب فوراً
-         وonload يحوّله لورقة أنماط (display=swap أصلاً، فالنص يظهر بخط
-         النظام أولاً ثم يتبدّل). لو تعطّل الجافاسكربت، noscript يغطيها. -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" /></noscript>
+    <!-- v1.5.32 — الخطوط محلية 100%: ملفات woff2 فرعية في /fonts/ (Cairo
+         للجسم + Amiri للعناوين)، بلا أي اعتماد على Google Fonts — المتجر
+         يفتح كاملاً على نت ضعيف ودون إنترنت. -->
     <style>
+      /* خطوط المتجر المحلية (v1.5.32) — Cairo متغير 200–1000 للجسم،
+         Amiri 400/700 للعناوين. تُحمَّل من /fonts/ مع أول رسم. */
+      @font-face { font-family: 'Cairo'; src: url('/fonts/Cairo-VF.woff2') format('woff2'); font-weight: 200 1000; font-display: swap; }
+      @font-face { font-family: 'Amiri'; src: url('/fonts/Amiri-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'Amiri'; src: url('/fonts/Amiri-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
       :root {
         --sat: env(safe-area-inset-top, 0px);
         --sab: env(safe-area-inset-bottom, 0px);
@@ -58,7 +61,7 @@
          resolve to 0 on desktop, harmless). Nothing else changes. */
       /* ── Cold-boot splash (v1.5.9) ──
          Paints before any JS or image loads: a cream full-screen cover with
-         the gold-framed logo. Real HTML text (Tajawal, the store's own font)
+         the gold-framed logo. Real HTML text (Cairo, the store's own font)
          so the Arabic stays crisp and correct — no text baked into an image.
          The hero photo fades in on load; if it fails, the frame + text stay.
          The fade class (.hide) is added by src/lib/splash.js on first render
@@ -74,11 +77,11 @@
       .splash-hero { display: block; width: 100%; height: 300px; -o-object-fit: cover; object-fit: cover; -o-object-position: top center; object-position: top center; opacity: 0; transition: opacity .6s ease; background: #EFE7D3; }
       .splash-hero.loaded { opacity: 1; }
       .splash-feather { display: block; width: 64px; height: 64px; margin: -32px auto 0; position: relative; border-radius: 50%; border: 2px solid #C29C4A; background: #0C1B33; -o-object-fit: cover; object-fit: cover; }
-      .splash-banner { background: #0C1B33; color: #C29C4A; font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.5; padding: 12px 10px; margin-top: 12px; }
-      .splash-tagline { color: #0C1B33; font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.6; padding: 12px 10px 16px; }
+      .splash-banner { background: #0C1B33; color: #C29C4A; font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.5; padding: 12px 10px; margin-top: 12px; }
+      .splash-tagline { color: #0C1B33; font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.6; padding: 12px 10px 16px; }
       /* ── Boot-error UI (v1.5.12) ── shown inside #app-splash when the
          app never boots: same navy/gold identity as the splash banner. */
-      .splash-error { max-width: 320px; text-align: center; font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; color: #0C1B33; padding: 8px 18px; box-sizing: border-box; }
+      .splash-error { max-width: 320px; text-align: center; font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; color: #0C1B33; padding: 8px 18px; box-sizing: border-box; }
       .splash-error h1 { font-size: 20px; font-weight: 800; line-height: 1.5; margin: 0 0 8px; }
       .splash-error p { font-size: 14px; font-weight: 700; line-height: 1.7; margin: 0 0 18px; color: #3D4B63; }
       .splash-error button { min-height: 48px; padding: 12px 28px; font-family: inherit; font-size: 16px; font-weight: 800; color: #C29C4A; background: #0C1B33; border: none; border-radius: 12px; cursor: pointer; }
@@ -87,8 +90,8 @@
         .splash-hero { opacity: 1; }
       }
     </style>
-    <script type="module" crossorigin src="/assets/index-DXN2Yc0K.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DJRke8C_.css">
+    <script type="module" crossorigin src="/assets/index-CyK8INoR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-l_zIqpE6.css">
   </head>
   <body>
     <!-- Cold-boot splash (v1.5.9, reworked v1.5.12): paints instantly from
