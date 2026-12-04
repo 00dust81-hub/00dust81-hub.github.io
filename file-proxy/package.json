@@ -1,0 +1,1 @@
+{"description":"Read-only proxy for external book files (archive.org / Hindawi) so the Zarab store can download them as real files with CORS + Range resume.","engines":{"node":">=18"},"main":"server.js","name":"zrb-file-proxy","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
