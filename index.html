@@ -77,9 +77,13 @@
          sm:/md:/lg: breakpoints) does the work. Safe-area vars stay (they
          resolve to 0 on desktop, harmless). Nothing else changes. */
       /* ── Cold-boot splash (v1.5.9) ──
-         Paints before any JS or image loads: a cream full-screen cover with
-         the gold-framed logo. Real HTML text (Cairo, the store's own font)
-         so the Arabic stays crisp and correct — no text baked into an image.
+         Paints before any JS or image loads: a NAVY full-screen cover
+         with the gold-framed logo (v1.5.55 — was cream, which is
+         exactly the «brown» screen Ahmad saw on his phone while the
+         bundle downloaded on weak net: navy + white + gold only, like
+         the reference design). Real HTML text (Cairo, the store's own
+         font) so the Arabic stays crisp and correct — no text baked
+         into an image.
          The hero photo fades in on load; if it fails, the frame + text stay.
          The fade class (.hide) is added by src/lib/splash.js on first render
          only (v1.5.12: no more 4s hard removal — a slow bundle + the gate
@@ -88,31 +92,31 @@
          the splash content for a calm waiting state with an automatic
          reload instead (v1.5.28 — no retry button ever).
          Never waits for images. */
-      #app-splash { position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center; background: #FAF6EE; padding: 20px; box-sizing: border-box; transition: opacity .45s ease; }
+      #app-splash { position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center; background: #0C1B33; padding: 20px; box-sizing: border-box; transition: opacity .45s ease; }
       #app-splash.hide { opacity: 0; pointer-events: none; }
-      .splash-logo { width: min(78vw, 320px); background: #FFFDF7; border: 2px solid #C29C4A; outline: 1px solid #C29C4A; outline-offset: 6px; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(12, 27, 51, 0.35); text-align: center; }
-      .splash-hero { display: block; width: 100%; height: 300px; -o-object-fit: cover; object-fit: cover; -o-object-position: top center; object-position: top center; opacity: 0; transition: opacity .6s ease; background: #EFE7D3; }
+      .splash-logo { width: min(78vw, 320px); background: #0C1B33; border: 2px solid #C29C4A; outline: 1px solid #C29C4A; outline-offset: 6px; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6); text-align: center; }
+      .splash-hero { display: block; width: 100%; height: 300px; -o-object-fit: cover; object-fit: cover; -o-object-position: top center; object-position: top center; opacity: 0; transition: opacity .6s ease; background: linear-gradient(160deg, #12294F, #0C1B33); }
       .splash-hero.loaded { opacity: 1; }
       .splash-feather { display: block; width: 64px; height: 64px; margin: -32px auto 0; position: relative; border-radius: 50%; border: 2px solid #C29C4A; background: #0C1B33; -o-object-fit: cover; object-fit: cover; }
       .splash-banner { background: #0C1B33; color: #C29C4A; font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.5; padding: 12px 10px; margin-top: 12px; }
-      .splash-tagline { color: #0C1B33; font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.6; padding: 12px 10px 16px; }
+      .splash-tagline { color: #FFFFFF; font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.6; padding: 12px 10px 16px; }
       /* ── Boot-error UI (v1.5.12) ── shown inside #app-splash when the
          app never boots: same navy/gold identity as the splash banner. */
-      .splash-error { max-width: 320px; text-align: center; font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; color: #0C1B33; padding: 8px 18px; box-sizing: border-box; }
-      .splash-error h1 { font-size: 20px; font-weight: 800; line-height: 1.5; margin: 0 0 8px; }
-      .splash-error p { font-size: 14px; font-weight: 700; line-height: 1.7; margin: 0 0 18px; color: #3D4B63; }
-      .splash-error button { min-height: 48px; padding: 12px 28px; font-family: inherit; font-size: 16px; font-weight: 800; color: #C29C4A; background: #0C1B33; border: none; border-radius: 12px; cursor: pointer; }
+      .splash-error { max-width: 320px; text-align: center; font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', sans-serif; color: #FFFFFF; padding: 8px 18px; box-sizing: border-box; }
+      .splash-error h1 { font-size: 20px; font-weight: 800; line-height: 1.5; margin: 0 0 8px; color: #FFFFFF; }
+      .splash-error p { font-size: 14px; font-weight: 700; line-height: 1.7; margin: 0 0 18px; color: rgba(255,255,255,0.75); }
+      .splash-error button { min-height: 48px; padding: 12px 28px; font-family: inherit; font-size: 16px; font-weight: 800; color: #0C1B33; background: #C29C4A; border: none; border-radius: 12px; cursor: pointer; }
       @media (prefers-reduced-motion: reduce) {
         #app-splash, .splash-hero { transition: none; }
         .splash-hero { opacity: 1; }
       }
     </style>
-    <script type="module" crossorigin src="/assets/index-C9nwKin7.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DaXWJaLd.css">
+    <script type="module" crossorigin src="/assets/index-Cv4I0rxa.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DhTD9VUv.css">
   </head>
   <body>
-    <!-- Cold-boot splash (v1.5.9, reworked v1.5.12): paints instantly from
-         this inline markup + CSS — before any JS or image loads. Cream cover,
+    <!-- Cold-boot splash (v1.5.9, reworked v1.5.12, navy v1.5.55): paints instantly from
+         this inline markup + CSS — before any JS or image loads. Navy cover,
          gold double-framed logo, real HTML text. The hero photo fades in on
          load; on error it is dropped and the frame + text stand on their own.
          Removed by src/lib/splash.js at first render ONLY (no time limit —
@@ -280,27 +284,34 @@
     })()
     </script>
     <script>
-    // ── Boot failure detector (v1.5.12 → v1.5.28) ──
+    // ── Boot failure detector (v1.5.12 → v1.5.28 → v1.5.55) ──
     // Replaces the old 4s splash failsafe, which CAUSED the white screen:
     // it removed #app-splash while the 1.63MB bundle was still downloading
     // (or while bootGated's gate/status probe, up to 8s, was still in
     // flight), leaving an empty #root. Now the splash stays until the app
     // mounts — main.jsx sets window.__zrbMounted in dismissSplash() at
-    // first render — and this detector only ever ADDS a calm waiting UI:
-    //   1. immediately, when an app <script> / chunk fails to load
-    //      (capture-phase resource error, or a rejected dynamic import), or
-    //   2. as a safety net, BOOT_ERROR_TIMEOUT_MS (60s) after paint with
-    //      nothing mounted (stalled download / hung probe).
-    // v1.5.28 — أمر أحمد: NO retry button, NO dead-end ever. The UI is a
-    // calm «جارٍ تحميل المتجر… يعيد المحاولة تلقائياً» state, and the page
-    // reloads ITSELF automatically with backoff (5s, 10s, 30s, 60s cap,
-    // counted in sessionStorage) until the app mounts. A late successful
-    // mount still clears it via hideSplashOnReady. A failed splash IMAGE
-    // never triggers this (images are decorative; onerror removes them
-    // and the frame + text stand). Reduced motion needs no special case
-    // here: nothing fades, the content is simply swapped.
+    // first render — and this detector only ever ADDS a calm waiting UI
+    // when an app <script> / chunk demonstrably FAILS to load
+    // (capture-phase resource error, or a rejected dynamic import).
+    // v1.5.55 — NO time-based safety net any more, deliberately: the old
+    // 60s timeout + auto-reload ABORTED the still-downloading main bundle
+    // on weak net and reloaded into the same trap forever — the weak-net
+    // CDP check (2026-12-09) proved it: at 50Kbps the bundle needs ~137s
+    // uncompressed (~40s gzipped), so the 60s reload fired at ~46% of the
+    // download, restarted it from zero, and the app NEVER mounted in
+    // 420s / 4 page loads — exactly the «loading screen forever» Ahmad
+    // reported. A slow download is not a failure: the navy splash simply
+    // stays until the first render, however long the bundle takes.
+    // v1.5.28 — أمر أحمد: NO retry button, NO dead-end ever. On a genuine
+    // failure the UI is a calm «جارٍ تحميل المتجر… يعيد المحاولة تلقائياً»
+    // state, and the page reloads ITSELF automatically with backoff (5s,
+    // 10s, 30s, 60s cap, counted in sessionStorage) until the app mounts.
+    // A late successful mount still clears it via hideSplashOnReady. A
+    // failed splash IMAGE never triggers this (images are decorative;
+    // onerror removes them and the frame + text stand). Reduced motion
+    // needs no special case here: nothing fades, the content is simply
+    // swapped.
     ;(function() {
-      var ERROR_TIMEOUT_MS = 60000
       var RELOAD_DELAYS_MS = [5000, 10000, 30000, 60000]
       var shown = false
       function mounted() {
@@ -349,14 +360,15 @@
       // Failed dynamic import() (a chunk that never arrived): the rejection
       // message names the module/chunk. Other rejections are app business
       // and must not fake a boot failure.
+      // NOTE (v1.5.55): there is deliberately NO time-based safety net
+      // here any more — see the header comment. A slow bundle download is
+      // not a failure, and a timed reload would abort it.
       window.addEventListener('unhandledrejection', function(e) {
         if (mounted()) return
         var r = e && e.reason
         var m = (r && r.message) || String(r || '')
         if (/Failed to fetch dynamically imported module|Loading chunk [\w-]+ failed|Importing a module script failed/i.test(m)) showError()
       })
-      // Safety net: still nothing mounted after the timeout.
-      setTimeout(function() { if (!mounted()) showError() }, ERROR_TIMEOUT_MS)
     })()
     </script>
   </body>
