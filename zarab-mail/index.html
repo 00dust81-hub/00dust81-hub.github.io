@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>بريد متجر د. صلاح زعرب</title>
+<meta name="description" content="صندوق بريدك الخاص في متجر د. صلاح زعرب — إرسال واستقبال بين الأعضاء." />
+<style>
+  :root { --green:#14532d; --green2:#166534; --gold:#b45309; --gold2:#f59e0b; --bg:#f6f3ec; --card:#fff; --ink:#1f2937; --mut:#6b7280; --line:#e5e7eb; --red:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Tahoma, Arial, sans-serif; }
+  .wrap { max-width:680px; margin:0 auto; padding:0 14px 48px; }
+  header { background:linear-gradient(135deg, var(--green), var(--green2)); color:#fff; padding:26px 16px 20px; text-align:center; border-radius:0 0 22px 22px; }
+  header h1 { margin:0; font-size:22px; }
+  header p { margin:6px 0 0; font-size:13px; opacity:.85; }
+  .note { margin:14px 0 0; background:#fffbeb; border:1px solid #fde68a; border-radius:14px; padding:12px 14px; font-size:12.5px; line-height:1.9; color:#78350f; }
+  .note b { color:#92400e; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-top:14px; }
+  .card h2 { margin:0 0 4px; font-size:16px; }
+  .card .sub { margin:0 0 12px; font-size:12px; color:var(--mut); line-height:1.8; }
+  label { display:block; font-size:12px; font-weight:700; color:#374151; margin:10px 0 4px; }
+  input, textarea { width:100%; border:1px solid #d1d5db; border-radius:12px; padding:11px 12px; font-size:14px; font-family:inherit; outline:none; background:#fff; color:var(--ink); }
+  input:focus, textarea:focus { border-color:var(--gold2); box-shadow:0 0 0 3px rgba(245,158,11,.18); }
+  .row { display:flex; gap:8px; }
+  .row > * { flex:1; }
+  .suffix { display:flex; align-items:stretch; }
+  .suffix span { display:flex; align-items:center; background:#f3f4f6; border:1px solid #d1d5db; border-inline-start:none; border-radius:12px 0 0 12px; padding:0 10px; font-size:13px; color:var(--mut); direction:ltr; }
+  .suffix input { border-radius:0 12px 12px 0; }
+  button { cursor:pointer; border:none; border-radius:999px; padding:12px 22px; font-size:14px; font-weight:700; font-family:inherit; }
+  .btn-gold { background:linear-gradient(135deg, var(--gold2), var(--gold)); color:#fff; width:100%; margin-top:14px; }
+  .btn-gold:disabled { opacity:.55; cursor:default; }
+  .btn-ghost { background:#f3f4f6; color:#374151; padding:8px 16px; font-size:12.5px; }
+  .tabs { display:flex; gap:6px; margin-top:14px; }
+  .tabs button { flex:1; background:#fff; border:1px solid var(--line); color:#374151; padding:11px 6px; font-size:13px; }
+  .tabs button.on { background:var(--green); color:#fff; border-color:var(--green); }
+  .badge { display:inline-block; background:var(--red); color:#fff; border-radius:999px; min-width:20px; padding:1px 6px; font-size:11px; margin-inline-start:4px; }
+  .msg { border:1px solid var(--line); border-radius:12px; padding:12px; margin-top:8px; background:#fff; }
+  .msg .top { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--mut); }
+  .msg .subj { font-weight:700; font-size:14px; margin:6px 0 2px; }
+  .msg .body { white-space:pre-wrap; word-break:break-word; font-size:13px; line-height:1.9; color:#374151; }
+  .msg.unread { border-color:var(--gold2); background:#fffbeb; }
+  .pill { display:inline-block; border-radius:999px; padding:1px 8px; font-size:11px; font-weight:700; }
+  .pill-queued { background:#fef3c7; color:#92400e; }
+  .pill-sent { background:#dcfce7; color:#166534; }
+  .pill-failed { background:#fee2e2; color:#991b1b; }
+  .pill-received { background:#dbeafe; color:#1e40af; }
+  .hint { font-size:12px; color:var(--mut); line-height:1.9; margin-top:10px; }
+  .err { background:#fee2e2; color:#991b1b; border-radius:12px; padding:10px 12px; font-size:12.5px; margin-top:10px; line-height:1.8; }
+  .ok { background:#dcfce7; color:#166534; border-radius:12px; padding:10px 12px; font-size:12.5px; margin-top:10px; line-height:1.8; }
+  .empty { text-align:center; color:var(--mut); font-size:13px; padding:26px 10px; line-height:1.9; }
+  footer { text-align:center; font-size:11.5px; color:var(--mut); margin-top:22px; line-height:1.9; }
+  footer a { color:var(--green2); font-weight:700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>✉️ بريد متجر د. صلاح زعرب</h1>
+    <p>صندوق بريدك الخاص — إرسال واستقبال بين أعضاء المتجر</p>
+  </header>
+
+  <div class="note">
+    <b>مهم — اقرأ قبل الإرسال:</b><br />
+    • البريد بين أعضاء المتجر يعمل الآن بالكامل (عضو ↔ عضو، وإدارة ↔ عضو).<br />
+    • الإرسال والاستقبال مع بريد خارجي (Gmail وغيره) <b>ينتظر إعداد حساب Resend من صاحب المتجر — لم يُعَدّ بعد</b>، فرسالتك إلى بريد خارجي تُسجَّل «قيد الإرسال» حتى يتم الإعداد.<br />
+    • ليعمل بريدك يجب أن تكون أنشأت <b>دخول المتجر</b> من لوحة «كن شريكاً» في المتجر أولاً — <a href="https://salahzarab.com/#/affiliate" style="color:#92400e;font-weight:700">افتح المتجر</a>.
+  </div>
+
+  <div class="card" id="idCard">
+    <h2>هويتك في البريد</h2>
+    <p class="sub">اكتب الجزء الأول من بريدك + رمز الشريك، ثم احفظ — تُحفظ على جهازك فقط.</p>
+    <label>بريدك في المتجر</label>
+    <div class="suffix">
+      <input id="localPart" placeholder="user12" dir="ltr" autocomplete="off" />
+      <span>@salahzarab.com</span>
+    </div>
+    <label>رمز الشريك</label>
+    <input id="refCode" placeholder="ZR-XXXXXX" dir="ltr" autocomplete="off" style="text-transform:uppercase" />
+    <button class="btn-gold" id="saveBtn">حفظ هويتي وفتح بريدي</button>
+    <div id="idMsg"></div>
+  </div>
+
+  <div id="mailbox" style="display:none">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div style="font-size:13px;line-height:1.8">
+        بريدك: <b id="myEmail" dir="ltr"></b><br />
+        <span style="color:var(--mut);font-size:12px">رمزك: <b id="myRef" dir="ltr"></b></span>
+      </div>
+      <button class="btn-ghost" id="changeBtn">تغيير</button>
+    </div>
+
+    <div class="tabs">
+      <button data-tab="compose" class="on">✏️ إرسال</button>
+      <button data-tab="sent">📤 المرسل</button>
+      <button data-tab="inbox">📥 الاستقبال <span class="badge" id="unreadBadge" style="display:none">0</span></button>
+    </div>
+
+    <div class="card" id="tab-compose">
+      <h2>رسالة جديدة</h2>
+      <p class="sub">إلى أي بريد في العالم. حدّك 10 رسائل في الساعة.</p>
+      <label>إلى</label>
+      <input id="to" placeholder="example@gmail.com" dir="ltr" autocomplete="off" />
+      <label>الموضوع (اختياري)</label>
+      <input id="subject" maxlength="200" placeholder="موضوع الرسالة" />
+      <label>الرسالة</label>
+      <textarea id="body" rows="6" maxlength="20000" placeholder="اكتب رسالتك هنا…"></textarea>
+      <button class="btn-gold" id="sendBtn">إرسال الرسالة</button>
+      <div id="sendMsg"></div>
+      <p class="hint">إن كان المستلم عضواً في المتجر تصله فوراً داخل بريده. وإن كان بريداً خارجياً (Gmail…) تُسجَّل رسالتك «قيد الإرسال» حتى يُعِدّ صاحب المتجر حساب Resend — لا تُعرض «أُرسلت» كذباً.</p>
+    </div>
+
+    <div class="card" id="tab-sent" style="display:none">
+      <h2>البريد المرسل</h2>
+      <p class="sub">«قيد الإرسال» = بانتظار إعداد Resend للإرسال الخارجي. «أُرسلت» = وصلت فعلاً.</p>
+      <div id="sentList"></div>
+    </div>
+
+    <div class="card" id="tab-inbox" style="display:none">
+      <h2>الاستقبال</h2>
+      <p class="sub">رسائل الأعضاء والإدارة إليك. الاستقبال من بريد خارجي يعمل بعد إعداد Resend وسجل MX.</p>
+      <div id="inboxList"></div>
+    </div>
+  </div>
+
+  <footer>
+    بريد متجر د. صلاح زعرب — <a href="https://salahzarab.com/">salahzarab.com</a><br />
+    لا كلمة مرور هنا أبداً — هويتك بريدك + رمز شريكك فقط.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var SUPABASE_URL = 'https://wmwajhsezmpghnfkwatx.supabase.co';
+  var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indtd2FqaHNlem1wZ2huZmt3YXR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODM3ODgsImV4cCI6MjExMTQ1OTc4OH0.Kw_9bbrjFQWzn3axmRwDjV_KhJX3R_cedPshXD7cGHo';
+  var LS_KEY = 'zrb-mail-identity';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var fmtDate = function (v) { try { var d = new Date(v); return isNaN(d) ? '' : d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+  var statusPill = function (st) {
+    if (st === 'sent') return '<span class="pill pill-sent">أُرسلت ✓</span>';
+    if (st === 'failed') return '<span class="pill pill-failed">فشل الإرسال</span>';
+    if (st === 'received') return '<span class="pill pill-received">واردة</span>';
+    return '<span class="pill pill-queued">قيد الإرسال</span>';
+  };
+
+  function rpc(fn, args) {
+    return fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+      body: JSON.stringify(args || {}),
+    }).then(function (r) { return r.json(); });
+  }
+
+  var ident = null;
+  try { ident = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { ident = null; }
+
+  function showMailbox() {
+    $('idCard').style.display = 'none';
+    $('mailbox').style.display = '';
+    $('myEmail').textContent = ident.email;
+    $('myRef').textContent = ident.ref;
+    refreshUnread();
+    loadBox('sent');
+    loadBox('inbox');
+  }
+
+  function saveIdentity() {
+    var local = $('localPart').value.trim().toLowerCase();
+    var ref = $('refCode').value.trim().toUpperCase();
+    var box = $('idMsg');
+    if (!/^[a-z0-9._%+-]+$/.test(local)) { box.innerHTML = '<div class="err">اكتب الجزء الأول من بريدك (حروف وأرقام ونقاط فقط).</div>'; return; }
+    if (!/^ZR-[A-Z0-9]{6}$/.test(ref)) { box.innerHTML = '<div class="err">رمز الشريك غير صحيح — شكله ZR-XXXXXX.</div>'; return; }
+    ident = { email: local + '@salahzarab.com', ref: ref };
+    try { localStorage.setItem(LS_KEY, JSON.stringify(ident)); } catch (e) {}
+    box.innerHTML = '';
+    showMailbox();
+  }
+
+  function loadBox(box) {
+    var el = $(box === 'sent' ? 'sentList' : 'inboxList');
+    el.innerHTML = '<div class="empty">جارٍ التحميل…</div>';
+    rpc('mail_list', { p_email: ident.email, p_ref_code: ident.ref, p_box: box, p_limit: 20, p_offset: 0 })
+      .then(function (out) {
+        if (!out || out.ok !== true) { el.innerHTML = '<div class="empty">تعذّر تحميل البريد — تحقّق من هويتك (البريد + الرمز) واتصالك.</div>'; return; }
+        var msgs = Array.isArray(out.messages) ? out.messages : [];
+        if (!msgs.length) { el.innerHTML = '<div class="empty">' + (box === 'sent' ? 'لم ترسل أي رسالة بعد.' : 'لا رسائل واردة بعد.') + '</div>'; return; }
+        el.innerHTML = msgs.map(function (m) {
+          var other = box === 'sent' ? (m.to_email || '') : (m.from_email || '');
+          var unread = box === 'inbox' && !m.read_at;
+          return '<div class="msg' + (unread ? ' unread' : '') + '" data-id="' + esc(m.id) + '">' +
+            '<div class="top"><span>' + (box === 'sent' ? 'إلى: ' : 'من: ') + '<b dir="ltr">' + esc(other) + '</b></span>' +
+            '<span>' + fmtDate(m.created_at) + ' ' + statusPill(m.status) + '</span></div>' +
+            '<div class="subj">' + esc(m.subject || '(بلا موضوع)') + '</div>' +
+            '<div class="body">' + esc(m.body || '') + '</div></div>';
+        }).join('');
+        if (box === 'inbox') {
+          msgs.forEach(function (m) { if (!m.read_at) rpc('mail_mark_read', { p_email: ident.email, p_ref_code: ident.ref, p_message_id: m.id }).catch(function () {}); });
+          setTimeout(refreshUnread, 600);
+        }
+      })
+      .catch(function () { el.innerHTML = '<div class="empty">تعذّر الاتصال — تحقّق من الإنترنت وأعد المحاولة.</div>'; });
+  }
+
+  function refreshUnread() {
+    rpc('mail_unread_count', { p_email: ident.email, p_ref_code: ident.ref })
+      .then(function (out) {
+        var n = out && out.ok === true ? Number(out.unread || 0) : 0;
+        var b = $('unreadBadge');
+        b.style.display = n > 0 ? '' : 'none';
+        b.textContent = String(n);
+      })
+      .catch(function () {});
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
+    $('tab-compose').style.display = tab === 'compose' ? '' : 'none';
+    $('tab-sent').style.display = tab === 'sent' ? '' : 'none';
+    $('tab-inbox').style.display = tab === 'inbox' ? '' : 'none';
+    if (tab === 'sent') loadBox('sent');
+    if (tab === 'inbox') loadBox('inbox');
+  }
+
+  function send() {
+    var to = $('to').value.trim().toLowerCase();
+    var subject = $('subject').value.trim();
+    var body = $('body').value;
+    var box = $('sendMsg');
+    if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(to)) { box.innerHTML = '<div class="err">عنوان البريد غير صحيح.</div>'; return; }
+    if (subject.length > 200) { box.innerHTML = '<div class="err">الموضوع طويل جداً (200 حرف كحد أقصى).</div>'; return; }
+    if (!body.trim()) { box.innerHTML = '<div class="err">اكتب نص الرسالة أولاً.</div>'; return; }
+    var btn = $('sendBtn');
+    btn.disabled = true;
+    btn.textContent = 'جارٍ الإرسال…';
+    rpc('mail_send', { p_email: ident.email, p_ref_code: ident.ref, p_to: to, p_subject: subject, p_body: body })
+      .then(function (out) {
+        btn.disabled = false;
+        btn.textContent = 'إرسال الرسالة';
+        if (!out || out.ok !== true) {
+          var e = out && out.error;
+          box.innerHTML = '<div class="err">' + (e === 'rate_limited' ? 'أرسلت كثيراً — انتظر ساعة ثم أعد المحاولة.' : e === 'bad_address' ? 'عنوان البريد غير صحيح.' : e === 'bad_auth' ? 'هويتك غير صحيحة — تأكد أن بريدك ورمزك صحيحان وأنك أنشأت دخول المتجر من لوحة «كن شريكاً».' : 'تعذّر الإرسال — أعد المحاولة.') + '</div>';
+          return;
+        }
+        var external = !/salahzarab\.com$/i.test(to);
+        box.innerHTML = '<div class="ok">✓ تم تسجيل رسالتك. ' + (external ? 'المستلم بريد خارجي — تبقى «قيد الإرسال» حتى يُعِدّ صاحب المتجر حساب Resend.' : 'ستصل فوراً إلى بريد العضو داخل المتجر.') + '</div>';
+        $('to').value = ''; $('subject').value = ''; $('body').value = '';
+        loadBox('sent');
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = 'إرسال الرسالة';
+        box.innerHTML = '<div class="err">تعذّر الاتصال — تحقّق من الإنترنت وأعد المحاولة.</div>';
+      });
+  }
+
+  $('saveBtn').addEventListener('click', saveIdentity);
+  $('changeBtn').addEventListener('click', function () { try { localStorage.removeItem(LS_KEY); } catch (e) {} ident = null; $('mailbox').style.display = 'none'; $('idCard').style.display = ''; });
+  $('sendBtn').addEventListener('click', send);
+  document.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { switchTab(b.dataset.tab); }); });
+
+  if (ident && ident.email && ident.ref) {
+    $('localPart').value = String(ident.email).split('@')[0];
+    $('refCode').value = ident.ref;
+    showMailbox();
+  }
+})();
+</script>
+</body>
+</html>
