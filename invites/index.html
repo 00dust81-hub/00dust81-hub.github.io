@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوات سند — Muse و Hyv</title>
+<meta name="description" content="دعوات Muse وHyv مع خطوات تفعيل ومكتبة برومبتات عربية جاهزة للنسخ.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#0b0f14;color:#f3f6f9;line-height:1.7}
+.wrap{max-width:920px;margin:auto;padding:28px 18px 60px}
+h1{font-size:2.2rem;text-align:center;margin:18px 0 6px}
+.sub{text-align:center;color:#9fb3c8;margin-bottom:30px}
+.card{background:linear-gradient(160deg,#141c26,#0f1620);border:1px solid #26384d;border-radius:22px;padding:26px;margin:22px 0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.tag{display:inline-block;background:#1d2c3f;color:#8fd0ff;border-radius:999px;padding:3px 14px;font-size:.85rem}
+.card h2{font-size:1.7rem;margin:10px 0 6px}
+.code{font-size:2.4rem;font-weight:800;letter-spacing:3px;text-align:center;background:#0b1220;border:1px dashed #3d5a7a;border-radius:16px;padding:16px;margin:16px 0;direction:ltr}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{flex:1;min-width:180px;text-align:center;text-decoration:none;border:0;cursor:pointer;font-size:1.05rem;font-weight:700;border-radius:14px;padding:15px 18px;color:#fff;background:#2563eb}
+.btn.green{background:#16a34a}.btn.dark{background:#1f2937;border:1px solid #374151}
+.btn:active{transform:scale(.98)}
+ol{margin:12px 22px}
+.prompt{background:#0b1220;border:1px solid #22344a;border-radius:14px;padding:16px;margin:12px 0}
+.prompt p{color:#c7d6e6}
+.copy{margin-top:10px;background:#f59e0b;color:#111;border:0;border-radius:10px;padding:9px 18px;font-weight:700;cursor:pointer}
+footer{text-align:center;color:#7d93ab;margin-top:34px;font-size:.9rem}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #2b425c;background:#0b1220;color:#fff;font-size:1rem;margin:8px 0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>دعوات سند</h1>
+<p class="sub">وكيل ذكاء اصطناعي شخصي في محادثاتك الخاصة على واتساب وتيليجرام، يقوم بمهام نيابة عنك وليس فقط الإجابة على الأسئلة.</p>
+
+<section class="card">
+<span class="tag">الدعوة الأولى</span>
+<h2>Muse</h2>
+<p>ادخل مباشرة من الزر، واستخدم كود الدعوة عند التسجيل.</p>
+<div class="code" id="museCode">7QLFS6</div>
+<div class="row">
+<a class="btn" href="https://muse.ai" target="_blank" rel="noopener">ادخل Muse مباشرة</a>
+<button class="btn dark" onclick="copyText('7QLFS6',this)">انسخ الكود</button>
+</div>
+<ol>
+<li>اضغط زر الدخول المباشر.</li>
+<li>سجّل حسابك وأدخل كود الدعوة.</li>
+<li>ابدأ محادثتك مع مساعدك الشخصي.</li>
+</ol>
+</section>
+
+<section class="card">
+<span class="tag">الدعوة الثانية</span>
+<h2>Hyv — هايف</h2>
+<p>مكانك في هايف جاهز، والدعوة تتخطى قائمة الانتظار. ادخل مباشرة من الزر واختر واتساب أو تيليجرام.</p>
+<div class="row">
+<a class="btn green" href="https://app.hyv.me/waitlist?ref=BKWYFB" target="_blank" rel="noopener">ادخل Hyv مباشرة</a>
+<button class="btn dark" onclick="copyText('https://app.hyv.me/waitlist?ref=BKWYFB',this)">انسخ رابط الدعوة</button>
+</div>
+<ol>
+<li>اضغط زر الدخول المباشر.</li>
+<li>أدخل رقم هاتفك ورمز التحقق.</li>
+<li>اختر واتساب أو تيليجرام وابدأ بكلمة «ابدأ».</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>مكتبة البرومبتات</h2>
+<p>ابحث وانسخ البرومبت والصقه في محادثتك.</p>
+<input id="q" type="search" placeholder="ابحث في البرومبتات..." oninput="filterPrompts()">
+<div id="prompts"></div>
+</section>
+
+<footer>دعوات سند — صفحة دعوات عربية احترافية</footer>
+</div>
+<script>
+const prompts=[
+["التذكير بالمهام والمناسبات","ذكّرني بكرة الساعة 10 الصبح بموعد الدكتور، وقولّي قبلها بساعة."],
+["تجهيز البريد والمواعيد","جهّزلي مسودة إيميل لمديري أطلب فيها تأجيل الاجتماع ليوم الخميس، وورّيني المسودة الأول قبل ما تبعت أي حاجة."],
+["تجهيز الرسائل","جهّزلي رسالة واتساب لأحمد أباركله فيها على الشغل الجديد، وخلّيها قصيرة وودودة."],
+["الاتصال بالأنشطة التجارية","اتصل بمطعم قريب مني واسألهم عن موعد الحجز المتاح النهاردة بالليل، وأكّد معايا قبل ما تتصل."],
+["التعريف بين الأشخاص","عرّفني على سارة لو هي موافقة، عشان نشتغل مع بعض على مشروع التصميم."],
+["الملفات والإبداعات","اعملّي صفحة بسيطة فيها ملخص أفكار مشروعي، واحفظها كملف أقدر أفتحه من المحادثة."],
+["صفحة المرآة","ورّيني صفحة المرآة بتاعتي، واحذف أي معلومة عن شغلي القديم."]
+];
+function render(list){
+ document.getElementById('prompts').innerHTML=list.map(p=>
+ `<div class="prompt"><strong>${p[0]}</strong><p>«${p[1]}»</p><button class="copy" onclick="copyText('${p[1]}',this)">انسخ البرومبت</button></div>`).join('')
+ ||'<p>لا توجد نتائج مطابقة لبحثك.</p>';
+}
+function filterPrompts(){
+ const q=document.getElementById('q').value.trim();
+ render(prompts.filter(p=>!q||p[0].includes(q)||p[1].includes(q)));
+}
+async function copyText(t,btn){
+ try{await navigator.clipboard.writeText(t);btn.textContent='تم النسخ!';}
+ catch(e){btn.textContent='انسخ يدوياً';}
+ setTimeout(()=>btn.textContent=btn.dataset.label||'انسخ',1800);
+}
+render(prompts);
+</script>
+</body>
+</html>
