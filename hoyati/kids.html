@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ركن الأطفال — منصة حياتي</title>
+<meta name="description" content="ركن أطفال مرح من منصة حياتي للأعمار ٢–٨ سنوات: حروف وأصوات وأغنية الحروف وألعاب وقصص، مع متابعة لولي الأمر.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="kids">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 10c-4-3.2-9-4.5-16-4.5v30c7 0 12 1.3 16 4.5 4-3.2 9-4.5 16-4.5v-30C33 5.5 28 6.8 24 10z" fill="#FFC400"/><path d="M24 10v30" stroke="#2E1A47" stroke-width="2.4"/><path d="M24 3l1.6 3.4L29 8l-3.4 1.6L24 13l-1.6-3.4L19 8l3.4-1.6L24 3z" fill="#fff"/></svg>
+      <span>حياتي<small>ركن الأطفال المرح</small></span>
+    </a>
+    <nav class="mainnav">
+      <a href="index.html">الرئيسية</a>
+      <a href="learn.html">المراحل والدروس</a>
+      <a href="kids.html" class="active">ركن الأطفال</a>
+      <a href="placement.html">اختبار المستوى</a>
+    </nav>
+    <a class="btn small" href="#parent">بطاقة ولي الأمر</a>
+  </div>
+</header>
+
+<div class="kids-hero">
+  <h1>أهلًا يا أبطال الحروف!</h1>
+  <p>هنا نلعب ونتعلم: حروف وأصوات وأغنية وألعاب وقصص جميلة — للأعمار من ٢ إلى ٨ سنوات</p>
+</div>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+
+    <div class="kids-card">
+      <h2>حروفي الجميلة — اضغط واسمع</h2>
+      <div class="letters-grid" id="kidsLetters"></div>
+      <div class="letter-stage">
+        <div class="letter-big" id="kidsBig">؟</div>
+        <div>
+          <div class="word" id="kidsWord">اختر حرفًا يا بطل</div>
+          <div class="hint" id="kidsHint"></div>
+          <button class="btn small" id="kidsSpeak" style="margin-top:10px">اسمع النطق</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kids-card">
+      <h2>أغنية الحروف</h2>
+      <p>اضغط الزر واستمع إلى لحن الحروف وهي تُضاء واحدًا بعد الآخر!</p>
+      <button class="btn" id="songBtn">شغّل أغنية الحروف</button>
+    </div>
+
+    <div class="kids-card">
+      <h2>لعبة: أين الحرف؟</h2>
+      <p id="findPrompt" style="font-size:1.2rem;font-weight:800;color:#B7791F">اضغط «ابدأ اللعب»</p>
+      <div class="find-grid" id="findGrid"></div>
+      <p class="score-line" id="findScore"></p>
+      <button class="btn" id="findStart">ابدأ اللعب</button>
+    </div>
+
+    <div class="kids-card">
+      <h2>قصة قبل اللعب: الأرنب الصادق</h2>
+      <p>كان يا ما كان، أرنبٌ صغير يحب الجزر كثيرًا. في يومٍ من الأيام وجد جزرةً كبيرة أمام بيت صديقه السلحفاة، فقال في نفسه: «هذه ليست لي، سأعيدها إلى صديقي». طرق الباب وأعاد الجزرة، ففرحت السلحفاة وقالت: «أنت صديق صادق وأمين»، وقاسمتْه الجزرة فأكلا معًا بسعادة.</p>
+      <p style="font-weight:800;margin-top:12px">ماذا فعل الأرنب عندما وجد الجزرة؟</p>
+      <div id="storyOpts"></div>
+      <div class="feedback" id="storyFb"></div>
+    </div>
+
+    <div class="parent-card" id="parent">
+      <h2>بطاقة ولي الأمر — تقدم طفلي</h2>
+      <p style="color:var(--muted)">تُحفظ هذه الأرقام على هذا الجهاز تلقائيًا أثناء لعب طفلكم وتعلّمه.</p>
+      <div class="stat-row"><span>حروف استكشفها الطفل</span><b id="pLetters">٠ من ٢٨</b></div>
+      <div class="stat-row"><span>أفضل نتيجة في لعبة «أين الحرف؟»</span><b id="pKids">٠</b></div>
+      <div class="stat-row"><span>أفضل نتيجة في لعبة الحروف (المراحل)</span><b id="pQuiz">٠</b></div>
+      <div class="stat-row"><span>دروس منجزة في المنصة</span><b id="pLessons">٠</b></div>
+      <div class="stat-row"><span>نتيجة اختبار تحديد المستوى</span><b id="pPlacement">لم يُجرَ بعد</b></div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="sig" style="border-top:none;padding-top:0">
+      <b>تصميم وتنفيذ: د. صلاح زعرب</b>
+      <small>© <span id="yearNow"></span> منصة حياتي — جميع الحقوق محفوظة</small>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/kids.js"></script>
+</body>
+</html>

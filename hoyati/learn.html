@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المراحل والدروس — منصة حياتي</title>
+<meta name="description" content="مراحل منصة حياتي من الروضة حتى الثانوية: مسارا اللغة العربية والتربية الإسلامية والقيم، مع دروس تفاعلية عاملة.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 10c-4-3.2-9-4.5-16-4.5v30c7 0 12 1.3 16 4.5 4-3.2 9-4.5 16-4.5v-30C33 5.5 28 6.8 24 10z" fill="#FFC400"/><path d="M24 10v30" stroke="#2E1A47" stroke-width="2.4"/><path d="M24 3l1.6 3.4L29 8l-3.4 1.6L24 13l-1.6-3.4L19 8l3.4-1.6L24 3z" fill="#fff"/></svg>
+      <span>حياتي<small>لغةٌ عربية وقيمٌ إسلامية</small></span>
+    </a>
+    <nav class="mainnav">
+      <a href="index.html">الرئيسية</a>
+      <a href="learn.html" class="active">المراحل والدروس</a>
+      <a href="kids.html">ركن الأطفال</a>
+      <a href="placement.html">اختبار المستوى</a>
+      <a href="index.html#faq">الأسئلة الشائعة</a>
+    </nav>
+    <a class="btn small" href="placement.html">اختبر مستواك</a>
+  </div>
+</header>
+
+<section class="section" style="padding-top:44px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="badge">المراحل والدروس</span>
+      <h2 id="stageTitle">اختر مرحلتك وابدأ التعلم</h2>
+      <p id="progressLine">تقدّمك يُحفظ تلقائيًا على هذا الجهاز.</p>
+    </div>
+
+    <div class="stage-tabs" id="stageTabs">
+      <button class="stage-tab" data-stage="kg">الروضة</button>
+      <button class="stage-tab" data-stage="primary">الابتدائي</button>
+      <button class="stage-tab" data-stage="middle">الإعدادي</button>
+      <button class="stage-tab" data-stage="secondary">الثانوي</button>
+    </div>
+
+    <p id="stageIntro" style="text-align:center;color:var(--muted);max-width:720px;margin:0 auto 26px"></p>
+
+    <div class="grid c2" id="trackGrid"></div>
+
+    <div id="lessonZone"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="sig" style="border-top:none;padding-top:0">
+      <b>تصميم وتنفيذ: د. صلاح زعرب</b>
+      <small>© <span id="yearNow"></span> منصة حياتي — جميع الحقوق محفوظة</small>
+    </div>
+  </div>
+</footer>
+
+<button class="help-bubble" id="helpBubble" aria-label="مساعدة">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3l-1 4.4c.6 1.4 1 3 1 4.6z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-linecap="round"/></svg>
+</button>
+<div class="help-panel" id="helpPanel">
+  <h4>من أين تبدأ؟</h4>
+  <p>إن لم تكن متأكدًا من مرحلتك، جرّب اختبار تحديد المستوى أولًا.</p>
+  <a class="btn small" href="placement.html">اختبار تحديد المستوى</a>
+  <a class="btn small plum" href="kids.html">ركن الأطفال</a>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/learn.js"></script>
+</body>
+</html>
