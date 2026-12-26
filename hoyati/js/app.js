@@ -84,4 +84,17 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   var yr = document.getElementById('yearNow');
   if (yr) yr.textContent = new Date().getFullYear();
+  /* تبويبات الجمهور (الصفحة الرئيسية) */
+  var audTabs = document.querySelectorAll('.aud-tab');
+  if (audTabs.length) {
+    audTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        audTabs.forEach(function (t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+        document.querySelectorAll('.aud-panel').forEach(function (p) { p.classList.remove('active'); });
+        var panel = document.getElementById(tab.getAttribute('data-aud'));
+        if (panel) panel.classList.add('active');
+      });
+    });
+  }
 });
