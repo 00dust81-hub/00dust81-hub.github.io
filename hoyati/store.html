@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المتجر — منصة حياتي</title>
+<meta name="description" content="متجر حياتي: اشتراكات المميز، خدمات تعليمية، كتب وكراسات رقمية وورقية، باقات مدمجة، وبطاقات هدايا — مع سلة شراء تحفظ طلبك على جهازك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+</head>
+<body data-page="store">
+
+<header class="site-header"></header>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="siteDrawer" aria-label="قائمة التنقل"></aside>
+<div class="modal-overlay" id="authModal"></div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="badge">متجر حياتي</span>
+    <h1>كل ما يرافق رحلتك… <span class="hl">في متجر واحد</span></h1>
+    <p>اشتراكات، وخدمات تعليمية، وكتب وكراسات، وباقات، وبطاقات هدايا — أضف إلى السلة وأتمم طلبك، وستصلك الأكواد وروابط التحميل على بريدك.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:48px">
+  <div class="wrap">
+    <div class="store-toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="storeSearch" placeholder="ابحث في المتجر…" aria-label="ابحث في المتجر">
+      </div>
+      <select id="currencySel" aria-label="العملة">
+        <option value="USD">الدولار ($)</option>
+        <option value="ILS">الشيكل (₪)</option>
+      </select>
+      <button class="btn purple cart-btn" id="openCartBtn" type="button">سلة الشراء <span class="cart-count" id="cartCount">٠</span></button>
+    </div>
+
+    <div class="chip-filters" id="storeFilters">
+      <button class="chip-f active" data-filter="all" type="button">الكل</button>
+      <button class="chip-f" data-filter="sub" type="button">اشتراكات</button>
+      <button class="chip-f" data-filter="service" type="button">خدمات تعليمية</button>
+      <button class="chip-f" data-filter="books" type="button">الكتب كلها</button>
+      <button class="chip-f" data-filter="book-digital" type="button">كتب رقمية</button>
+      <button class="chip-f" data-filter="book-print" type="button">كتب ورقية</button>
+      <button class="chip-f" data-filter="bundle" type="button">باقات مدمجة</button>
+      <button class="chip-f" data-filter="gift" type="button">بطاقات هدايا</button>
+    </div>
+
+    <div class="grid c3" id="productGrid"></div>
+    <p id="storeEmpty" style="display:none;text-align:center;color:var(--muted);margin-top:16px">لا توجد منتجات مطابقة لبحثك — جرّب كلمة أخرى أو فئة مختلفة.</p>
+
+    <div class="cert-card" style="margin-top:44px">
+      <div class="cc-head">
+        <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span>
+        <div><h3>بعد إتمام الطلب</h3><p style="color:var(--muted);font-size:.92rem">ماذا يحدث تاليًا؟</p></div>
+      </div>
+      <ul class="check-list">
+        <li>الاشتراكات وبطاقات الهدايا: يصلك كود التفعيل — فعّله من صفحة <a href="activate.html" style="font-weight:800">تفعيل كود</a>.</li>
+        <li>الكتب الرقمية: يصلك رابط تحميل ملف PDF على بريدك.</li>
+        <li>الكتب الورقية والخدمات: يتواصل معك الفريق لترتيب الشحن أو الموعد.</li>
+      </ul>
+      <p style="margin-top:14px;color:var(--muted)">شريك معنا؟ <a href="contact.html" style="font-weight:800;color:var(--honey-dark)">انضم إلى برنامج الشركاء (الأفلييت)</a> وروّج لمنتجات حياتي مقابل عمولة على كل طلب.</p>
+    </div>
+  </div>
+</section>
+
+<!-- سلة الشراء -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="سلة الشراء">
+  <div class="c-head">
+    <h3>سلة الشراء</h3>
+    <button class="d-close" id="cartClose" type="button" aria-label="إغلاق السلة" style="width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--purple-deep)">✕</button>
+  </div>
+  <div class="c-items" id="cartItems"></div>
+  <div class="c-foot">
+    <div class="c-total"><span>المجموع</span><span id="cartTotal">$0</span></div>
+    <button class="btn" id="checkoutBtn" type="button" style="width:100%">إتمام الطلب</button>
+    <div class="feedback" id="cartFeedback"></div>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:10px;text-align:center">تُحفظ سلتك على هذا الجهاز حتى تُتمّ طلبك.</p>
+  </div>
+</aside>
+
+<footer class="footer site-footer"></footer>
+
+<button class="help-bubble" id="helpBubble" aria-label="مساعدة">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3l-1 4.4c.6 1.4 1 3 1 4.6z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-linecap="round"/></svg>
+</button>
+<div class="help-panel" id="helpPanel">
+  <h4>تحتاج مساعدة في الشراء؟</h4>
+  <p>الاشتراكات تُفعَّل بالأكواد من صفحة التفعيل، وأسئلة الدفع مجاب عنها في صفحة الأسعار.</p>
+  <a class="btn small" href="activate.html">تفعيل كود</a>
+  <a class="btn small purple" href="pricing.html">الأسعار والخطط</a>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/store.js"></script>
+</body>
+</html>

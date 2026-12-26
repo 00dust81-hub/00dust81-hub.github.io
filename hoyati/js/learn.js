@@ -266,6 +266,7 @@ function refreshProgress() {
 }
 
 function showStage(id) {
+  if (!STAGES[id]) id = 'kg';
   currentStage = id;
   var st = STAGES[id];
   document.querySelectorAll('.stage-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.stage === id); });
@@ -291,7 +292,10 @@ function showStage(id) {
   if (history.replaceState) history.replaceState(null, '', '#' + id);
 }
 
+window.hoyatiShowStage = showStage;
+
 document.addEventListener('DOMContentLoaded', function () {
+  if (!document.getElementById('stageTabs')) return;
   document.querySelectorAll('.stage-tab').forEach(function (t) {
     t.addEventListener('click', function () { showStage(t.dataset.stage); });
   });

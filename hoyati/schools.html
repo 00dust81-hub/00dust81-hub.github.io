@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة المدارس — منصة حياتي</title>
+<meta name="description" content="بوابة مدارس حياتي: منهج لغة عربية وتربية إسلامية موزّع على الصفوف من الروضة حتى الثانوية، مراحل إطلاق واضحة، وتراخيص مقاعد مرنة، ونموذج حجز عرض تجريبي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+</head>
+<body data-page="schools">
+
+<header class="site-header"></header>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="siteDrawer" aria-label="قائمة التنقل"></aside>
+<div class="modal-overlay" id="authModal"></div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="badge">بوابة المدارس</span>
+    <h1>منهج عربي وإسلامي… <span class="hl">جاهز لفصولكم</span></h1>
+    <p>منهج «حياتي» كاملًا لمدرستكم: توزيع على الصفوف، وكتب وكراسات، وتدريب معلمين، وتقارير تقدم — بإطلاق منظّم في خمس مراحل.</p>
+  </div>
+</section>
+
+<!-- تبويبات المناهج -->
+<section class="section" id="curriculum" style="padding-top:60px;padding-bottom:56px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="badge">المناهج حسب المرحلة</span>
+      <h2>ماذا يدرّس طلابكم في كل مرحلة؟</h2>
+      <p>اختر مرحلة لترى محوريها: اللغة العربية، والتربية الإسلامية والقيم.</p>
+    </div>
+    <div class="stage-tabs" id="curTabs">
+      <button class="stage-tab active" data-cur="cur-kg" type="button">الروضة</button>
+      <button class="stage-tab" data-cur="cur-primary" type="button">الابتدائي</button>
+      <button class="stage-tab" data-cur="cur-middle" type="button">الإعدادي</button>
+      <button class="stage-tab" data-cur="cur-secondary" type="button">الثانوي</button>
+    </div>
+
+    <div class="cur-panel" id="cur-kg">
+      <p style="text-align:center;color:var(--muted);max-width:720px;margin:0 auto 26px">نتعلم باللعب والنشيد والقصة: الحروف العربية وأصواتها وكلماتها الأولى، وقيم بسيطة قريبة من قلب الطفل.</p>
+      <div class="grid c2">
+        <div class="track"><h3>اللغة العربية</h3><ul><li><b>• </b>الحروف الهجائية وأصواتها</li><li><b>• </b>كلمات من بيئة الطفل</li><li><b>• </b>أناشيد الحروف والحركة</li><li><b>• </b>خطوات الاستعداد للكتابة</li></ul></div>
+        <div class="track"><h3>التربية الإسلامية والقيم</h3><ul><li><b>• </b>أعمال طيبة كل يوم</li><li><b>• </b>الصدق منذ الصغر</li><li><b>• </b>المشاركة والمحبة</li><li><b>• </b>آداب بسيطة: السلام والشكر</li></ul></div>
+      </div>
+    </div>
+    <div class="cur-panel" id="cur-primary" style="display:none">
+      <p style="text-align:center;color:var(--muted);max-width:720px;margin:0 auto 26px">نبني القراءة والكتابة بثقة: جمل وفقرات قصيرة وإملاء سليم، وقصص قيمية تغرس الأمانة والبرّ والإحسان.</p>
+      <div class="grid c2">
+        <div class="track"><h3>اللغة العربية</h3><ul><li><b>• </b>القراءة الجهرية والصامتة</li><li><b>• </b>بناء الجملة والفقرة</li><li><b>• </b>الإملاء وعلامات الترقيم</li><li><b>• </b>مفردات من القصص والنصوص</li></ul></div>
+        <div class="track"><h3>التربية الإسلامية والقيم</h3><ul><li><b>• </b>قصة: حقيبة الأمانة</li><li><b>• </b>برّ الوالدين</li><li><b>• </b>الصدق في القول والعمل</li><li><b>• </b>إحسان إلى الجار والصديق</li></ul></div>
+      </div>
+    </div>
+    <div class="cur-panel" id="cur-middle" style="display:none">
+      <p style="text-align:center;color:var(--muted);max-width:720px;margin:0 auto 26px">نعمّق فهم اللغة: أقسام الكلمة والقواعد والنصوص الأدبية، ومواقف قيمية من الحياة اليومية والمجتمع.</p>
+      <div class="grid c2">
+        <div class="track"><h3>اللغة العربية</h3><ul><li><b>• </b>أقسام الكلمة: اسم وفعل وحرف</li><li><b>• </b>الفاعل والمفعول وعلامات الإعراب</li><li><b>• </b>قراءة نصوص أدبية قصيرة</li><li><b>• </b>تعبير كتابي موجّه</li></ul></div>
+        <div class="track"><h3>التربية الإسلامية والقيم</h3><ul><li><b>• </b>قصة: الكلمة الطيبة</li><li><b>• </b>المسؤولية والأمانة العلمية</li><li><b>• </b>احترام الآخرين وآداب الحوار</li><li><b>• </b>خدمة المجتمع</li></ul></div>
+      </div>
+    </div>
+    <div class="cur-panel" id="cur-secondary" style="display:none">
+      <p style="text-align:center;color:var(--muted);max-width:720px;margin:0 auto 26px">نرتقي إلى البلاغة والتذوق الأدبي والتعبير الراقي، مع قيم ومسؤولية وبناء شخصية متوازنة واعية.</p>
+      <div class="grid c2">
+        <div class="track"><h3>اللغة العربية</h3><ul><li><b>• </b>مدخل إلى البلاغة: التشبيه</li><li><b>• </b>تحليل نصوص شعرية ونثرية</li><li><b>• </b>كتابة المقال والرسالة</li><li><b>• </b>إثراء المفردات والأساليب</li></ul></div>
+        <div class="track"><h3>التربية الإسلامية والقيم</h3><ul><li><b>• </b>القيادة بالقدوة</li><li><b>• </b>الأمانة في العلم والعمل</li><li><b>• </b>قيم المواطنة والانتماء</li><li><b>• </b>بناء الشخصية المتوازنة</li></ul></div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:28px"><a class="btn" href="app.html#lessons">شاهد الدروس التفاعلية لهذه المناهج <span class="arr">←</span></a></p>
+  </div>
+</section>
+
+<!-- إطلاق المنصة: ٥ مراحل -->
+<section class="section tint" style="padding-top:60px;padding-bottom:56px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="badge">إطلاق المنصة في مدرستك</span>
+      <h2>خمس مراحل… من التعارف إلى التقارير</h2>
+    </div>
+    <div class="journey c5">
+      <div class="step"><span class="num">١</span><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10.5 9.5l5 2.5-5 2.5z"/></svg></div><h3>عرض تجريبي</h3><p>جلسة تعريفية لإدارتكم ومعلميكم بالمنهج والأدوات.</p></div>
+      <div class="step"><span class="num">٢</span><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div><h3>خطة التطبيق</h3><p>توزيع المنهج على صفوفكم وجدولكم الدراسي الحالي.</p></div>
+      <div class="step"><span class="num">٣</span><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.6-3.8 3.4-5.5 7-5.5s6.4 1.7 7 5.5"/></svg></div><h3>تدريب المعلمين</h3><p>ورش تطبيقية لمعلمي العربية والتربية الإسلامية على المنصة.</p></div>
+      <div class="step"><span class="num">٤</span><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13v5c0 1.5 4 3 9 3s9-1.5 9-3v-5"/></svg></div><h3>إطلاق الفصول</h3><p>حسابات الطلاب والمعلمين وأكواد التفعيل وتوزيع الكراسات.</p></div>
+      <div class="step"><span class="num">٥</span><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>تقارير ومتابعة</h3><p>تقارير تقدم فصلية واجتماعات مراجعة لتحسين مستمر.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- تراخيص المقاعد -->
+<section class="section" style="padding-top:60px;padding-bottom:56px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="badge">تراخيص المقاعد</span>
+      <h2>رخصة لكل طالب… بلا تعقيد</h2>
+      <p>أسعار المقعد الواحد سنويًا، وتنخفض الكلفة كلما كبر عدد المقاعد. كل رخصة تشمل التطبيق والدروس والتقارير.</p>
+    </div>
+    <div class="grid c3">
+      <div class="plan">
+        <h3>مدرسة ناشئة</h3>
+        <p class="p-sub">حتى ١٠٠ مقعد</p>
+        <div class="price">$18<small> / مقعد</small></div>
+        <p class="per">سنويًا — للمدارس الصغيرة والمراكز</p>
+        <ul><li>منهج كامل للمراحل الأربع</li><li>تطبيق التعلّم والدروس التفاعلية</li><li>تقارير تقدم أساسية</li><li>دعم عبر مركز المساعدة</li></ul>
+        <a class="btn purple" href="#demo">احجز عرضًا</a>
+      </div>
+      <div class="plan featured">
+        <span class="p-badge">الأكثر اختيارًا</span>
+        <h3>مدرسة متنامية</h3>
+        <p class="p-sub">من ١٠١ إلى ٥٠٠ مقعد</p>
+        <div class="price">$14<small> / مقعد</small></div>
+        <p class="per">سنويًا — للمدارس المتوسطة</p>
+        <ul><li>كل مزايا «ناشئة»</li><li>تدريب معلمين عند الإطلاق</li><li>تقارير فصلية مفصلة للإدارة</li><li>خصومات كراسات ورقية للمقاعد</li></ul>
+        <a class="btn" href="#demo">احجز عرضًا</a>
+      </div>
+      <div class="plan">
+        <h3>مجموعة مدارس</h3>
+        <p class="p-sub">أكثر من ٥٠٠ مقعد</p>
+        <div class="price">$11<small> / مقعد</small></div>
+        <p class="per">سنويًا — للسلاسل والمجموعات التعليمية</p>
+        <ul><li>كل مزايا «متنامية»</li><li>مدير حساب مخصص للمجموعة</li><li>لوحة متابعة موحّدة للفروع</li><li>أولوية دعم وتطويرات مبكرة</li></ul>
+        <a class="btn purple" href="#demo">احجز عرضًا</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- قصص مدارس -->
+<section class="section tint" id="stories" style="padding-top:52px;padding-bottom:52px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="badge">قصص نجاح المدارس</span>
+      <h2>تجارب مدارسنا الشريكة</h2>
+      <p>ننشر هنا قريبًا تجارب موثّقة من مدارس طبّقت المنهج، بأسمائها وبإذنها.</p>
+    </div>
+    <div class="grid c3">
+      <div class="story-slot"><span class="play"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/></svg></span><b>تجربة مدرسة شريكة</b>مساحة مخصصة لشهادة إدارة مدرسة — تُنشر بعد الإطلاق.</div>
+      <div class="story-slot"><span class="play"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.6-3.8 3.4-5.5 7-5.5s6.4 1.7 7 5.5"/></svg></span><b>شهادة معلم</b>مساحة مخصصة لشهادة معلم طبّق المنهج صفيًا — تُنشر بعد الإطلاق.</div>
+      <div class="story-slot"><span class="play"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><b>أثر قابل للقياس</b>مساحة مخصصة لنتائج تقدم موثّقة قبل المنهج وبعده — تُنشر بعد الإطلاق.</div>
+    </div>
+  </div>
+</section>
+
+<!-- نموذج حجز عرض -->
+<section class="section" id="demo" style="padding-top:60px">
+  <div class="wrap">
+    <div class="form-card">
+      <span class="badge">حجز عرض تجريبي</span>
+      <h2>احجز عرضًا لمدرستك</h2>
+      <p class="sub">عبّئ النموذج وسيتواصل معك فريق المدارس لترتيب جلسة تعريفية تناسب جدولكم.</p>
+      <form id="demoForm" novalidate>
+        <div class="field"><label for="dSchool">اسم المدرسة *</label><input id="dSchool" type="text" required placeholder="مثال: مدرسة النور الأهلية"><span class="err">فضلًا أدخل اسم المدرسة.</span></div>
+        <div class="field"><label for="dName">اسم مسؤول التواصل *</label><input id="dName" type="text" required placeholder="الاسم الكامل"><span class="err">فضلًا أدخل الاسم.</span></div>
+        <div class="field"><label for="dEmail">البريد الإلكتروني *</label><input id="dEmail" type="email" required placeholder="name@school.edu"><span class="err">فضلًا أدخل بريدًا إلكترونيًا صحيحًا.</span></div>
+        <div class="field"><label for="dSeats">عدد الطلاب التقريبي *</label>
+          <select id="dSeats" required>
+            <option value="">اختر النطاق…</option>
+            <option>أقل من ١٠٠</option>
+            <option>١٠٠ – ٥٠٠</option>
+            <option>٥٠١ – ١٠٠٠</option>
+            <option>أكثر من ١٠٠٠</option>
+          </select><span class="err">فضلًا اختر نطاق عدد الطلاب.</span></div>
+        <div class="field"><label for="dMsg">رسالتك (اختياري)</label><textarea id="dMsg" rows="3" placeholder="أي تفاصيل تود إخبارنا بها عن مدرستك ومراحلك"></textarea></div>
+        <button class="btn" type="submit" style="width:100%">أرسل طلب العرض</button>
+        <div class="feedback" id="demoFeedback"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer site-footer"></footer>
+
+<button class="help-bubble" id="helpBubble" aria-label="مساعدة">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3l-1 4.4c.6 1.4 1 3 1 4.6z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-linecap="round"/></svg>
+</button>
+<div class="help-panel" id="helpPanel">
+  <h4>لمدير المدرسة</h4>
+  <p>أسرع طريق: احجز عرضًا تجريبيًا، وسنعرض المنهج والأدوات على فريقك مباشرة.</p>
+  <a class="btn small" href="#demo">حجز العرض</a>
+  <a class="btn small purple" href="contact.html">تواصل معنا</a>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+/* تبويبات المناهج */
+(function () {
+  var tabs = document.querySelectorAll('#curTabs .stage-tab');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      document.querySelectorAll('.cur-panel').forEach(function (p) { p.style.display = 'none'; });
+      document.getElementById(t.getAttribute('data-cur')).style.display = 'block';
+    });
+  });
+})();
+
+/* نموذج حجز العرض */
+(function () {
+  var form = document.getElementById('demoForm');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var fb = document.getElementById('demoFeedback');
+    if (!hoyatiValidateForm(form)) { fb.className = 'feedback bad'; fb.textContent = 'فضلًا أكمل الحقول المطلوبة بشكل صحيح.'; return; }
+    var reqs = [];
+    try { reqs = JSON.parse(localStorage.getItem('hoyati_demo_requests') || '[]'); } catch (e) {}
+    reqs.push({
+      school: document.getElementById('dSchool').value.trim(),
+      name: document.getElementById('dName').value.trim(),
+      email: document.getElementById('dEmail').value.trim(),
+      seats: document.getElementById('dSeats').value,
+      msg: document.getElementById('dMsg').value.trim(),
+      date: new Date().toISOString().slice(0, 10)
+    });
+    try { localStorage.setItem('hoyati_demo_requests', JSON.stringify(reqs)); } catch (e) {}
+    fb.className = 'feedback good';
+    fb.textContent = 'تم استلام طلب العرض بنجاح — سيتواصل معك فريق المدارس قريبًا على بريدك. شكرًا لاهتمامك بمنهج حياتي.';
+    form.reset();
+    hoyatiJingle();
+  });
+})();
+</script>
+</body>
+</html>

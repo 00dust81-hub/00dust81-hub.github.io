@@ -3,472 +3,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>حياتي — منصة اللغة العربية والقيم الإسلامية</title>
-<meta name="description" content="منصة حياتي: تعلّم اللغة العربية والتربية الإسلامية والقيم من الروضة حتى الثانوية، بمنهج مؤلَّف خصيصًا ودروس تفاعلية واختبار تحديد مستوى.">
+<title>حياتي — منصة تعليم اللغة العربية والتربية الإسلامية</title>
+<meta name="description" content="منصة حياتي: تعلّم اللغة العربية والتربية الإسلامية والقيم من الروضة حتى الثانوية، بمنهج مؤلَّف خصيصًا ودروس تفاعلية واختبار تحديد مستوى واختبار كفاءة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
 </head>
-<body>
+<body data-page="index">
 
-<header class="topbar">
-  <div class="wrap">
-    <a class="logo" href="index.html">
-      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 10c-4-3.2-9-4.5-16-4.5v30c7 0 12 1.3 16 4.5 4-3.2 9-4.5 16-4.5v-30C33 5.5 28 6.8 24 10z" fill="#FECD34"/><path d="M24 10v30" stroke="#422A47" stroke-width="2.4"/><path d="M24 3l1.6 3.4L29 8l-3.4 1.6L24 13l-1.6-3.4L19 8l3.4-1.6L24 3z" fill="#422A47"/></svg>
-      <span>حياتي<small>لغةٌ عربية وقيمٌ إسلامية</small></span>
-    </a>
-    <nav class="mainnav">
-      <a href="index.html" class="active">الرئيسية</a>
-      <a href="learn.html">المراحل والدروس</a>
-      <a href="kids.html">ركن الأطفال</a>
-      <a href="placement.html">اختبار المستوى</a>
-      <a href="#books">الكتب</a>
-      <a href="#team">فريق العمل</a>
-      <a href="#faq">الأسئلة الشائعة</a>
-    </nav>
-    <a class="btn small" href="placement.html">ابدأ الاختبار</a>
-  </div>
-</header>
+<header class="site-header"></header>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="siteDrawer" aria-label="قائمة التنقل"></aside>
+<div class="modal-overlay" id="authModal"></div>
 
-<!-- ٢: بطاقة البطل الداكنة -->
+<!-- ١: البطل + بطاقات المسارات الثلاثة -->
 <div class="hero-zone">
   <div class="wrap">
     <section class="hero-card">
       <svg class="pattern" width="100%" height="100%" aria-hidden="true"><defs><pattern id="geo" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M36 8l7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill="none" stroke="rgba(255,255,255,.055)" stroke-width="1.4"/></pattern></defs><rect width="100%" height="100%" fill="url(#geo)"/></svg>
       <div class="hero-grid">
         <div>
-          <span class="badge">منهج متكامل من الروضة حتى الثانوية</span>
-          <h1>لغةٌ عربية راسخة، <span class="hl">وقيمٌ<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q 25 2 50 6 T 98 4" fill="none" stroke="#FECD34" stroke-width="3.4" stroke-linecap="round"/></svg></span> تبني الإنسان</h1>
-          <p class="lead">«حياتي» منصة تعليمية تجمع بين إتقان اللغة العربية بمهاراتها الأربع — قراءةً وكتابةً واستماعًا ومحادثة — وتربيةٍ إسلامية أصيلة تغرس القيم والأخلاق، في رحلة منظمة تناسب كل عمر ومستوى.</p>
+          <span class="badge">منصة «حياتي» — منظومة تعليمية متكاملة</span>
+          <h1>تعلّم العربية <span class="hl">بذكاءٍ ومتعة</span>… من أول حرفٍ إلى الإتقان</h1>
+          <p class="lead">منظومة واحدة مترابطة تجمع منهجًا مؤلَّفًا خصيصًا، ودروسًا تفاعلية، وكتبًا وكراسات مرافقة، وقياسًا مستمرًا للمستوى — في مسارين متلازمين: اللغة العربية بمهاراتها الأربع، والتربية الإسلامية والقيم.</p>
+          <p class="tagline">منهجٌ واحد متكامل — لغةً وقيمًا — من الروضة حتى الثانوية.</p>
           <div class="hero-cta">
-            <a class="btn" href="placement.html">ابدأ اختبار تحديد المستوى <span class="arr">←</span></a>
-            <a class="btn light" href="learn.html">استكشف المراحل والدروس</a>
+            <a class="btn" href="app.html">ابدأ التعلّم <span class="arr">←</span></a>
+            <a class="btn light" href="app.html#placement">اختبار تحديد المستوى</a>
           </div>
-          <p class="try-note"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg> جرّب اختبار المستوى والدروس التفاعلية مجانًا — دون تسجيل.</p>
+          <p class="try-note"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg> جرّب الاختبار والدروس التفاعلية مجانًا — وتقدّمك يُحفظ على جهازك.</p>
         </div>
         <div class="hero-media">
           <img class="hero-img" src="img/hero.jpg" alt="معلمة وطفلان يتعلمان اللغة العربية معًا حول طاولة عليها حاسوب وبطاقات حروف" width="1200" height="900">
           <div class="float-card fc-word">
-            <span style="width:40px;height:40px;border-radius:12px;background:var(--plum-soft);display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#422A47" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg></span>
+            <span style="width:40px;height:40px;border-radius:12px;background:var(--purple-soft);display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#5B2D90" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg></span>
             <div class="fc-t"><b>كلمة اليوم: السَّخَاء</b><span>معناها: الكرم والعطاء</span></div>
           </div>
           <div class="float-card fc-ring">
             <div class="ring-wrap">
-              <svg width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="24" fill="none" stroke="#F0E9F2" stroke-width="7"/><circle cx="29" cy="29" r="24" fill="none" stroke="#1F8A70" stroke-width="7" stroke-linecap="round" stroke-dasharray="105.6 150.8"/></svg>
+              <svg width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="24" fill="none" stroke="#F1EAF9" stroke-width="7"/><circle cx="29" cy="29" r="24" fill="none" stroke="#14B8A6" stroke-width="7" stroke-linecap="round" stroke-dasharray="105.6 150.8"/></svg>
               <b>٧٠٪</b>
             </div>
             <div class="fc-t"><b>تقدم الدرس</b><span>يُحفظ تقدمك على جهازك</span></div>
           </div>
         </div>
       </div>
+      <div class="hero-paths">
+        <a class="hero-path" href="app.html">
+          <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <h3>للأفراد والأسر</h3>
+          <p>مسار شخصي يبدأ من مستواك الحقيقي ويرافقك درسًا بعد درس.</p>
+          <span class="go">ابدأ مسارك ←</span>
+        </a>
+        <a class="hero-path" href="schools.html">
+          <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/></svg></span>
+          <h3>للمدارس</h3>
+          <p>منهج منظّم موزّع على الصفوف مع متابعة للمعلم وتقارير للطالب.</p>
+          <span class="go">بوابة المدارس ←</span>
+        </a>
+        <a class="hero-path" href="pricing.html#teams">
+          <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+          <h3>للشركات والجهات</h3>
+          <p>عربية مهنية لفرق العمل، بمسارات مرنة وقياس واضح للأثر.</p>
+          <span class="go">حلول الشركات ←</span>
+        </a>
+      </div>
     </section>
   </div>
 </div>
 
-<!-- ٣: المسارات الثلاثة -->
-<section class="section" style="padding-top:64px">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="badge">اختر مسارك</span>
-      <h2>ثلاثة مسارات… <span class="hl">وهدف واحد</span></h2>
-      <p>عربية سليمة وقيم راسخة، بصيغة تناسب المتعلم الفرد، والمدرسة، والجهة التعليمية.</p>
-      <svg class="flourish" viewBox="0 0 92 10" aria-hidden="true"><path d="M2 7 Q 24 1 46 5 T 90 4" fill="none" stroke="#FECD34" stroke-width="3" stroke-linecap="round"/></svg>
-    </div>
-    <div class="grid c3">
-      <div class="card path-card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
-        <h3>مسار الأفراد والأسر</h3>
-        <p>رحلة شخصية لكل متعلم: اختبار مستوى، ثم دروس تفاعلية وتمارين يومية قصيرة ومتابعة واضحة للتقدم.</p>
-        <a class="more" href="#audiences">استكشف المسار ←</a>
-      </div>
-      <div class="card path-card gold">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/></svg></div>
-        <h3>مسار المدارس</h3>
-        <p>منهج منظم موزّع على الصفوف من الروضة حتى الثانوية، مع أدوات متابعة للمعلم وتقارير تقدم لكل طالب.</p>
-        <a class="more" href="#audiences">استكشف المسار ←</a>
-      </div>
-      <div class="card path-card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
-        <h3>مسار الجهات والمؤسسات</h3>
-        <p>برامج عربية مهنية للعاملين والمهتمين بالتواصل بالفصحى في بيئات العمل والخدمة، بمسارات مرنة حسب الحاجة.</p>
-        <a class="more" href="#audiences">استكشف المسار ←</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ٤: تعريف قصير بالمنظومة -->
-<section class="section tint" style="padding-top:76px;padding-bottom:76px">
-  <div class="wrap">
-    <div class="intro-split">
-      <div class="txt">
-        <span class="badge">منظومة «حياتي»</span>
-        <h2>منظومة متكاملة… <span class="hl">لا دروس متفرقة</span></h2>
-        <p>صُمّمت «حياتي» منظومةً واحدة مترابطة: منهج مؤلَّف خصيصًا، ودروس تفاعلية، وكتب وكراسات مرافقة، واختبارات قياس مستمرة — بحيث يعرف كل متعلم أين يقف الآن، وما خطوته التالية بالضبط.</p>
-        <ul>
-          <li><b>منهج واحد متدرج</b>&nbsp;من أول حرف حتى البلاغة والتعبير الراقي.</li>
-          <li><b>مساران متلازمان</b>&nbsp;اللغة العربية، والتربية الإسلامية والقيم.</li>
-          <li><b>قياس قبل البدء وبعده</b>&nbsp;اختبار مستوى وتقارير تقدم دورية.</li>
-        </ul>
-        <a class="btn plum" href="learn.html">تصفّح المراحل والدروس <span class="arr">←</span></a>
-      </div>
-      <div class="pic">
-        <img src="img/intro.jpg" alt="طالب يحمل جهازًا لوحيًا وبجانبه بطاقة كلمة «مرحبًا» وحروف عربية" width="1200" height="1500" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ٥: أرقام الثقة (حقيقية فقط) -->
+<!-- ٢: شريط الثقة — أرقام حقيقية من محتوى المنصة نفسه -->
 <div class="stats-strip">
   <div class="wrap">
-    <div class="stat-cell"><b>٤</b><span>مراحل من الروضة حتى الثانوية</span></div>
-    <div class="stat-cell"><b>٢</b><span>مساران: اللغة العربية والقيم</span></div>
-    <div class="stat-cell"><b><em>٧</em></b><span>دروس تفاعلية عاملة الآن</span></div>
-    <div class="stat-cell"><b>٢٨</b><span>حرفًا في مستكشف الحروف</span></div>
+    <div class="stat-cell"><b><span data-count="7">٠</span></b><span>دروس تفاعلية عاملة الآن</span></div>
+    <div class="stat-cell"><b><span data-count="28">٠</span></b><span>حرفًا عربيًا بأصواتها وكلماتها</span></div>
+    <div class="stat-cell"><b><span data-count="4">٠</span></b><span>مراحل من الروضة حتى الثانوية</span></div>
+    <div class="stat-cell"><b><em><span data-count="4">٠</span></em></b><span>مهارات في تقرير تحديد المستوى</span></div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="trust-chips">
+    <span>منهج مؤلَّف خصيصًا</span><span>مساران: اللغة والقيم</span><span>قياس قبل البدء وبعده</span><span>مناسب لكل الأعمار</span><span>تقدم يُحفظ على جهازك</span>
   </div>
 </div>
 
-<!-- ٦: الجمهور بتبويبات -->
+<!-- ٣: تبويبات الجمهور -->
 <section class="section" id="audiences">
   <div class="wrap">
     <div class="sec-head">
       <span class="badge">لمن صُمّمت «حياتي»؟</span>
       <h2>حلول تعليمية لكل من يهتم <span class="hl">بالعربية والقيم</span></h2>
-      <p>اختر جمهورك لترى كيف تخدمه المنصة.</p>
-      <svg class="flourish" viewBox="0 0 92 10" aria-hidden="true"><path d="M2 7 Q 24 1 46 5 T 90 4" fill="none" stroke="#FECD34" stroke-width="3" stroke-linecap="round"/></svg>
+      <p>اختر جمهورك لترى كيف تخدمه المنظومة.</p>
+      <svg class="flourish" viewBox="0 0 92 10" aria-hidden="true"><path d="M2 7 Q 24 1 46 5 T 90 4" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/></svg>
     </div>
     <div class="aud-tabs" role="tablist">
       <button class="aud-tab active" data-aud="aud-ind" role="tab">للأفراد والأسر</button>
       <button class="aud-tab" data-aud="aud-school" role="tab">للمدارس</button>
-      <button class="aud-tab" data-aud="aud-org" role="tab">للجهات والمؤسسات</button>
+      <button class="aud-tab" data-aud="aud-org" role="tab">للشركات والجهات</button>
     </div>
     <div class="aud-panel active" id="aud-ind">
-      <div class="pic"><img src="img/hero.jpg" alt="أسرة تتعلم العربية معًا" width="1200" height="900" loading="lazy"></div>
+      <div class="pic"><img src="img/hero.jpg" alt="أسرة تتعلم العربية معًا" width="1200" height="900" loading="lazy"><div class="float-badge">مسار شخصي<span>يبدأ من مستواك الحقيقي</span></div></div>
       <div class="body">
         <h3>للأفراد والأسر</h3>
-        <p>مسار شخصي يبدأ من مستوى المتعلم الحقيقي ويرافقه خطوة بخطوة، في البيت وبإيقاع يناسب الأسرة.</p>
+        <p>رحلة تعلّم شخصية تبدأ من مستوى المتعلم الفعلي وترافقه خطوة بخطوة، في البيت وبإيقاع يناسب الأسرة.</p>
         <ul>
           <li><b>اختبار تحديد مستوى</b>&nbsp;يضعك في المرحلة الصحيحة من أول يوم.</li>
           <li><b>دروس تفاعلية قصيرة</b>&nbsp;وتمارين يومية تبني المهارة بثبات.</li>
-          <li><b>متابعة تقدم واضحة</b>&nbsp;للمتعلم وولي الأمر على الجهاز نفسه.</li>
+          <li><b>بطاقة متابعة لولي الأمر</b>&nbsp;تُظهر تقدم الطفل على الجهاز نفسه.</li>
         </ul>
-        <a class="btn" href="placement.html">ابدأ اختبار المستوى <span class="arr">←</span></a>
+        <div class="btns">
+          <a class="btn" href="app.html">ابدأ التعلّم <span class="arr">←</span></a>
+          <a class="btn purple" href="app.html#placement">اختبار المستوى</a>
+        </div>
       </div>
     </div>
     <div class="aud-panel" id="aud-school">
-      <div class="pic"><img src="img/school.jpg" alt="فصل دراسي: أطفال يرفعون أيديهم ومعلمة عند لوح عليه حروف عربية" width="1200" height="900" loading="lazy"></div>
+      <div class="pic"><img src="img/school.jpg" alt="فصل دراسي: أطفال يرفعون أيديهم ومعلمة عند لوح عليه حروف عربية" width="1200" height="900" loading="lazy"><div class="float-badge">منهج جاهز للتطبيق<span>موزّع على الصفوف والمراحل</span></div></div>
       <div class="body">
         <h3>للمدارس</h3>
-        <p>منهج جاهز التنظيم في اللغة العربية والتربية الإسلامية، موزّع على الصفوف والمراحل وقابل للتطبيق الصفي مباشرة.</p>
+        <p>منهج منظم في اللغة العربية والتربية الإسلامية، موزّع على الصفوف والمراحل وقابل للتطبيق الصفي مباشرة.</p>
         <ul>
           <li><b>توزيع منهجي كامل</b>&nbsp;على أربع مراحل من الروضة حتى الثانوية.</li>
           <li><b>كتب وكراسات مرافقة</b>&nbsp;ملوّنة حسب المستوى، رقمية وورقية.</li>
           <li><b>أدوات متابعة للمعلم</b>&nbsp;وتقارير تقدم لكل طالب.</li>
         </ul>
-        <a class="btn" href="learn.html">استعرض المنهج والمراحل <span class="arr">←</span></a>
+        <div class="btns">
+          <a class="btn" href="schools.html">بوابة المدارس <span class="arr">←</span></a>
+          <a class="btn purple" href="schools.html#demo">احجز عرضًا تجريبيًا</a>
+        </div>
       </div>
     </div>
     <div class="aud-panel" id="aud-org">
-      <div class="pic"><img src="img/books.jpg" alt="مجموعة كتب وكراسات عربية ملوّنة" width="1200" height="1500" loading="lazy"></div>
+      <div class="pic"><img src="img/books.jpg" alt="مجموعة كتب وكراسات عربية ملوّنة" width="1200" height="1500" loading="lazy"><div class="float-badge">عربية مهنية<span>لبيئات العمل والخدمة</span></div></div>
       <div class="body">
-        <h3>للجهات والمؤسسات</h3>
-        <p>برامج عربية مهنية للعاملين والمهتمين بالتواصل بالعربية الفصيحة في بيئات العمل والخدمة المجتمعية.</p>
+        <h3>للشركات والجهات</h3>
+        <p>برامج عربية مهنية للعاملين والمهتمين بالتواصل بالفصحى في بيئات العمل والخدمة المجتمعية.</p>
         <ul>
           <li><b>محتوى متخصص</b>&nbsp;يوائم طبيعة عمل الجهة ومجالها.</li>
           <li><b>مسارات مرنة</b>&nbsp;حسب مستوى الموظفين والوقت المتاح.</li>
           <li><b>قياس وتقارير</b>&nbsp;تُظهر أثر البرنامج بوضوح.</li>
         </ul>
-        <a class="btn" href="learn.html">تعرّف على المنظومة <span class="arr">←</span></a>
+        <div class="btns">
+          <a class="btn" href="pricing.html#teams">حلول الشركات <span class="arr">←</span></a>
+          <a class="btn purple" href="contact.html">تواصل معنا</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ٧: ماذا نقدم (٧ بطاقات) -->
+<!-- ٤: شبكة الخدمات (٧ بطاقات) -->
 <section class="section tint">
   <div class="wrap">
     <div class="sec-head">
       <span class="badge">ماذا نقدم؟</span>
       <h2>منظومة تعليمية متكاملة</h2>
-      <svg class="flourish" viewBox="0 0 92 10" aria-hidden="true"><path d="M2 7 Q 24 1 46 5 T 90 4" fill="none" stroke="#FECD34" stroke-width="3" stroke-linecap="round"/></svg>
+      <p>سبع خدمات مترابطة تصنع تجربة تعلّم كاملة، داخل الشاشة وخارجها.</p>
+      <svg class="flourish" viewBox="0 0 92 10" aria-hidden="true"><path d="M2 7 Q 24 1 46 5 T 90 4" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/></svg>
     </div>
     <div class="grid c3">
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>تطبيقات وألعاب تعليمية</h3><p>أنشطة تفاعلية وألعاب لغوية تناسب كل مرحلة، تحوّل التدريب اليومي إلى متعة وتحدٍّ محبّب.</p></div>
-      <div class="card gold"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div><h3>دورات منظمة</h3><p>مسارات مرتبة خطوة بخطوة من الأساس حتى الإتقان، بدروس قصيرة مركّزة وتمارين متدرجة.</p></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg></div><h3>كتب وكراسات تدريب</h3><p>سلسلة كتب وكراسات مرافقة للدروس، ملوّنة حسب المستوى، بصيغ رقمية وورقية للتدريب خارج الشاشة.</p></div>
-      <div class="card gold"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13v5c0 1.5 4 3 9 3s9-1.5 9-3v-5"/></svg></div><h3>منهج للمدارس</h3><p>منهج متكامل موزّع على المراحل والصفوف في اللغة العربية والتربية الإسلامية، جاهز للتطبيق الصفي.</p></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.6-3.8 3.4-5.5 7-5.5s6.4 1.7 7 5.5"/></svg></div><h3>دروس خاصة</h3><p>جلسات فردية مع معلمين مختصين لمن يحتاج دعمًا مركزًا أو تسريعًا في مساره التعليمي.</p></div>
-      <div class="card gold"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>اختبارات وتقييم مستمر</h3><p>قياس دوري للمستوى وتقارير تقدم واضحة للمتعلم وولي الأمر والمعلم، لتوجيه الخطوة التالية دائمًا.</p></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><h3>تعلم مرن بإيقاعك</h3><p>جلسات قصيرة تناسب يومك: درس جديد، ثم تدريب، ثم مراجعة — في أي وقت ومن أي جهاز.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>تطبيقات تعليمية</h3><p>أدوات وتطبيقات تفاعلية لكل مرحلة: تعلّم العربية، القرآن والتربية الإسلامية، العربية المهنية، وألعاب الأطفال.</p><a class="more" href="apps.html">دليل التطبيقات ←</a></div>
+      <div class="card gold"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div><h3>دورات منظمة</h3><p>مسارات مرتبة خطوة بخطوة من الأساس حتى الإتقان، بدروس قصيرة مركّزة وتمارين متدرجة تعمل الآن.</p><a class="more" href="app.html#lessons">افتح الدروس ←</a></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg></div><h3>كتب وكراسات</h3><p>سلسلة كتب وكراسات مرافقة للدروس، ملوّنة حسب المستوى، بصيغ رقمية وورقية للتدريب خارج الشاشة.</p><a class="more" href="store.html#books">استكشف الكتب ←</a></div>
+      <div class="card gold"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13v5c0 1.5 4 3 9 3s9-1.5 9-3v-5"/></svg></div><h3>منهج مدارس</h3><p>منهج متكامل موزّع على المراحل والصفوف في اللغة العربية والتربية الإسلامية، جاهز للتطبيق الصفي.</p><a class="more" href="schools.html">بوابة المدارس ←</a></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.6-3.8 3.4-5.5 7-5.5s6.4 1.7 7 5.5"/></svg></div><h3>دروس خصوصية</h3><p>جلسات فردية ومجموعات صغيرة مع معلمين مختصين، في مدرستنا الافتراضية، لمن يحتاج دعمًا مركّزًا.</p><a class="more" href="school.html">المدرسة الافتراضية ←</a></div>
+      <div class="card gold"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.5C7.5 3.5 12 4 12 8zm0 0s4.5.2 4.5-2.5C16.5 3.5 12 4 12 8z"/></svg></div><h3>هدايا تعليمية</h3><p>بطاقات هدايا وباقات تجمع الاشتراكات والكتب، تهدي بها من تحب رحلة كاملة مع العربية والقيم.</p><a class="more" href="store.html#gifts">بطاقات الهدايا ←</a></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div><h3>دورات شركات</h3><p>برامج عربية مهنية مصممة لفرق العمل، بمحتوى يوائم مجال الجهة وتقارير تقيس التقدم والأثر.</p><a class="more" href="pricing.html#teams">حلول الشركات ←</a></div>
+    </div>
+    <p style="text-align:center;margin-top:36px"><a class="btn purple" href="store.html">تصفّح المتجر وكل الخدمات <span class="arr">←</span></a></p>
+  </div>
+</section>
+
+<!-- ٥: الفصحى والاعتماد -->
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="pic"><img src="img/intro.jpg" alt="طالب يحمل جهازًا لوحيًا وبجانبه بطاقة كلمة «مرحبًا» وحروف عربية" width="1200" height="1500" loading="lazy"></div>
+      <div class="txt">
+        <span class="badge">الفصحى المعاصرة</span>
+        <h2>عربية فصيحة <span class="hl">تُستخدم في الحياة</span></h2>
+        <p>نعلّم العربية الفصحى المعاصرة (MSA) التي تُقرأ في الكتب والصحف وتُسمَع في النشرات وتُستخدَم في التعليم والعمل، مع تدرّج محسوب من الكلمة الأولى حتى النص الأدبي، وربط دائم بين ما يتعلّمه الطالب وما يواجهه في حياته اليومية.</p>
+        <ul class="check-list">
+          <li><b>مستويات مرجعية واضحة</b>&nbsp;من A0 التمهيدي حتى C3 المتقدم، بمهارات موصوفة لكل مستوى.</li>
+          <li><b>نصوص أصلية مؤلَّفة</b>&nbsp;قصص وحوارات وموضوعات من بيئة المتعلم وثقافته.</li>
+          <li><b>توازن المهارات الأربع</b>&nbsp;قراءة وكتابة واستماع ومحادثة في كل وحدة.</li>
+        </ul>
+        <div class="cert-card">
+          <div class="cc-head">
+            <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="10" r="6"/><path d="M8.5 15L7 22l5-2.6L17 22l-1.5-7"/></svg></span>
+            <div><h3>بطاقة جودة منهج «حياتي»</h3><p style="color:var(--muted);font-size:.9rem">معايير داخلية نلتزم بها في كل درس وكتاب</p></div>
+          </div>
+          <ul class="check-list">
+            <li>مراجعة لغوية كاملة للنصوص والتشكيل قبل النشر.</li>
+            <li>مراجعة تربوية تناسب عمر كل مرحلة ومستواها.</li>
+            <li>أهداف قابلة للقياس في نهاية كل وحدة دراسية.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ٨: منهجيتنا (٤ خطوات) -->
-<section class="section">
+<!-- ٦: منهجية ٤ خطوات -->
+<section class="section tint">
   <div class="wrap">
     <div class="sec-head">
       <span class="badge">منهجيتنا</span>
       <h2>كيف نتعلّم في «حياتي»؟</h2>
       <p>أربعة أركان تجعل التعلم ثابتًا وممتعًا وقابلًا للقياس.</p>
-      <svg class="flourish" viewBox="0 0 92 10" aria-hidden="true"><path d="M2 7 Q 24 1 46 5 T 90 4" fill="none" stroke="#FECD34" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg class="flourish" viewBox="0 0 92 10" aria-hidden="true"><path d="M2 7 Q 24 1 46 5 T 90 4" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/></svg>
     </div>
     <div class="grid c4">
-      <div class="method-card"><span class="m-num">٠١</span><h3>تخصيص المسار</h3><p>يبدأ كل متعلم من مستواه الحقيقي، وتتكيف الدروس والتمارين مع أدائه فلا ملل ولا إحباط.</p></div>
-      <div class="method-card"><span class="m-num">٠٢</span><h3>التكرار المتباعد</h3><p>تعود المفردات والمهارات في أوقات مدروسة قبل أن تُنسى، فيترسخ الحفظ طويل الأمد.</p></div>
-      <div class="method-card"><span class="m-num">٠٣</span><h3>التعلم المدمج</h3><p>مزج متوازن بين التدريب الرقمي التفاعلي والكتب والكراسات وإرشاد المعلم ومتابعة الأسرة.</p></div>
+      <div class="method-card"><span class="m-num">٠١</span><h3>تخصيص ذكي للمسار</h3><p>يبدأ كل متعلم من مستواه الحقيقي الذي يقيسه اختبار التحديد، وتُبنى خطته على مهارته الأضعف أولًا، فلا ملل ولا إحباط.</p></div>
+      <div class="method-card"><span class="m-num">٠٢</span><h3>التكرار المتباعد</h3><p>تعود المفردات والمهارات في أوقات مدروسة قبل أن تُنسى، فيترسّخ الحفظ طويل الأمد بأقل جهد.</p></div>
+      <div class="method-card"><span class="m-num">٠٣</span><h3>التعلم المدمج</h3><p>مزج متوازن بين التدريب الرقمي التفاعلي، والكتب والكراسات، وإرشاد المعلم، ومتابعة الأسرة.</p></div>
       <div class="method-card"><span class="m-num">٠٤</span><h3>التقييم المستمر</h3><p>اختبارات قصيرة بعد كل وحدة وتقارير تقدم دورية تُظهر النمو بوضوح وتوجّه الخطوة التالية.</p></div>
     </div>
+    <p style="text-align:center;margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn" href="app.html">جرّب المنهجية بنفسك <span class="arr">←</span></a>
+      <a class="btn purple" href="apt.html">تعرّف على اختبار الكفاءة</a>
+    </p>
   </div>
 </section>
 
-<!-- المراحل وكتالوج الدورات -->
-<section class="section tint">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="badge">المراحل الدراسية</span>
-      <h2>سلم «حياتي» من الروضة حتى الثانوية</h2>
-      <p>أربع مراحل متدرجة، لكل منها مستواها اللغوي ومساراها: اللغة العربية، والتربية الإسلامية والقيم.</p>
-      <svg class="flourish" viewBox="0 0 92 10" aria-hidden="true"><path d="M2 7 Q 24 1 46 5 T 90 4" fill="none" stroke="#FECD34" stroke-width="3" stroke-linecap="round"/></svg>
-    </div>
-    <div class="stage-path">
-      <div class="stage-card st-kg"><div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21c-4-3.5-8-6.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3.5C20 14.4 16 17.5 12 21z"/></svg></div><span class="band">المستوى التمهيدي — الحروف والأصوات</span><h3>الروضة</h3><div class="pips"><i class="on"></i><i></i><i></i><i></i></div><p>الحروف والأصوات باللعب والنشيد والقصص المصورة، وقيم أولى بسيطة: الصدق والمشاركة والمحبة.</p><a href="learn.html#kg">افتح المرحلة ←</a></div>
-      <div class="stage-card st-primary"><div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg></div><span class="band">المستوى الأساسي ١–٣</span><h3>الابتدائي</h3><div class="pips"><i class="on"></i><i class="on"></i><i></i><i></i></div><p>القراءة والكتابة والإملاء وبناء الجملة، وقصص قيمية في الأمانة والبرّ والإحسان.</p><a href="learn.html#primary">افتح المرحلة ←</a></div>
-      <div class="stage-card st-middle"><div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><span class="band">المستوى المتوسط ١–٣</span><h3>الإعدادي</h3><div class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><p>قواعد اللغة وأقسام الكلمة والنصوص الأدبية، ومواقف قيمية للحياة اليومية والمجتمع.</p><a href="learn.html#middle">افتح المرحلة ←</a></div>
-      <div class="stage-card st-secondary"><div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13v5c0 1.5 4 3 9 3s9-1.5 9-3v-5"/></svg></div><span class="band">المستوى المتقدم ١–٣</span><h3>الثانوي</h3><div class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><p>بلاغة وتذوّق أدبي وتعبير راقٍ، وقيم ومسؤولية وبناء شخصية متوازنة واعية.</p><a href="learn.html#secondary">افتح المرحلة ←</a></div>
-    </div>
-    <div class="grid c4" style="margin-top:26px">
-      <div class="course-card">
-        <div class="course-top st-kg"><span class="lvl">المستوى التمهيدي</span><h3>دورات الروضة</h3></div>
-        <div class="course-body">
-          <p class="track-tag">اللغة العربية</p>
-          <ul><li>الحروف الهجائية وأصواتها</li><li>كلمات من بيئة الطفل</li><li>أناشيد الحروف والحركة</li></ul>
-          <p class="track-tag">التربية الإسلامية والقيم</p>
-          <ul><li>أعمال طيبة كل يوم</li><li>الصدق منذ الصغر</li></ul>
-          <a href="learn.html#kg">افتح المرحلة ←</a>
-        </div>
-      </div>
-      <div class="course-card">
-        <div class="course-top st-primary"><span class="lvl">المستوى الأساسي ١–٣</span><h3>دورات الابتدائي</h3></div>
-        <div class="course-body">
-          <p class="track-tag">اللغة العربية</p>
-          <ul><li>القراءة الجهرية والصامتة</li><li>بناء الجملة والفقرة</li><li>الإملاء وعلامات الترقيم</li></ul>
-          <p class="track-tag">التربية الإسلامية والقيم</p>
-          <ul><li>قصة: حقيبة الأمانة</li><li>برّ الوالدين</li></ul>
-          <a href="learn.html#primary">افتح المرحلة ←</a>
-        </div>
-      </div>
-      <div class="course-card">
-        <div class="course-top st-middle"><span class="lvl">المستوى المتوسط ١–٣</span><h3>دورات الإعدادي</h3></div>
-        <div class="course-body">
-          <p class="track-tag">اللغة العربية</p>
-          <ul><li>أقسام الكلمة: اسم وفعل وحرف</li><li>الفاعل والمفعول وعلامات الإعراب</li><li>تعبير كتابي موجّه</li></ul>
-          <p class="track-tag">التربية الإسلامية والقيم</p>
-          <ul><li>قصة: الكلمة الطيبة</li><li>احترام الآخرين وآداب الحوار</li></ul>
-          <a href="learn.html#middle">افتح المرحلة ←</a>
-        </div>
-      </div>
-      <div class="course-card">
-        <div class="course-top st-secondary"><span class="lvl">المستوى المتقدم ١–٣</span><h3>دورات الثانوي</h3></div>
-        <div class="course-body">
-          <p class="track-tag">اللغة العربية</p>
-          <ul><li>مدخل إلى البلاغة: التشبيه</li><li>تحليل نصوص شعرية ونثرية</li><li>كتابة المقال والرسالة</li></ul>
-          <p class="track-tag">التربية الإسلامية والقيم</p>
-          <ul><li>القيادة بالقدوة</li><li>بناء الشخصية المتوازنة</li></ul>
-          <a href="learn.html#secondary">افتح المرحلة ←</a>
-        </div>
-      </div>
-    </div>
-    <p style="text-align:center;margin-top:32px"><a class="btn plum" href="kids.html">وللأطفال من ٢ إلى ٨ سنوات: زوروا ركن الأطفال المرح <span class="arr">←</span></a></p>
-  </div>
-</section>
-
-<!-- ٩: قسم اختبار تحديد المستوى -->
+<!-- ٧: اختبار الكفاءة APT -->
 <section class="section">
   <div class="wrap">
-    <div class="place-split">
+    <div class="split">
       <div class="txt">
-        <span class="badge">اختبار تحديد المستوى</span>
-        <h2>اعرف مستواك… <span class="hl">وابدأ من المكان الصحيح</span></h2>
-        <p>عشرة أسئلة قصيرة في الحروف والقراءة والمفردات والقواعد والقيم، تمنحك فورًا تقريرًا مفصلًا حسب المهارة وخطة تعلم شخصية — في دقائق، ودون تسجيل.</p>
-        <ul>
-          <li><b>تقرير حسب المهارة</b>&nbsp;نتيجتك في كل مهارة على حدة.</li>
-          <li><b>مرحلة مقترحة</b>&nbsp;من الروضة حتى الثانوية حسب نتيجتك.</li>
-          <li><b>خطة شخصية</b>&nbsp;تركيز على مهارتك الأضعف وإيقاع أسبوعي مقترح.</li>
+        <span class="badge">اختبار الكفاءة في العربية — APT</span>
+        <h2>قِس كفاءتك… <span class="hl">ووثّقها بشهادة</span></h2>
+        <p>اختبار معياري يقيس مهاراتك الأربع — القراءة والكتابة والاستماع والمحادثة — على سلم مستويات من A0 حتى C1، ويمنحك تقريرًا مفصلًا وشهادة كفاءة من المنصة تصلح للمدارس والجامعات والجهات.</p>
+        <ul class="check-list">
+          <li><b>تقرير بأربع مهارات</b>&nbsp;ومستوى عام على سلم A0–C1.</li>
+          <li><b>نتائج خلال ٤٨ ساعة</b>&nbsp;من إتمام الاختبار الرسمي.</li>
+          <li><b>نسخة مجانية مصغّرة</b>&nbsp;لتجربة أسلوب الأسئلة قبل الحجز.</li>
         </ul>
-        <a class="btn" href="placement.html">جرّب الاختبار الآن <span class="arr">←</span></a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" href="app.html#placement">جرّب المجاني الآن <span class="arr">←</span></a>
+          <a class="btn purple" href="apt.html">صفحة اختبار الكفاءة</a>
+          <a class="btn light" href="apt.html#book" style="border:2px solid var(--line);box-shadow:none">احجز الاختبار الرسمي</a>
+        </div>
       </div>
       <div class="report-visual" aria-hidden="true">
-        <h3>نموذج تقرير المستوى</h3>
-        <p class="rv-sub">هكذا يبدو تقريرك بعد إتمام الاختبار — مثال توضيحي للشكل فقط.</p>
-        <div class="skill-row"><b>الحروف والقراءة</b> — مثال<div class="bar"><i style="width:80%"></i></div></div>
-        <div class="skill-row" style="margin-top:12px"><b>المفردات</b> — مثال<div class="bar"><i style="width:65%"></i></div></div>
-        <div class="skill-row" style="margin-top:12px"><b>القواعد</b> — مثال<div class="bar"><i style="width:50%"></i></div></div>
+        <h3>نموذج تقرير الكفاءة</h3>
+        <p class="rv-sub">هكذا يبدو تقريرك بعد الاختبار — مثال توضيحي للشكل فقط.</p>
+        <div class="skill-row"><b>القراءة</b> — مثال<div class="bar"><i style="width:82%"></i></div></div>
+        <div class="skill-row" style="margin-top:12px"><b>الكتابة</b> — مثال<div class="bar"><i style="width:64%"></i></div></div>
+        <div class="skill-row" style="margin-top:12px"><b>الاستماع</b> — مثال<div class="bar"><i style="width:73%"></i></div></div>
+        <div class="skill-row" style="margin-top:12px"><b>المحادثة</b> — مثال<div class="bar"><i style="width:58%"></i></div></div>
         <div class="level-track">
           <div class="lt-bar"><span class="lt-dot"></span></div>
-          <div class="lt-labels"><span>مبتدئ</span><span>أساسي</span><span>متوسط</span><span>متقدم</span></div>
+          <div class="lt-labels"><span>A0</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ١٠: الكتب على خلفية داكنة -->
-<section class="section" id="books" style="padding-top:20px">
+<!-- ٨: الكتب والموارد -->
+<section class="section" style="padding-top:20px">
   <div class="wrap">
-    <div class="dark-card">
+    <div class="grad-card">
       <div class="sec-head">
         <span class="badge">مكتبة حياتي</span>
         <h2>كتب وكراسات ملوّنة حسب المستوى</h2>
         <p>سلسلة أصلية مرافقة للمنهج: كراسات تدريب لكل مرحلة، وقصص قيمية لكل مستوى — بصيغ رقمية وورقية.</p>
       </div>
       <div class="books-split">
-        <div class="pic"><img src="img/books.jpg" alt="كومة كتب وكراسات عربية ملوّنة مع أقلام على خلفية بنفسجية" width="1200" height="1500" loading="lazy"></div>
-        <div class="books-grid">
-          <div class="book"><div class="cover" style="background:linear-gradient(150deg,#C98F22,#8a5a12)"><span class="lvl">روضة</span><span class="cvr-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><b>كرّاس حروفي الأولى</b><span class="cvr-sub">سلسلة كراسات حياتي — التمهيدي</span></div><div class="body"><p>تتبّع الحروف وتلوينها وكلماتها الأولى بأنشطة مرحة.</p><span class="fmt">رقمي</span><span class="fmt">ورقي</span><p class="soon">يُتاح للطلب قريبًا</p></div></div>
-          <div class="book"><div class="cover" style="background:linear-gradient(150deg,#25A582,#146552)"><span class="lvl">ابتدائي</span><span class="cvr-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg></span><b>كرّاس القراءة والكتابة ١</b><span class="cvr-sub">سلسلة كراسات حياتي — الأساسي</span></div><div class="body"><p>تدريبات قراءة وإملاء وبناء جمل مع قصص قصيرة مشوّقة.</p><span class="fmt">رقمي</span><span class="fmt">ورقي</span><p class="soon">يُتاح للطلب قريبًا</p></div></div>
-          <div class="book"><div class="cover" style="background:linear-gradient(150deg,#4A6DB3,#2c4272)"><span class="lvl">إعدادي</span><span class="cvr-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span><b>كرّاس القواعد والتعبير</b><span class="cvr-sub">سلسلة كراسات حياتي — المتوسط</span></div><div class="body"><p>تمارين قواعد متدرجة ومهارات تعبير كتابي موجّهة.</p><span class="fmt">رقمي</span><span class="fmt">ورقي</span><p class="soon">يُتاح للطلب قريبًا</p></div></div>
-          <div class="book"><div class="cover" style="background:linear-gradient(150deg,#573A5E,#422A47)"><span class="lvl">قيم — كل المستويات</span><span class="cvr-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21c-4-3.5-8-6.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3.5C20 14.4 16 17.5 12 21z"/></svg></span><b>حكايات القيم</b><span class="cvr-sub">سلسلة قصص حياتي — كل المستويات</span></div><div class="body"><p>سلسلة قصص أصلية في الأمانة والصدق والإحسان، بقصة لكل مستوى.</p><span class="fmt">رقمي</span><span class="fmt">ورقي</span><p class="soon">يُتاح للطلب قريبًا</p></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- المؤلف والفريق -->
-<section class="section" id="team" style="padding-top:30px">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="badge">من يقف خلف «حياتي»؟</span>
-      <h2>مؤلف المنهج وفريق العمل</h2>
-      <svg class="flourish" viewBox="0 0 92 10" aria-hidden="true"><path d="M2 7 Q 24 1 46 5 T 90 4" fill="none" stroke="#FECD34" stroke-width="3" stroke-linecap="round"/></svg>
-    </div>
-    <div class="author-card">
-      <div class="author">
-        <div class="avatar-lg" aria-hidden="true">ص</div>
+        <div class="pic"><img src="img/books.jpg" alt="كومة كتب وكراسات عربية ملوّنة مع أقلام" width="1200" height="1500" loading="lazy"></div>
         <div>
-          <h3>د. صلاح زعرب — مؤلف المنهج</h3>
-          <p>صاحب رؤية «حياتي» ومؤلّف منهجها في اللغة العربية والتربية الإسلامية والقيم؛ أشرف على بناء المراحل والمستويات ومحتوى الدروس والقصص، ليخرج المنهج متكاملًا يجمع بين أصالة المحتوى وحداثة وسائل التعلم.</p>
-          <p class="signature">تصميم وتنفيذ: <span>د. صلاح زعرب</span></p>
+          <div class="books-grid" style="margin-bottom:26px">
+            <div class="book"><div class="cover" style="background:linear-gradient(150deg,#D97706,#92600A)"><span class="lvl">روضة</span><span class="cvr-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><b>كرّاس حروفي الأولى</b><span class="cvr-sub">سلسلة كراسات حياتي — التمهيدي</span></div><div class="body"><p>تتبّع الحروف وتلوينها وكلماتها الأولى بأنشطة مرحة.</p><span class="fmt">رقمي</span><span class="fmt">ورقي</span></div></div>
+            <div class="book"><div class="cover" style="background:linear-gradient(150deg,#14B8A6,#0E9484)"><span class="lvl">ابتدائي</span><span class="cvr-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg></span><b>كرّاس القراءة والكتابة ١</b><span class="cvr-sub">سلسلة كراسات حياتي — الأساسي</span></div><div class="body"><p>تدريبات قراءة وإملاء وبناء جمل مع قصص قصيرة مشوّقة.</p><span class="fmt">رقمي</span><span class="fmt">ورقي</span></div></div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn" href="store.html#books">استكشف الكتب <span class="arr">←</span></a>
+            <a class="btn ghost" href="store.html">المتجر كاملًا</a>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="grid c3">
-      <div class="card gold"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg></div><h3>فريق المناهج والتأليف</h3><p>مختصون في تعليم العربية والتربية الإسلامية؛ يصوغون الدروس والقصص والتدريبات ويراجعونها لغويًا وتربويًا.</p></div>
-      <div class="card gold"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div><h3>فريق التصميم التعليمي</h3><p>مصممون يحوّلون المحتوى إلى تجربة بصرية وتفاعلية جذابة تناسب كل عمر، من بطاقات الحروف إلى منصات التعلم.</p></div>
-      <div class="card gold"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div><h3>فريق البرمجة والتطوير</h3><p>مطوّرون يبنون المنصة وأدواتها التفاعلية واختباراتها وتقارير التقدم، ويطوّرونها باستمرار بناءً على تجربة المتعلمين.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ١١: قصص نجاح (أماكن مخصصة صادقة فقط) -->
-<section class="section tint">
+<!-- ٩: قصص النجاح -->
+<section class="section">
   <div class="wrap">
     <div class="sec-head">
       <span class="badge">قصص نجاح</span>
-      <h2>تجارب متعلمينا</h2>
+      <h2>تجارب متعلمينا وشركائنا</h2>
       <p>ننشر هنا قريبًا تجارب حقيقية موثّقة من طلابنا وأسرهم ومدارسنا، بأسمائهم وبإذنهم.</p>
     </div>
     <div class="grid c3">
-      <div class="quote-slot"><span class="q-mark">”</span><b>قصة طالب</b>مساحة مخصصة لتجربة حقيقية من أحد طلابنا — تُنشر بعد إطلاق المنصة.</div>
-      <div class="quote-slot"><span class="q-mark">”</span><b>تجربة أسرة</b>مساحة مخصصة لشهادة ولي أمر — تُنشر بعد إطلاق المنصة.</div>
-      <div class="quote-slot"><span class="q-mark">”</span><b>تجربة مدرسة</b>مساحة مخصصة لشهادة مدرسة شريكة — تُنشر بعد إطلاق المنصة.</div>
+      <div class="story-slot"><span class="play"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>قصة طالب</b>مساحة مخصصة لتجربة حقيقية مصوّرة من أحد طلابنا — تُنشر بعد إطلاق المنصة.</div>
+      <div class="story-slot"><span class="play"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>تجربة أسرة</b>مساحة مخصصة لشهادة ولي أمر حول رحلة ابنه مع المنهج — تُنشر بعد إطلاق المنصة.</div>
+      <div class="story-slot"><span class="play"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>تجربة مدرسة</b>مساحة مخصصة لشهادة مدرسة شريكة طبّقت المنهج صفيًا — تُنشر بعد إطلاق المنصة.</div>
     </div>
+    <p style="text-align:center;margin-top:30px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap">
+      <a class="more" href="schools.html#stories" style="font-weight:800;color:var(--honey-dark)">قصص نجاح المدارس ←</a>
+      <a class="more" href="pricing.html#teams" style="font-weight:800;color:var(--honey-dark)">برامج الشركات والجهات ←</a>
+    </p>
   </div>
 </section>
 
-<!-- ١٢: الدعوة الختامية (٣ أزرار) -->
-<section class="section" style="padding-top:20px">
+<!-- ١٠: بنر الدعوة الختامي -->
+<section class="section" style="padding-top:10px">
   <div class="wrap">
-    <div class="dark-card cta-final">
+    <div class="grad-card cta-final">
       <span class="badge">ابدأ اليوم</span>
       <h2>رحلتك مع العربية والقيم تبدأ بخطوة</h2>
-      <p>اختر من أين تبدأ: قِس مستواك، أو انطلق في الدروس مباشرة، أو دع أطفالك يلعبون ويتعلمون في ركنهم المرح.</p>
+      <p>اختر من أين تبدأ: انطلق في التعلّم مباشرة، أو ادعُنا إلى مدرستك، أو ناقش معنا تدريب فريقك.</p>
       <div class="cta-btns">
-        <a class="btn" href="placement.html">اختبار تحديد المستوى <span class="arr">←</span></a>
-        <a class="btn light" href="learn.html">المراحل والدروس</a>
-        <a class="btn ghost" href="kids.html">ركن الأطفال</a>
+        <a class="btn" href="app.html">ابدأ التعلّم <span class="arr">←</span></a>
+        <a class="btn light" href="schools.html#demo">احجز عرضًا لمدرستك</a>
+        <a class="btn ghost" href="contact.html">ناقش تدريب فريقك</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ١٣: الأسئلة الشائعة -->
-<section class="section" id="faq" style="padding-top:30px">
+<!-- ١١: الأسئلة الشائعة -->
+<section class="section" id="faq" style="padding-top:26px">
   <div class="wrap" style="max-width:840px">
     <div class="sec-head"><span class="badge">الأسئلة الشائعة</span><h2>كل ما تريد معرفته</h2></div>
-    <div class="faq-item"><button class="faq-q">ما المراحل التي تغطيها منصة «حياتي»؟<span class="arrow">▾</span></button><div class="faq-a"><p>تغطي المنصة جميع المراحل من الروضة حتى الثانوية، بأربع مراحل رئيسية: التمهيدية (روضة)، والابتدائية، والإعدادية، والثانوية، ولكل مرحلة مساران: اللغة العربية، والتربية الإسلامية والقيم.</p></div></div>
-    <div class="faq-item"><button class="faq-q">كيف أعرف المستوى المناسب لي أو لابني؟<span class="arrow">▾</span></button><div class="faq-a"><p>جرّب اختبار تحديد المستوى: عشرة أسئلة قصيرة تقيس القراءة والمفردات والقواعد والقيم، ثم تحصل فورًا على تقرير مفصل حسب المهارة وخطة تعلم شخصية مقترحة.</p></div></div>
-    <div class="faq-item"><button class="faq-q">هل يوجد قسم خاص بالأطفال الصغار؟<span class="arrow">▾</span></button><div class="faq-a"><p>نعم، «ركن الأطفال» مساحة مرحة مستقلة للأعمار من ٢ إلى ٨ سنوات: حروف وأصوات وأغنية الحروف وألعاب وقصص قصيرة، مع بطاقة متابعة لولي الأمر.</p></div></div>
-    <div class="faq-item"><button class="faq-q">هل يمكن لمدرستنا اعتماد منهج «حياتي»؟<span class="arrow">▾</span></button><div class="faq-a"><p>نعم، المنهج منظم وموزّع على الصفوف والمراحل في اللغة العربية والتربية الإسلامية، ومصمم ليُطبّق صفيًا مع متابعة تقدم الطلاب. تواصلوا معنا عبر إدارة المنصة لبحث صيغة التعاون المناسبة.</p></div></div>
-    <div class="faq-item"><button class="faq-q">من مؤلف منهج «حياتي»؟<span class="arrow">▾</span></button><div class="faq-a"><p>المنهج من تأليف د. صلاح زعرب، ويعمل معه فريق من المختصين في المناهج والتصميم التعليمي والبرمجة لبناء المنصة وتطويرها.</p></div></div>
+    <div class="faq-list">
+    <div class="faq-item"><button class="faq-q">ما المراحل التي تغطيها منصة «حياتي»؟<span class="arrow">▾</span></button><div class="faq-a"><p>تغطي المنصة جميع المراحل من الروضة حتى الثانوية، بأربع مراحل رئيسية: التمهيدية (روضة)، والابتدائية، والإعدادية، والثانوية، ولكل مرحلة مساران: اللغة العربية، والتربية الإسلامية والقيم، موزّعة على مستويات مرجعية من A0 حتى C3.</p></div></div>
+    <div class="faq-item"><button class="faq-q">كيف أعرف المستوى المناسب لي أو لابني؟<span class="arrow">▾</span></button><div class="faq-a"><p>جرّب اختبار تحديد المستوى داخل تطبيق التعلّم: عشرة أسئلة قصيرة تقيس الحروف والقراءة والمفردات والقواعد والقيم، ثم تحصل فورًا على تقرير مفصل حسب المهارة وخطة تعلم شخصية مقترحة — مجانًا ودون تسجيل.</p></div></div>
+    <div class="faq-item"><button class="faq-q">ما الفرق بين اختبار تحديد المستوى واختبار الكفاءة APT؟<span class="arrow">▾</span></button><div class="faq-a"><p>اختبار تحديد المستوى أداة داخلية مجانية هدفها وضعك في المرحلة المناسبة وبناء خطتك. أما اختبار الكفاءة APT فهو اختبار رسمي مراقَب يقيس المهارات الأربع على سلم A0–C1 ويمنح شهادة كفاءة موثّقة من المنصة تصلح للتقديم للمدارس والجهات.</p></div></div>
+    <div class="faq-item"><button class="faq-q">هل يوجد قسم خاص بالأطفال الصغار؟<span class="arrow">▾</span></button><div class="faq-a"><p>نعم، «ركن الأطفال» داخل تطبيق التعلّم مساحة مرحة مستقلة للأعمار من ٢ إلى ٨ سنوات: حروف وأصوات وأغنية الحروف وألعاب وقصص قصيرة، مع بطاقة متابعة لولي الأمر تُظهر تقدم الطفل.</p></div></div>
+    <div class="faq-item"><button class="faq-q">هل يمكن لمدرستنا اعتماد منهج «حياتي»؟<span class="arrow">▾</span></button><div class="faq-a"><p>نعم، المنهج منظّم وموزّع على الصفوف والمراحل في اللغة العربية والتربية الإسلامية، ومصمم ليُطبّق صفيًا مع متابعة تقدم الطلاب وتقارير للمعلم. زوروا بوابة المدارس واحجزوا عرضًا تجريبيًا لفريقكم.</p></div></div>
+    <div class="faq-item"><button class="faq-q">كيف تعمل الاشتراكات وأكواد التفعيل؟<span class="arrow">▾</span></button><div class="faq-a"><p>توجد طبقة مجانية للبدء والتجربة، وخطط مدروسة للأفراد والمدارس والشركات. عند شراء اشتراك أو بطاقة هدية من المتجر يصلك كود تفعيل تُدخله في صفحة «تفعيل كود» ليُضاف الاشتراك إلى حسابك فورًا.</p></div></div>
+    <div class="faq-item"><button class="faq-q">من مؤلف منهج «حياتي»؟<span class="arrow">▾</span></button><div class="faq-a"><p>المنهج من تأليف د. صلاح زعرب، ويعمل معه فريق من المختصين في المناهج والتصميم التعليمي والبرمجة لبناء المنصة وتطويرها باستمرار.</p></div></div>
+    </div>
   </div>
 </section>
 
-<!-- ١٤: التذييل الفاتح -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <div class="f-logo">
-          <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 10c-4-3.2-9-4.5-16-4.5v30c7 0 12 1.3 16 4.5 4-3.2 9-4.5 16-4.5v-30C33 5.5 28 6.8 24 10z" fill="#FECD34"/><path d="M24 10v30" stroke="#422A47" stroke-width="2.4"/><path d="M24 3l1.6 3.4L29 8l-3.4 1.6L24 13l-1.6-3.4L19 8l3.4-1.6L24 3z" fill="#422A47"/></svg>
-          <span>حياتي<small>لغةٌ عربية وقيمٌ إسلامية</small></span>
-        </div>
-        <p>منصة تعليم اللغة العربية والتربية الإسلامية والقيم، من الروضة حتى الثانوية — منهج أصيل، وتعلم تفاعلي، وقيم تبني الإنسان.</p>
-        <div class="social">
-          <a href="#" aria-label="منصة إكس"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
-          <a href="#" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6v4h3v8h4v-8h3l1-4h-4V6.8c0-.5.4-.8.9-.8H15z"/></svg></a>
-          <a href="#" aria-label="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01" stroke-linecap="round"/></svg></a>
-          <a href="#" aria-label="يوتيوب"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5l5 2.5-5 2.5z"/></svg></a>
-        </div>
-      </div>
-      <div>
-        <h4>تعلّم</h4>
-        <a href="learn.html">المراحل والدروس</a>
-        <a href="placement.html">اختبار تحديد المستوى</a>
-        <a href="kids.html">ركن الأطفال</a>
-        <a href="#books">الكتب والكراسات</a>
-      </div>
-      <div>
-        <h4>للمنظمات</h4>
-        <a href="#audiences">للمدارس</a>
-        <a href="#audiences">للجهات والمؤسسات</a>
-        <a href="#team">فريق العمل</a>
-        <a href="learn.html">المنهج والمراحل</a>
-      </div>
-      <div>
-        <h4>روابط مفيدة</h4>
-        <a href="#faq">الأسئلة الشائعة</a>
-        <a href="index.html">الصفحة الرئيسية</a>
-        <a href="placement.html">ابدأ مجانًا</a>
-        <a href="#books">مكتبة حياتي</a>
-      </div>
-      <div>
-        <h4>ابقَ على اطلاع</h4>
-        <p>اشترك ليصلك جديد الدروس والكتب وإصدارات المنصة.</p>
-        <form class="news-form" onsubmit="return false">
-          <input type="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني">
-          <button type="submit">اشترك</button>
-        </form>
-        <p style="margin-top:12px">للتواصل مع إدارة المنصة: عبر صفحات الموقع وقنواته الرسمية.</p>
-      </div>
-    </div>
-    <div class="sig">
-      <b>تصميم وتنفيذ: د. صلاح زعرب</b>
-      <small>© <span id="yearNow"></span> منصة حياتي — جميع الحقوق محفوظة</small>
-      <div class="legal"><a href="#">سياسة الخصوصية</a> • <a href="#">شروط الاستخدام</a></div>
-    </div>
-  </div>
-</footer>
+<!-- ١٢: التذييل -->
+<footer class="footer site-footer"></footer>
 
 <button class="help-bubble" id="helpBubble" aria-label="مساعدة">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3l-1 4.4c.6 1.4 1 3 1 4.6z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-linecap="round"/></svg>
 </button>
 <div class="help-panel" id="helpPanel">
   <h4>تحتاج مساعدة؟</h4>
-  <p>ابدأ باختبار تحديد المستوى لتعرف من أين تنطلق، أو تصفّح الأسئلة الشائعة والمراحل.</p>
-  <a class="btn small" href="placement.html">اختبار تحديد المستوى</a>
-  <a class="btn small plum" href="#faq">الأسئلة الشائعة</a>
+  <p>ابدأ باختبار تحديد المستوى لتعرف من أين تنطلق، أو تصفّح مركز المساعدة.</p>
+  <a class="btn small" href="app.html#placement">اختبار تحديد المستوى</a>
+  <a class="btn small purple" href="help.html">مركز المساعدة</a>
 </div>
 
 <script src="js/app.js"></script>

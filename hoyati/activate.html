@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تفعيل كود — منصة حياتي</title>
+<meta name="description" content="فعّل اشتراكك أو بطاقة هديتك في منصة حياتي بإدخال كود التفعيل المكوّن من ١٢ خانة بصيغة XXXX-XXXX-XXXX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+</head>
+<body data-page="activate">
+
+<header class="site-header"></header>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="siteDrawer" aria-label="قائمة التنقل"></aside>
+<div class="modal-overlay" id="authModal"></div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="badge">تفعيل كود</span>
+    <h1>فعّل اشتراكك… <span class="hl">في دقيقة واحدة</span></h1>
+    <p>أدخل كود التفعيل الذي وصلك بعد الشراء من المتجر أو عبر بطاقة هدية، وسيُضاف اشتراكك إلى حسابك على هذا الجهاز فورًا.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:52px">
+  <div class="wrap">
+    <div class="form-card">
+      <h2>إدخال الكود</h2>
+      <p class="sub">صيغة الكود: ثلاث مجموعات من ٤ خانات (أحرف وأرقام) تفصلها شرطات — مثال: <b style="direction:ltr;display:inline-block">HY4T-8K2P-Q7XZ</b></p>
+      <form id="activateForm" novalidate>
+        <div class="field"><label for="codeInput">كود التفعيل *</label>
+          <input id="codeInput" type="text" required placeholder="XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false"
+            style="direction:ltr;text-align:center;font-size:1.25rem;font-weight:800;letter-spacing:2px;text-transform:uppercase">
+          <span class="err">صيغة الكود غير صحيحة — تأكد من ١٢ خانة بصيغة XXXX-XXXX-XXXX.</span></div>
+        <div class="field"><label for="codeType">هذا الكود خاص بـ *</label>
+          <select id="codeType" required>
+            <option value="">اختر نوع الكود…</option>
+            <option value="sub">اشتراك المميز (أسبوعي / سنوي / خمس سنوات)</option>
+            <option value="gift">بطاقة هدية</option>
+            <option value="school">مقعد مدرسة / مجموعة</option>
+            <option value="service">خدمة تعليمية (جلسة / اختبار APT)</option>
+          </select><span class="err">فضلًا اختر نوع الكود.</span></div>
+        <button class="btn" type="submit" style="width:100%">فعّل الكود الآن</button>
+        <div class="feedback" id="activateFeedback"></div>
+      </form>
+      <div id="myActivations" style="margin-top:24px"></div>
+    </div>
+
+    <div class="grid c3" style="margin-top:44px">
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div><h3>أين أجد الكود؟</h3><p>يصلك الكود على بريدك الإلكتروني فور إتمام طلبك من متجر حياتي، ويظهر أيضًا في رسالة تأكيد الطلب.</p></div>
+      <div class="card gold"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13"/></svg></div><h3>وصلتك بطاقة هدية؟</h3><p>الكود مطبوع/مُرسل مع البطاقة. اختر نوع «بطاقة هدية» وأدخل الكود كما هو تمامًا، وسيبدأ اشتراكك فورًا.</p></div>
+      <div class="card teal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3l-1 4.4c.6 1.4 1 3 1 4.6z"/></svg></div><h3>واجهت مشكلة؟</h3><p>تأكد من عدم الخلط بين الحرف O والرقم 0، ثم جرّب مرة أخرى. ما زالت المشكلة؟ فريق الدعم في مركز المساعدة.</p><a class="more" href="help.html">مركز المساعدة ←</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer site-footer"></footer>
+
+<button class="help-bubble" id="helpBubble" aria-label="مساعدة">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3l-1 4.4c.6 1.4 1 3 1 4.6z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-linecap="round"/></svg>
+</button>
+<div class="help-panel" id="helpPanel">
+  <h4>ليس عندك كود بعد؟</h4>
+  <p>الأكواد تُشترى من متجر حياتي (اشتراكات وبطاقات هدايا)، أو تصلك من مدرستك ضمن مقاعدها.</p>
+  <a class="btn small" href="store.html">المتجر</a>
+  <a class="btn small purple" href="pricing.html">الأسعار</a>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+/* تفعيل الأكواد — تنسيق تلقائي وتحقق وتسجيل على الجهاز */
+(function () {
+  var input = document.getElementById('codeInput');
+  var form = document.getElementById('activateForm');
+  var fb = document.getElementById('activateFeedback');
+  var TYPE_NAMES = { sub: 'اشتراك المميز', gift: 'بطاقة هدية', school: 'مقعد مدرسة / مجموعة', service: 'خدمة تعليمية' };
+
+  input.addEventListener('input', function () {
+    var raw = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+    var parts = [];
+    for (var i = 0; i < raw.length; i += 4) parts.push(raw.slice(i, i + 4));
+    input.value = parts.join('-');
+  });
+
+  function loadActs() { try { return JSON.parse(localStorage.getItem('hoyati_activations') || '[]'); } catch (e) { return []; } }
+  function renderActs() {
+    var acts = loadActs();
+    var box = document.getElementById('myActivations');
+    if (!acts.length) { box.innerHTML = ''; return; }
+    var html = '<h3 style="color:var(--purple-deep);margin-bottom:8px">تفعيلاتك على هذا الجهاز</h3>';
+    acts.forEach(function (a) {
+      html += '<div class="stat-row"><span>' + TYPE_NAMES[a.type] + ' — <b style="direction:ltr;display:inline-block">' + a.code + '</b></span><b>' + a.date + '</b></div>';
+    });
+    box.innerHTML = html;
+  }
+  renderActs();
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var code = input.value.trim().toUpperCase();
+    var type = document.getElementById('codeType');
+    var codeOk = /^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code);
+    input.closest('.field').classList.toggle('invalid', !codeOk);
+    var typeOk = !!type.value;
+    type.closest('.field').classList.toggle('invalid', !typeOk);
+    if (!codeOk) { fb.className = 'feedback bad'; fb.textContent = 'صيغة الكود غير صحيحة — تأكد من إدخال ١٢ خانة كاملة.'; input.focus(); return; }
+    if (!typeOk) { fb.className = 'feedback bad'; fb.textContent = 'فضلًا اختر نوع الكود قبل التفعيل.'; return; }
+    var acts = loadActs();
+    if (acts.some(function (a) { return a.code === code; })) {
+      fb.className = 'feedback bad';
+      fb.textContent = 'هذا الكود مُفعَّل مسبقًا على هذا الجهاز — كل كود يُستخدم مرة واحدة.';
+      return;
+    }
+    acts.push({ code: code, type: type.value, date: new Date().toISOString().slice(0, 10) });
+    try { localStorage.setItem('hoyati_activations', JSON.stringify(acts)); } catch (e) {}
+    fb.className = 'feedback good';
+    fb.textContent = 'تم تفعيل الكود بنجاح! أُضيف «' + TYPE_NAMES[type.value] + '» إلى حسابك على هذا الجهاز. ابدأ التعلّم الآن.';
+    form.reset();
+    renderActs();
+    hoyatiJingle();
+  });
+})();
+</script>
+</body>
+</html>

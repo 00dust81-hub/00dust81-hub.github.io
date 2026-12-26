@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا — منصة حياتي</title>
+<meta name="description" content="تواصل مع فريق حياتي: للأفراد والمدارس والشركات والشركاء — نموذج تواصل سريع وقنوات متابعة واضحة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+</head>
+<body data-page="contact">
+
+<header class="site-header"></header>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="siteDrawer" aria-label="قائمة التنقل"></aside>
+<div class="modal-overlay" id="authModal"></div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="badge">تواصل معنا</span>
+    <h1>يسعدنا <span class="hl">سماعك</span></h1>
+    <p>سؤال عن منهج؟ طلب لمدرسة؟ شراكة أو أفلييت؟ اكتب لنا من النموذج وسيصلك رد الفريق المختص.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:52px;padding-bottom:40px">
+  <div class="wrap">
+    <div class="grid c3">
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div><h3>للأفراد والأسر</h3><p>أسئلة الاشتراكات والدروس والمدرسة الافتراضية واختبار الكفاءة — اختر موضوع «استفسار عام» أو «المدرسة الافتراضية».</p></div>
+      <div class="card gold"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/></svg></div><h3>للمدارس</h3><p>لعروض المنهج وتراخيص المقاعد وخطة الإطلاق — أو احجزوا عرضًا مباشرة من بوابة المدارس.</p><a class="more" href="schools.html#demo">حجز عرض مدرسة ←</a></div>
+      <div class="card teal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div><h3>للشركات والشركاء</h3><p>تدريب فرق العمل على العربية المهنية، وبرنامج الشركاء (الأفلييت) لترويج منتجات حياتي بعمولة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" style="padding-top:48px">
+  <div class="wrap">
+    <div class="form-card">
+      <span class="badge">نموذج التواصل</span>
+      <h2>أرسل رسالتك</h2>
+      <p class="sub">نرد عادة خلال يوم عمل واحد. للمشكلات العاجلة الخاصة بحسابك، جرّب أولًا <a href="help.html" style="font-weight:800">مركز المساعدة</a>.</p>
+      <form id="contactForm" novalidate>
+        <div class="field"><label for="cName">الاسم *</label><input id="cName" type="text" required placeholder="اسمك الكامل"><span class="err">فضلًا أدخل الاسم.</span></div>
+        <div class="field"><label for="cEmail">البريد الإلكتروني *</label><input id="cEmail" type="email" required placeholder="name@example.com"><span class="err">فضلًا أدخل بريدًا إلكترونيًا صحيحًا.</span></div>
+        <div class="field"><label for="cTopic">الموضوع *</label>
+          <select id="cTopic" required>
+            <option value="">اختر الموضوع…</option>
+            <option>استفسار عام</option>
+            <option>حجز اختبار الكفاءة APT</option>
+            <option>المدرسة الافتراضية — جلسات مع معلم</option>
+            <option>مدارس — اعتماد المنهج</option>
+            <option>شركات — تدريب فريق</option>
+            <option>برنامج الشركاء (الأفلييت)</option>
+            <option>اقتراح أو ملاحظة</option>
+          </select><span class="err">فضلًا اختر موضوع الرسالة.</span></div>
+        <div class="field"><label for="cMsg">رسالتك *</label><textarea id="cMsg" rows="5" required data-min="10" placeholder="اكتب رسالتك هنا (١٠ أحرف على الأقل)"></textarea><span class="err">فضلًا اكتب رسالة من ١٠ أحرف على الأقل.</span></div>
+        <button class="btn" type="submit" style="width:100%">إرسال الرسالة</button>
+        <div class="feedback" id="contactFeedback"></div>
+      </form>
+    </div>
+
+    <div class="author-card" style="margin-top:48px">
+      <div class="author">
+        <div class="avatar-lg" aria-hidden="true">ص</div>
+        <div>
+          <h3>د. صلاح زعرب — مؤلف المنهج</h3>
+          <p>صاحب رؤية «حياتي» ومؤلّف منهجها في اللغة العربية والتربية الإسلامية والقيم؛ يعمل معه فريق من المختصين في المناهج والتصميم التعليمي والبرمجة لبناء المنصة وتطويرها.</p>
+          <p class="signature">تصميم وتنفيذ: <span>د. صلاح زعرب</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer site-footer"></footer>
+
+<button class="help-bubble" id="helpBubble" aria-label="مساعدة">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3l-1 4.4c.6 1.4 1 3 1 4.6z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-linecap="round"/></svg>
+</button>
+<div class="help-panel" id="helpPanel">
+  <h4>قبل أن تراسلنا</h4>
+  <p>كثير من الأسئلة مجاب عنها فورًا في مركز المساعدة — جرّبه أولًا وستوفر وقتك.</p>
+  <a class="btn small" href="help.html">مركز المساعدة</a>
+  <a class="btn small purple" href="app.html">تطبيق التعلّم</a>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('contactForm');
+  /* اختيار موضوع مسبق عند الوصول من روابط موضوعية */
+  var h = (location.hash || '').replace('#', '');
+  var map = { apt: 'حجز اختبار الكفاءة APT', teams: 'شركات — تدريب فريق', affiliate: 'برنامج الشركاء (الأفلييت)' };
+  if (map[h]) document.getElementById('cTopic').value = map[h];
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var fb = document.getElementById('contactFeedback');
+    if (!hoyatiValidateForm(form)) { fb.className = 'feedback bad'; fb.textContent = 'فضلًا أكمل الحقول المطلوبة بشكل صحيح.'; return; }
+    var msgs = [];
+    try { msgs = JSON.parse(localStorage.getItem('hoyati_contact_msgs') || '[]'); } catch (e) {}
+    msgs.push({
+      name: document.getElementById('cName').value.trim(),
+      email: document.getElementById('cEmail').value.trim(),
+      topic: document.getElementById('cTopic').value,
+      msg: document.getElementById('cMsg').value.trim(),
+      date: new Date().toISOString().slice(0, 10)
+    });
+    try { localStorage.setItem('hoyati_contact_msgs', JSON.stringify(msgs)); } catch (e) {}
+    fb.className = 'feedback good';
+    fb.textContent = 'وصلتنا رسالتك بنجاح — شكرًا لتواصلك مع حياتي، وسيرد عليك الفريق المختص على بريدك قريبًا.';
+    form.reset();
+    hoyatiJingle();
+  });
+})();
+</script>
+</body>
+</html>

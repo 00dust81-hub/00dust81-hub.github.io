@@ -78,7 +78,9 @@
     var ul = document.getElementById('planList');
     ul.innerHTML = '';
     plan.forEach(function (line) { var li = document.createElement('li'); li.textContent = line; ul.appendChild(li); });
-    document.getElementById('goStage').href = 'learn.html#' + res.level.id;
+    var gs = document.getElementById('goStage');
+    gs.href = '#lessons';
+    gs.onclick = function () { if (window.hoyatiShowStage) window.hoyatiShowStage(res.level.id); };
     var p = hoyatiLoad();
     p.placement = { score: res.total, level: res.level.id, date: new Date().toISOString().slice(0, 10) };
     hoyatiSave(p);
